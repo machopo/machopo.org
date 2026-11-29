@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Benchmarks — machopo.org</title>
+  <meta name="description" content="Speedometer 3.1 benchmark scores, machopo vs Chrome suite comparisons, sub-test sync/async breakdowns, and historical trends.">
+  <script>try{var t=localStorage.getItem("machopo-theme");document.documentElement.setAttribute("data-theme",(t==="light"||t==="dark"||t==="system")?t:"system")}catch(e){document.documentElement.setAttribute("data-theme","system")}</script>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-nav">
+        <a class="brand" href="../">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span>machopo</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a class="nav-link" href="../">Home</a>
+          <a class="nav-link" href="../wpt/">Web Platform Tests</a>
+          <a class="nav-link active" href="./">Benchmarks</a>
+          <a class="nav-link" href="https://github.com/machopo/machopo" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+      <div class="header-actions">
+        <div class="segmented" role="group" aria-label="Color theme">
+          <button type="button" data-theme-btn="system">System</button>
+          <button type="button" data-theme-btn="light">Light</button>
+          <button type="button" data-theme-btn="dark">Dark</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main" id="bench-root">
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">Benchmarks</h1>
+        <p class="page-subtitle">Hardware-isolated performance tracking against Chrome for Testing.</p>
+      </div>
+      <div id="machine-picker-wrap"></div>
+    </div>
+
+    <div class="tab-row" role="tablist" aria-label="Benchmark suites">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true">Speedometer 3.1</button>
+    </div>
+
+    <div id="bench-content">
+      <div class="state-box"><h3>Loading benchmark data…</h3><p>Fetching Speedometer 3.1 results and machine history.</p></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div id="bench-footer-meta">machopo.org — Benchmarks</div>
+      <div class="footer-links">
+        <a href="../data/benchmarks/latest.json">latest.json</a>
+        <a href="../data/benchmarks/latest.md">latest.md</a>
+        <a href="../data/benchmarks/history.json">history.json</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/app.js" defer></script>
+  <script src="../assets/charts.js" defer></script>
+  <script src="../assets/benchmarks.js" defer></script>
+</body>
+</html>

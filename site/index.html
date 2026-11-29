@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>machopo — Rust Browser Engine</title>
+  <meta name="description" content="machopo is a Chromium-architecture web browser engine written in Rust. Track live Web Platform Tests coverage and Speedometer 3.1 benchmarks.">
+  <script>try{var t=localStorage.getItem("machopo-theme");document.documentElement.setAttribute("data-theme",(t==="light"||t==="dark"||t==="system")?t:"system")}catch(e){document.documentElement.setAttribute("data-theme","system")}</script>
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-nav">
+        <a class="brand" href="./">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span>machopo</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a class="nav-link active" href="./">Home</a>
+          <a class="nav-link" href="./wpt/">Web Platform Tests</a>
+          <a class="nav-link" href="./benchmarks/">Benchmarks</a>
+          <a class="nav-link" href="https://github.com/machopo/machopo" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+      <div class="header-actions">
+        <div class="segmented" role="group" aria-label="Color theme">
+          <button type="button" data-theme-btn="system">System</button>
+          <button type="button" data-theme-btn="light">Light</button>
+          <button type="button" data-theme-btn="dark">Dark</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <section class="hero">
+      <span class="hero-badge">machopo.org</span>
+      <h1>A browser engine built in Rust.</h1>
+      <p>
+        machopo follows Chromium's multi-process architecture with an isolated renderer sandbox, V8 JavaScript engine,
+        and GPU-accelerated rendering. Below are live measurements from full upstream Web Platform Tests sweeps and Speedometer 3.1.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="./wpt/">Explore WPT Coverage</a>
+        <a class="btn" href="./benchmarks/">View Speedometer 3.1</a>
+        <a class="btn" href="https://github.com/machopo/machopo" target="_blank" rel="noopener">Source on GitHub</a>
+      </div>
+    </section>
+
+    <section class="summary-grid" id="home-summary" aria-label="Latest dashboard metrics">
+      <a class="summary-card" href="./wpt/" id="card-wpt">
+        <div>
+          <div class="summary-label">Web Platform Tests (Full Upstream)</div>
+          <div class="summary-big num" id="home-wpt-pct">Loading…</div>
+          <div class="summary-detail num" id="home-wpt-detail">Fetching latest WPT sweep</div>
+        </div>
+        <div id="home-wpt-bar"></div>
+        <div class="summary-foot">
+          <span class="mono" id="home-wpt-meta">—</span>
+          <span class="summary-cta">Open WPT →</span>
+        </div>
+      </a>
+
+      <a class="summary-card" href="./benchmarks/" id="card-bench">
+        <div>
+          <div class="summary-label">Speedometer 3.1</div>
+          <div class="summary-big num" id="home-bench-score">Loading…</div>
+          <div class="summary-detail num" id="home-bench-detail">Fetching latest benchmark run</div>
+        </div>
+        <div id="home-bench-extra" class="num" style="font-size:13px;color:var(--text-muted)"></div>
+        <div class="summary-foot">
+          <span class="mono" id="home-bench-meta">—</span>
+          <span class="summary-cta">Open Benchmarks →</span>
+        </div>
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>machopo.org — static monitoring site (zero build dependencies)</div>
+      <div class="footer-links">
+        <a href="./data/wpt/latest.json">wpt/latest.json</a>
+        <a href="./data/wpt/latest.md">wpt/latest.md</a>
+        <a href="./data/benchmarks/latest.json">benchmarks/latest.json</a>
+        <a href="./data/benchmarks/latest.md">benchmarks/latest.md</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/app.js" defer></script>
+  <script src="./assets/home.js" defer></script>
+</body>
+</html>
