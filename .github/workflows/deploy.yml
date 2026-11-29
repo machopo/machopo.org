@@ -1,0 +1,71 @@
+name: Deploy machopo.org to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Assemble static site and metrics data
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          rm -rf _site /tmp/wpt-release
+          mkdir -p _site/data /tmp/wpt-release
+
+          # Copy zero-build static frontend (includes site/CNAME) and disable Jekyll
+          # so underscore-prefixed shards like `_root.json` are served verbatim.
+          cp -a site/. _site/
+          touch _site/.nojekyll
+
+          if [ -d data ]; then
+            cp -a data/. _site/data/
+          fi
+
+          # Overlay the latest full WPT tree, diff, and sharded per-file/subtest details
+          # from the rolling `latest` Release (never stored in git history).
+          if gh release download latest -p wpt-details-latest.tar.gz -D /tmp/wpt-release; then
+            mkdir -p _site/data/wpt
+            tar -xzf /tmp/wpt-release/wpt-details-latest.tar.gz -C _site/data/wpt
+            echo "Extracted wpt-details-latest.tar.gz into _site/data/wpt"
+          else
+            echo "Notice: rolling release 'latest' has no wpt-details-latest.tar.gz yet; deploying site without WPT detail shards."
+          fi
+
+          du -sh _site _site/data || true
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
