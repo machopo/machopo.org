@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "runs": [
+    {
+      "id": "20261129T140129Z-5c5cde00",
+      "timestamp": "2026-11-29T14:01:29Z",
+      "machopo_rev": "5c5cde00a7de3881e23d51231ff82dfff7f1d005",
+      "wpt_rev": "0f195499f06d0833e768b01a1a8ce942b8622fc8",
+      "machine": "steam-machine",
+      "profile": "release",
+      "duration_s": 6751,
+      "all": {
+        "files": {
+          "pass": 25875,
+          "fail": 33788,
+          "error": 6778,
+          "timeout": 2686,
+          "crash": 1,
+          "skip": 80,
+          "total": 69208
+        },
+        "subtests": {
+          "pass": 891917,
+          "fail": 1142739,
+          "error": 4841,
+          "timeout": 3334,
+          "crash": 1,
+          "skip": 80,
+          "total": 2042912
+        }
+      },
+      "enrolled": {
+        "files": {
+          "pass": 11276,
+          "fail": 3392,
+          "error": 513,
+          "timeout": 159,
+          "crash": 0,
+          "skip": 0,
+          "total": 15340
+        },
+        "subtests": {
+          "pass": 254588,
+          "fail": 55492,
+          "error": 416,
+          "timeout": 196,
+          "crash": 0,
+          "skip": 0,
+          "total": 310692
+        }
+      }
+    }
+  ]
+}
