@@ -20,9 +20,9 @@
   }
 
   function renderWptTrendChart(container, runs, options = {}) {
-    const D = window.MachopoDash;
+    const D = window.MachopoSite;
     if (!runs || !runs.length) {
-      container.innerHTML = D.renderStateBox("No WPT history yet", "Run `python3 scripts/dashboard.py wpt-full` to record the first data point.");
+      container.innerHTML = D.renderStateBox("No WPT history yet", "Run `python3 scripts/metrics.py wpt-full` to record the first data point.");
       return;
     }
 
@@ -173,9 +173,9 @@
   }
 
   function renderBenchTrendChart(container, runs, options = {}) {
-    const D = window.MachopoDash;
+    const D = window.MachopoSite;
     if (!runs || !runs.length) {
-      container.innerHTML = D.renderStateBox("No benchmark history for this machine", "Run `python3 scripts/bench.py speedometer` and `python3 scripts/dashboard.py bench-export` to add a run.");
+      container.innerHTML = D.renderStateBox("No benchmark history for this machine", "Run `python3 scripts/bench.py speedometer` and `python3 scripts/metrics.py bench-export` to add a run.");
       return;
     }
 

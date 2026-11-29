@@ -11,7 +11,7 @@
   };
 
   function getViewParams() {
-    const q = window.MachopoDash.getQuery();
+    const q = window.MachopoSite.getQuery();
     const machine = q.get("machine") || "";
     const chart = q.get("chart") === "ratio" ? "ratio" : "score";
     const metric = ["total", "sync", "async"].includes(q.get("metric")) ? q.get("metric") : "total";
@@ -61,7 +61,7 @@
   }
 
   function renderMachinePicker(machines, selectedId) {
-    const D = window.MachopoDash;
+    const D = window.MachopoSite;
     const wrap = document.getElementById("machine-picker-wrap");
     if (!wrap) return;
     const ids = Object.keys(machines || {});
@@ -91,7 +91,7 @@
   }
 
   function renderSuiteDetail(name, suite) {
-    const D = window.MachopoDash;
+    const D = window.MachopoSite;
     if (!suite.valid) {
       const reasons = [];
       if (suite.status && suite.status !== "done") reasons.push(`status: ${suite.status}`);
@@ -159,7 +159,7 @@
   }
 
   function renderHowWeMeasure(entry, machineInfo) {
-    const D = window.MachopoDash;
+    const D = window.MachopoSite;
     const env = entry.environment || {};
     const fields = [
       ["Machine", (machineInfo && machineInfo.label) || entry.machine_id],
@@ -196,14 +196,14 @@
   }
 
   function renderCurrent() {
-    const D = window.MachopoDash;
+    const D = window.MachopoSite;
     const root = document.getElementById("bench-content");
     const latest = state.latest;
     if (!latest || !latest.by_machine || !Object.keys(latest.by_machine).length) {
       root.innerHTML = D.renderStateBox(
         "No Speedometer 3.1 data available",
         "No benchmark runs have been exported yet.",
-        "Run `python3 scripts/bench.py speedometer` then `python3 scripts/dashboard.py bench-export`."
+        "Run `python3 scripts/bench.py speedometer` then `python3 scripts/metrics.py bench-export`."
       );
       return;
     }
@@ -446,7 +446,7 @@
   }
 
   function wireInteractions() {
-    const D = window.MachopoDash;
+    const D = window.MachopoSite;
 
     document.querySelectorAll("#bench-chart-toggle button").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -526,7 +526,7 @@
   }
 
   async function initBenchmarks() {
-    const D = window.MachopoDash;
+    const D = window.MachopoSite;
     const root = document.getElementById("bench-content");
 
     window.addEventListener("popstate", () => renderCurrent());
@@ -540,7 +540,7 @@
       root.innerHTML = D.renderStateBox(
         "No Speedometer 3.1 data available",
         `Could not load ${DATA_BASE}/latest.json (${latestRes.error || "empty"}).`,
-        "Run `python3 scripts/bench.py speedometer` then `python3 scripts/dashboard.py bench-export`."
+        "Run `python3 scripts/bench.py speedometer` then `python3 scripts/metrics.py bench-export`."
       );
       return;
     }

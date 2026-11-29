@@ -194,7 +194,7 @@
     return "badge-fail";
   }
 
-  window.MachopoDash = {
+  window.MachopoSite = {
     applyTheme,
     initThemeControls,
     escapeHtml,

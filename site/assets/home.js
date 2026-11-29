@@ -3,7 +3,7 @@
   "use strict";
 
   async function initHome() {
-    const D = window.MachopoDash;
+    const D = window.MachopoSite;
     const [wptRes, benchRes] = await Promise.all([
       D.fetchJson("./data/wpt/latest.json"),
       D.fetchJson("./data/benchmarks/latest.json"),

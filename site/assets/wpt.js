@@ -19,7 +19,7 @@
   };
 
   function getViewParams() {
-    const q = window.MachopoDash.getQuery();
+    const q = window.MachopoSite.getQuery();
     const scope = q.get("scope") === "enrolled" ? "enrolled" : "all";
     const dir = (q.get("dir") || "").replace(/^\/+|\/+$/g, "");
     const test = q.get("test") || "";
@@ -66,7 +66,7 @@
   }
 
   function renderDeltaHtml(deltaVal, label) {
-    const D = window.MachopoDash;
+    const D = window.MachopoSite;
     if (deltaVal === null || deltaVal === undefined) {
       return `<span class="delta-flat">${D.escapeHtml(label || "First recorded run")}</span>`;
     }
@@ -90,7 +90,7 @@
   }
 
   function renderBreadcrumbs(dirPath, testId, scope) {
-    const D = window.MachopoDash;
+    const D = window.MachopoSite;
     const scopeLabel = scope === "enrolled" ? "Enrolled WPT" : "All WPT";
     const crumbs = [`<a href="${D.escapeHtml(buildLink({ dir: "", test: "", status: "", q: "" }))}" data-nav>${D.escapeHtml(scopeLabel)}</a>`];
     const parts = dirPath ? dirPath.split("/").filter(Boolean) : [];
@@ -165,7 +165,7 @@
 
   async function ensureTree() {
     if (state.tree) return state.tree;
-    const res = await window.MachopoDash.fetchJson(`${DATA_BASE}/tree.json`);
+    const res = await window.MachopoSite.fetchJson(`${DATA_BASE}/tree.json`);
     if (res.ok && res.data) {
       state.tree = res.data;
       return state.tree;
@@ -175,7 +175,7 @@
 
   async function ensureDiff() {
     if (state.diff) return state.diff;
-    const res = await window.MachopoDash.fetchJson(`${DATA_BASE}/diff.json`);
+    const res = await window.MachopoSite.fetchJson(`${DATA_BASE}/diff.json`);
     if (res.ok && res.data) {
       state.diff = res.data;
       return state.diff;
@@ -210,7 +210,7 @@
   }
 
   function renderDirTable(rows, scope, params, labelPrefix = "") {
-    const D = window.MachopoDash;
+    const D = window.MachopoSite;
     const q = params.search.trim().toLowerCase();
     const visible = rows.filter((r) => {
       if (scope === "enrolled" && r.enrolled.files.total === 0) return false;
@@ -265,7 +265,7 @@
   }
 
   function renderChangesPanel(latest, params) {
-    const D = window.MachopoDash;
+    const D = window.MachopoSite;
     const diffSummary = latest.diff || {
       total_regressions: 0,
       total_improvements: 0,
@@ -362,7 +362,7 @@
   }
 
   function renderOverview(params) {
-    const D = window.MachopoDash;
+    const D = window.MachopoSite;
     const root = document.getElementById("wpt-content");
     const latest = state.latest;
     const run = latest.run;
@@ -461,7 +461,7 @@
   }
 
   async function renderDirectoryView(params) {
-    const D = window.MachopoDash;
+    const D = window.MachopoSite;
     const root = document.getElementById("wpt-content");
     root.innerHTML = `${renderBreadcrumbs(params.dir, "", params.scope)}<div class="state-box"><h3>Loading directory…</h3><p class="mono">${D.escapeHtml(params.dir)}/</p></div>`;
 
@@ -624,7 +624,7 @@
   }
 
   async function renderTestView(params) {
-    const D = window.MachopoDash;
+    const D = window.MachopoSite;
     const root = document.getElementById("wpt-content");
     const testId = params.test.startsWith("/") ? params.test : "/" + params.test;
     const parentDir = parentDirOfTest(testId);
@@ -771,7 +771,7 @@
   }
 
   function wireDirSortAndSearch() {
-    const D = window.MachopoDash;
+    const D = window.MachopoSite;
     const searchEl = document.getElementById("dir-search");
     if (searchEl) {
       let timer = null;
@@ -800,7 +800,7 @@
   }
 
   function wireOverviewInteractions() {
-    const D = window.MachopoDash;
+    const D = window.MachopoSite;
     wireNavLinks();
     wireDirSortAndSearch();
 
@@ -834,7 +834,7 @@
   }
 
   function wireDirectoryInteractions() {
-    const D = window.MachopoDash;
+    const D = window.MachopoSite;
     wireNavLinks();
     wireDirSortAndSearch();
 
@@ -875,7 +875,7 @@
   }
 
   function wireTestInteractions() {
-    const D = window.MachopoDash;
+    const D = window.MachopoSite;
     wireNavLinks();
 
     document.querySelectorAll("button[data-status-filter]").forEach((btn) => {
@@ -930,7 +930,7 @@
   }
 
   async function initWpt() {
-    const D = window.MachopoDash;
+    const D = window.MachopoSite;
     const root = document.getElementById("wpt-content");
 
     document.querySelectorAll("#scope-toggle button").forEach((btn) => {
@@ -956,7 +956,7 @@
       root.innerHTML = D.renderStateBox(
         "No WPT data available",
         latestRes.ok ? "The latest WPT dataset is empty." : `Could not load ${DATA_BASE}/latest.json (${latestRes.error}).`,
-        "Run `python3 scripts/dashboard.py wpt-full` to generate data."
+        "Run `python3 scripts/metrics.py wpt-full` to generate data."
       );
       return;
     }
