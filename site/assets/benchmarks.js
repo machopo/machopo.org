@@ -230,7 +230,11 @@
     // Alerts.
     let alertsHtml = "";
     if (entry.chrome_baseline_drift) {
-      const driftPct = entry.chrome_drift_pct != null ? ` (${(entry.chrome_drift_pct * 100).toFixed(1)}%)` : "";
+      let driftPct = "";
+      if (entry.chrome_drift_pct != null && Number.isFinite(Number(entry.chrome_drift_pct))) {
+        const v = Number(entry.chrome_drift_pct);
+        driftPct = ` (${v > 0 ? "+" : ""}${v.toFixed(1)}%)`;
+      }
       alertsHtml += `
         <div class="alert alert-warn">
           <strong>Chrome baseline drift detected${D.escapeHtml(driftPct)}:</strong>
@@ -241,8 +245,15 @@
     }
     if (regressions.length > 0) {
       const topList = regressions.slice(0, 6).map((r) => {
+        if (r.reason) {
+          return `<code>${D.escapeHtml(r.suite)}</code> (${D.escapeHtml(r.reason)})`;
+        }
         const pct = r.ratio_change_pct != null ? r.ratio_change_pct : r.machopo_change_pct;
-        return `<code>${D.escapeHtml(r.suite)}</code> (+${(pct * 100).toFixed(1)}%)`;
+        if (pct != null && Number.isFinite(Number(pct))) {
+          const v = Number(pct);
+          return `<code>${D.escapeHtml(r.suite)}</code> (${v > 0 ? "+" : ""}${v.toFixed(1)}%)`;
+        }
+        return `<code>${D.escapeHtml(r.suite)}</code>`;
       }).join(", ");
       alertsHtml += `
         <div class="alert alert-danger">
