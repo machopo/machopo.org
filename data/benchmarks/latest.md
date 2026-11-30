@@ -1,46 +1,43 @@
 # Speedometer 3.1 Benchmark Summary
 
-- Run ID: `20261129T204019Z-421698b6`
-- Timestamp: `2026-11-29T20:40:19Z`
+- Run ID: `20261130T204313Z-eeafe2d1`
+- Timestamp: `2026-11-30T20:43:13Z`
 - Machine: `steam-machine` — Steam Machine (SteamOS) (AMD Custom CPU 1772, AMD Radeon Graphics (RADV NAVI33) (DiscreteGpu, Vulkan))
-- machopo: `421698b6eaa8` (`perf` profile), Chrome: `152.0.7977.82`
+- machopo: `eeafe2d1fa8c` (`perf` profile), Chrome: `152.0.7977.82`
 - Iterations: 10, Valid suites: 20/20
-- Speedometer 3.1 score: machopo `19.26` vs Chrome `27.76`
-- Geometric mean (`machopo / Chrome`): `1.44x`
-- Peak memory (max suite): `619.8 MiB`
+- Speedometer 3.1 score: machopo `19.29` vs Chrome `27.97`
+- Geometric mean (`machopo / Chrome`): `1.45x`
+- Peak memory (max suite): `655.1 MiB`
 
-> WARNING: Chrome baseline drifted by +6.08% on the same machine and Chrome version.
+## Regressions (5)
 
-## Regressions (6)
-
-- `TodoMVC-Lit-Complex-DOM`: ratio +7.1%
-- `TodoMVC-Backbone`: ratio +8.0%
-- `TodoMVC-Preact-Complex-DOM`: ratio +7.0%
-- `TodoMVC-Angular-Complex-DOM`: ratio +6.5%
-- `TodoMVC-React-Complex-DOM`: ratio +8.3%
-- `TodoMVC-JavaScript-ES6-Webpack-Complex-DOM`: ratio +7.9%
+- `TodoMVC-WebComponents`: machopo median +10.8%, ratio +10.8%
+- `TodoMVC-Vue`: machopo median +6.1%, ratio +6.1%
+- `TodoMVC-JavaScript-ES5`: ratio +5.4%
+- `NewsSite-Nuxt`: ratio +8.7%
+- `TodoMVC-JavaScript-ES6-Webpack-Complex-DOM`: ratio +5.2%
 
 ## Suites
 
 | Suite | machopo median (ms) | p95 (ms) | min (ms) | first (ms) | Chrome median (ms) | Ratio |
 | --- | --- | --- | --- | --- | --- | --- |
-| `TodoMVC-JavaScript-ES5` | 40.30 | 45.70 | 35.40 | 45.70 | 35.65 | 1.13x |
-| `TodoMVC-JavaScript-ES6-Webpack-Complex-DOM` | 55.15 | 70.20 | 51.10 | 62.60 | 33.05 | 1.67x |
-| `TodoMVC-WebComponents` | 31.95 | 36.70 | 30.00 | 32.20 | 20.25 | 1.58x |
-| `TodoMVC-React-Complex-DOM` | 42.00 | 53.30 | 38.50 | 53.30 | 31.75 | 1.32x |
-| `TodoMVC-React-Redux` | 42.35 | 55.60 | 40.00 | 55.60 | 37.65 | 1.12x |
-| `TodoMVC-Backbone` | 40.15 | 45.20 | 37.80 | 45.20 | 27.25 | 1.47x |
-| `TodoMVC-Angular-Complex-DOM` | 41.05 | 56.20 | 37.50 | 56.20 | 28.30 | 1.45x |
-| `TodoMVC-Vue` | 31.75 | 39.30 | 29.50 | 39.30 | 24.15 | 1.31x |
-| `TodoMVC-jQuery` | 149.50 | 172.70 | 129.20 | 152.50 | 102.55 | 1.46x |
-| `TodoMVC-Preact-Complex-DOM` | 22.10 | 25.10 | 20.60 | 24.20 | 14.30 | 1.55x |
-| `TodoMVC-Svelte-Complex-DOM` | 22.10 | 25.10 | 19.70 | 25.10 | 12.15 | 1.82x |
-| `TodoMVC-Lit-Complex-DOM` | 29.25 | 32.60 | 25.10 | 28.60 | 17.85 | 1.64x |
-| `NewsSite-Next` | 115.65 | 129.00 | 111.80 | 129.00 | 80.65 | 1.43x |
-| `NewsSite-Nuxt` | 102.75 | 124.10 | 95.90 | 103.90 | 65.80 | 1.56x |
-| `Editor-CodeMirror` | 30.05 | 47.00 | 25.90 | 47.00 | 19.85 | 1.51x |
-| `Editor-TipTap` | 126.60 | 146.50 | 122.60 | 146.50 | 53.65 | 2.36x |
-| `Charts-observable-plot` | 52.95 | 64.30 | 46.10 | 64.30 | 46.35 | 1.14x |
-| `Charts-chartjs` | 67.45 | 88.40 | 59.70 | 88.40 | 68.25 | 0.99x |
-| `React-Stockcharts-SVG` | 108.30 | 122.80 | 104.80 | 122.80 | 77.30 | 1.40x |
-| `Perf-Dashboard` | 82.15 | 93.00 | 76.40 | 82.50 | 57.90 | 1.42x |
+| `TodoMVC-JavaScript-ES5` | 42.10 | 46.30 | 39.40 | 46.30 | 35.35 | 1.19x |
+| `TodoMVC-JavaScript-ES6-Webpack-Complex-DOM` | 55.90 | 69.30 | 51.80 | 65.40 | 31.85 | 1.76x |
+| `TodoMVC-WebComponents` | 35.40 | 39.50 | 33.70 | 39.50 | 20.25 | 1.75x |
+| `TodoMVC-React-Complex-DOM` | 40.45 | 54.70 | 38.80 | 54.70 | 31.70 | 1.28x |
+| `TodoMVC-React-Redux` | 42.55 | 50.10 | 40.20 | 50.10 | 38.60 | 1.10x |
+| `TodoMVC-Backbone` | 37.60 | 43.90 | 33.20 | 43.90 | 27.60 | 1.36x |
+| `TodoMVC-Angular-Complex-DOM` | 40.80 | 52.30 | 38.10 | 52.30 | 30.75 | 1.33x |
+| `TodoMVC-Vue` | 33.70 | 39.50 | 32.80 | 39.50 | 24.15 | 1.40x |
+| `TodoMVC-jQuery` | 149.60 | 167.70 | 130.00 | 157.70 | 98.75 | 1.51x |
+| `TodoMVC-Preact-Complex-DOM` | 21.10 | 25.30 | 19.40 | 25.30 | 13.35 | 1.58x |
+| `TodoMVC-Svelte-Complex-DOM` | 21.60 | 24.00 | 17.00 | 24.00 | 11.95 | 1.81x |
+| `TodoMVC-Lit-Complex-DOM` | 27.60 | 30.40 | 25.20 | 30.40 | 16.85 | 1.64x |
+| `NewsSite-Next` | 112.80 | 127.50 | 111.00 | 127.50 | 81.15 | 1.39x |
+| `NewsSite-Nuxt` | 105.70 | 133.20 | 97.70 | 110.70 | 62.25 | 1.70x |
+| `Editor-CodeMirror` | 29.00 | 45.90 | 26.00 | 45.90 | 20.00 | 1.45x |
+| `Editor-TipTap` | 128.15 | 140.70 | 121.70 | 140.70 | 53.95 | 2.38x |
+| `Charts-observable-plot` | 54.55 | 63.70 | 48.20 | 63.70 | 46.00 | 1.19x |
+| `Charts-chartjs` | 63.70 | 87.70 | 58.30 | 87.70 | 70.75 | 0.90x |
+| `React-Stockcharts-SVG` | 110.85 | 129.60 | 103.60 | 124.20 | 75.80 | 1.46x |
+| `Perf-Dashboard` | 82.50 | 89.40 | 76.00 | 84.50 | 57.20 | 1.44x |
