@@ -11,942 +11,922 @@
   },
   "by_machine": {
     "steam-machine": {
-      "id": "20261130T204313Z-eeafe2d1",
-      "timestamp": "2026-11-30T20:43:13Z",
+      "id": "20261202T004714Z-98f7d19e",
+      "timestamp": "2026-12-02T00:47:14Z",
       "machine_id": "steam-machine",
-      "machopo_rev": "eeafe2d1fa8c",
+      "machopo_rev": "98f7d19efd30",
       "profile": "perf",
       "chrome_version": "152.0.7977.82",
       "iterations": 10,
       "valid_suites": 20,
       "total_suites": 20,
-      "score_machopo": 19.29,
-      "score_chrome": 27.97,
-      "ratio_geomean": 1.4498,
+      "score_machopo": 19.22,
+      "score_chrome": 27.78,
+      "ratio_geomean": 1.4455,
       "chrome_baseline_drift": false,
-      "peak_memory_mib": 655.1,
+      "peak_memory_mib": 632.0,
       "suites": {
         "TodoMVC-JavaScript-ES5": {
           "valid": true,
-          "machopo_median_ms": 42.1,
-          "machopo_p95_ms": 46.3,
-          "machopo_min_ms": 39.4,
-          "machopo_first_ms": 46.3,
-          "chrome_median_ms": 35.35,
-          "chrome_p95_ms": 53.3,
-          "chrome_min_ms": 32.3,
-          "chrome_first_ms": 53.3,
-          "ratio": 1.1909,
-          "peak_memory_mib": 412.5,
+          "machopo_median_ms": 42.45,
+          "machopo_p95_ms": 48.3,
+          "machopo_min_ms": 40.6,
+          "machopo_first_ms": 48.2,
+          "chrome_median_ms": 33.05,
+          "chrome_p95_ms": 57.2,
+          "chrome_min_ms": 29.0,
+          "chrome_first_ms": 57.2,
+          "ratio": 1.2844,
+          "peak_memory_mib": 409.3,
           "memory_by_process_mib": {
-            "browser": 165.7,
-            "renderer": 246.8,
-            "total": 412.5
+            "browser": 164.6,
+            "renderer": 244.7,
+            "total": 409.3
           },
           "tests": [
             {
               "name": "Adding100Items",
-              "machopo_sync_ms": 20.45,
-              "machopo_async_ms": 5.15,
-              "chrome_sync_ms": 19.9,
-              "chrome_async_ms": 3.0,
-              "ratio": 1.1179
+              "machopo_sync_ms": 21.65,
+              "machopo_async_ms": 5.5,
+              "chrome_sync_ms": 17.55,
+              "chrome_async_ms": 3.25,
+              "ratio": 1.3053
             },
             {
               "name": "CompletingAllItems",
-              "machopo_sync_ms": 6.8,
-              "machopo_async_ms": 3.2,
-              "chrome_sync_ms": 5.55,
-              "chrome_async_ms": 1.8,
-              "ratio": 1.3605
+              "machopo_sync_ms": 6.9,
+              "machopo_async_ms": 3.25,
+              "chrome_sync_ms": 5.1,
+              "chrome_async_ms": 2.1,
+              "ratio": 1.4097
             },
             {
               "name": "DeletingAllItems",
-              "machopo_sync_ms": 4.5,
-              "machopo_async_ms": 0.95,
-              "chrome_sync_ms": 4.1,
-              "chrome_async_ms": 0.4,
-              "ratio": 1.2111
+              "machopo_sync_ms": 4.55,
+              "machopo_async_ms": 1.0,
+              "chrome_sync_ms": 3.75,
+              "chrome_async_ms": 0.55,
+              "ratio": 1.2907
             }
           ]
         },
         "TodoMVC-JavaScript-ES6-Webpack-Complex-DOM": {
           "valid": true,
-          "machopo_median_ms": 55.9,
-          "machopo_p95_ms": 69.3,
-          "machopo_min_ms": 51.8,
-          "machopo_first_ms": 65.4,
-          "chrome_median_ms": 31.85,
-          "chrome_p95_ms": 47.8,
-          "chrome_min_ms": 28.1,
-          "chrome_first_ms": 41.5,
-          "ratio": 1.7551,
-          "peak_memory_mib": 544.5,
+          "machopo_median_ms": 55.05,
+          "machopo_p95_ms": 69.5,
+          "machopo_min_ms": 51.5,
+          "machopo_first_ms": 66.0,
+          "chrome_median_ms": 37.0,
+          "chrome_p95_ms": 47.4,
+          "chrome_min_ms": 32.6,
+          "chrome_first_ms": 41.6,
+          "ratio": 1.4878,
+          "peak_memory_mib": 540.7,
           "memory_by_process_mib": {
-            "browser": 179.0,
-            "renderer": 365.5,
-            "total": 544.5
+            "browser": 178.2,
+            "renderer": 362.5,
+            "total": 540.7
           },
           "tests": [
             {
               "name": "Adding100Items",
-              "machopo_sync_ms": 20.95,
-              "machopo_async_ms": 6.3,
-              "chrome_sync_ms": 14.6,
-              "chrome_async_ms": 3.3,
-              "ratio": 1.5223
+              "machopo_sync_ms": 21.8,
+              "machopo_async_ms": 6.8,
+              "chrome_sync_ms": 17.0,
+              "chrome_async_ms": 3.7,
+              "ratio": 1.3816
             },
             {
               "name": "CompletingAllItems",
-              "machopo_sync_ms": 12.3,
-              "machopo_async_ms": 5.35,
-              "chrome_sync_ms": 6.4,
-              "chrome_async_ms": 2.95,
-              "ratio": 1.8877
+              "machopo_sync_ms": 11.95,
+              "machopo_async_ms": 5.4,
+              "chrome_sync_ms": 6.9,
+              "chrome_async_ms": 3.15,
+              "ratio": 1.7264
             },
             {
               "name": "DeletingAllItems",
-              "machopo_sync_ms": 7.85,
-              "machopo_async_ms": 2.4,
+              "machopo_sync_ms": 8.0,
+              "machopo_async_ms": 2.5,
               "chrome_sync_ms": 4.05,
               "chrome_async_ms": 1.05,
-              "ratio": 2.0098
+              "ratio": 2.0588
             }
           ]
         },
         "TodoMVC-WebComponents": {
           "valid": true,
-          "machopo_median_ms": 35.4,
-          "machopo_p95_ms": 39.5,
-          "machopo_min_ms": 33.7,
-          "machopo_first_ms": 39.5,
-          "chrome_median_ms": 20.25,
-          "chrome_p95_ms": 31.3,
-          "chrome_min_ms": 18.5,
-          "chrome_first_ms": 31.3,
-          "ratio": 1.7481,
-          "peak_memory_mib": 398.8,
+          "machopo_median_ms": 34.6,
+          "machopo_p95_ms": 38.5,
+          "machopo_min_ms": 32.7,
+          "machopo_first_ms": 35.6,
+          "chrome_median_ms": 19.65,
+          "chrome_p95_ms": 30.5,
+          "chrome_min_ms": 17.3,
+          "chrome_first_ms": 30.5,
+          "ratio": 1.7608,
+          "peak_memory_mib": 392.4,
           "memory_by_process_mib": {
-            "browser": 166.6,
-            "renderer": 232.2,
-            "total": 398.8
+            "browser": 165.6,
+            "renderer": 226.7,
+            "total": 392.4
           },
           "tests": [
             {
               "name": "Adding100Items",
-              "machopo_sync_ms": 5.75,
-              "machopo_async_ms": 15.05,
-              "chrome_sync_ms": 5.6,
-              "chrome_async_ms": 5.6,
-              "ratio": 1.8571
+              "machopo_sync_ms": 5.55,
+              "machopo_async_ms": 14.55,
+              "chrome_sync_ms": 5.25,
+              "chrome_async_ms": 4.95,
+              "ratio": 1.9706
             },
             {
               "name": "CompletingAllItems",
               "machopo_sync_ms": 2.5,
-              "machopo_async_ms": 8.4,
-              "chrome_sync_ms": 2.95,
-              "chrome_async_ms": 2.45,
-              "ratio": 2.0185
+              "machopo_async_ms": 8.1,
+              "chrome_sync_ms": 2.8,
+              "chrome_async_ms": 2.35,
+              "ratio": 2.0583
             },
             {
               "name": "DeletingAllItems",
-              "machopo_sync_ms": 2.3,
-              "machopo_async_ms": 1.2,
-              "chrome_sync_ms": 3.0,
-              "chrome_async_ms": 0.45,
-              "ratio": 1.0145
+              "machopo_sync_ms": 2.25,
+              "machopo_async_ms": 1.1,
+              "chrome_sync_ms": 3.15,
+              "chrome_async_ms": 0.5,
+              "ratio": 0.9178
             }
           ]
         },
         "TodoMVC-React-Complex-DOM": {
           "valid": true,
-          "machopo_median_ms": 40.45,
-          "machopo_p95_ms": 54.7,
-          "machopo_min_ms": 38.8,
-          "machopo_first_ms": 54.7,
-          "chrome_median_ms": 31.7,
-          "chrome_p95_ms": 52.2,
-          "chrome_min_ms": 29.5,
-          "chrome_first_ms": 52.2,
-          "ratio": 1.276,
-          "peak_memory_mib": 599.2,
+          "machopo_median_ms": 41.15,
+          "machopo_p95_ms": 52.8,
+          "machopo_min_ms": 39.4,
+          "machopo_first_ms": 52.8,
+          "chrome_median_ms": 32.35,
+          "chrome_p95_ms": 49.5,
+          "chrome_min_ms": 29.2,
+          "chrome_first_ms": 49.5,
+          "ratio": 1.272,
+          "peak_memory_mib": 583.5,
           "memory_by_process_mib": {
-            "browser": 191.8,
-            "renderer": 407.5,
-            "total": 599.2
+            "browser": 180.9,
+            "renderer": 402.5,
+            "total": 583.5
           },
           "tests": [
             {
               "name": "Adding100Items",
-              "machopo_sync_ms": 13.85,
-              "machopo_async_ms": 6.2,
-              "chrome_sync_ms": 11.1,
-              "chrome_async_ms": 3.55,
-              "ratio": 1.3686
+              "machopo_sync_ms": 14.5,
+              "machopo_async_ms": 6.3,
+              "chrome_sync_ms": 12.55,
+              "chrome_async_ms": 3.6,
+              "ratio": 1.2879
             },
             {
               "name": "CompletingAllItems",
-              "machopo_sync_ms": 7.2,
-              "machopo_async_ms": 6.2,
-              "chrome_sync_ms": 7.65,
-              "chrome_async_ms": 3.15,
-              "ratio": 1.2407
+              "machopo_sync_ms": 7.35,
+              "machopo_async_ms": 5.9,
+              "chrome_sync_ms": 8.4,
+              "chrome_async_ms": 3.05,
+              "ratio": 1.1572
             },
             {
               "name": "DeletingAllItems",
               "machopo_sync_ms": 4.15,
-              "machopo_async_ms": 2.35,
-              "chrome_sync_ms": 4.65,
-              "chrome_async_ms": 1.1,
-              "ratio": 1.1304
+              "machopo_async_ms": 2.2,
+              "chrome_sync_ms": 4.85,
+              "chrome_async_ms": 1.15,
+              "ratio": 1.0583
             }
           ]
         },
         "TodoMVC-React-Redux": {
           "valid": true,
-          "machopo_median_ms": 42.55,
-          "machopo_p95_ms": 50.1,
-          "machopo_min_ms": 40.2,
-          "machopo_first_ms": 50.1,
-          "chrome_median_ms": 38.6,
-          "chrome_p95_ms": 65.8,
-          "chrome_min_ms": 32.2,
-          "chrome_first_ms": 65.8,
-          "ratio": 1.1023,
-          "peak_memory_mib": 416.7,
+          "machopo_median_ms": 42.7,
+          "machopo_p95_ms": 52.4,
+          "machopo_min_ms": 38.0,
+          "machopo_first_ms": 52.4,
+          "chrome_median_ms": 37.15,
+          "chrome_p95_ms": 67.5,
+          "chrome_min_ms": 34.3,
+          "chrome_first_ms": 67.5,
+          "ratio": 1.1494,
+          "peak_memory_mib": 412.2,
           "memory_by_process_mib": {
-            "browser": 170.6,
-            "renderer": 246.1,
-            "total": 416.7
+            "browser": 171.7,
+            "renderer": 240.5,
+            "total": 412.2
           },
           "tests": [
             {
               "name": "Adding100Items",
-              "machopo_sync_ms": 17.2,
+              "machopo_sync_ms": 16.45,
               "machopo_async_ms": 4.95,
-              "chrome_sync_ms": 14.8,
-              "chrome_async_ms": 2.85,
-              "ratio": 1.255
+              "chrome_sync_ms": 14.7,
+              "chrome_async_ms": 2.8,
+              "ratio": 1.2229
             },
             {
               "name": "CompletingAllItems",
-              "machopo_sync_ms": 11.25,
-              "machopo_async_ms": 2.95,
-              "chrome_sync_ms": 12.0,
-              "chrome_async_ms": 2.1,
-              "ratio": 1.0071
+              "machopo_sync_ms": 10.6,
+              "machopo_async_ms": 2.9,
+              "chrome_sync_ms": 11.65,
+              "chrome_async_ms": 2.05,
+              "ratio": 0.9854
             },
             {
               "name": "DeletingAllItems",
-              "machopo_sync_ms": 4.85,
+              "machopo_sync_ms": 5.2,
               "machopo_async_ms": 0.75,
-              "chrome_sync_ms": 5.95,
-              "chrome_async_ms": 0.5,
-              "ratio": 0.8682
+              "chrome_sync_ms": 5.75,
+              "chrome_async_ms": 0.45,
+              "ratio": 0.9597
             }
           ]
         },
         "TodoMVC-Backbone": {
           "valid": true,
-          "machopo_median_ms": 37.6,
-          "machopo_p95_ms": 43.9,
-          "machopo_min_ms": 33.2,
-          "machopo_first_ms": 43.9,
-          "chrome_median_ms": 27.6,
-          "chrome_p95_ms": 47.1,
-          "chrome_min_ms": 24.8,
-          "chrome_first_ms": 47.1,
-          "ratio": 1.3623,
-          "peak_memory_mib": 372.2,
+          "machopo_median_ms": 38.2,
+          "machopo_p95_ms": 44.7,
+          "machopo_min_ms": 32.2,
+          "machopo_first_ms": 44.7,
+          "chrome_median_ms": 29.25,
+          "chrome_p95_ms": 45.1,
+          "chrome_min_ms": 25.1,
+          "chrome_first_ms": 45.1,
+          "ratio": 1.306,
+          "peak_memory_mib": 373.6,
           "memory_by_process_mib": {
-            "browser": 167.7,
-            "renderer": 204.5,
-            "total": 372.2
+            "browser": 168.6,
+            "renderer": 205.0,
+            "total": 373.6
           },
           "tests": [
             {
               "name": "Adding100Items",
-              "machopo_sync_ms": 14.95,
-              "machopo_async_ms": 5.0,
-              "chrome_sync_ms": 12.1,
-              "chrome_async_ms": 2.65,
-              "ratio": 1.3525
+              "machopo_sync_ms": 16.1,
+              "machopo_async_ms": 4.85,
+              "chrome_sync_ms": 13.2,
+              "chrome_async_ms": 2.75,
+              "ratio": 1.3135
             },
             {
               "name": "CompletingAllItems",
-              "machopo_sync_ms": 6.8,
-              "machopo_async_ms": 6.25,
-              "chrome_sync_ms": 4.35,
-              "chrome_async_ms": 2.7,
-              "ratio": 1.8511
+              "machopo_sync_ms": 5.8,
+              "machopo_async_ms": 6.2,
+              "chrome_sync_ms": 5.05,
+              "chrome_async_ms": 3.1,
+              "ratio": 1.4724
             },
             {
               "name": "DeletingAllItems",
-              "machopo_sync_ms": 3.3,
-              "machopo_async_ms": 1.0,
-              "chrome_sync_ms": 4.9,
+              "machopo_sync_ms": 4.2,
+              "machopo_async_ms": 1.05,
+              "chrome_sync_ms": 4.3,
               "chrome_async_ms": 0.7,
-              "ratio": 0.7679
+              "ratio": 1.05
             }
           ]
         },
         "TodoMVC-Angular-Complex-DOM": {
           "valid": true,
-          "machopo_median_ms": 40.8,
-          "machopo_p95_ms": 52.3,
+          "machopo_median_ms": 39.95,
+          "machopo_p95_ms": 50.0,
           "machopo_min_ms": 38.1,
-          "machopo_first_ms": 52.3,
-          "chrome_median_ms": 30.75,
-          "chrome_p95_ms": 50.8,
-          "chrome_min_ms": 25.3,
-          "chrome_first_ms": 50.8,
-          "ratio": 1.3268,
-          "peak_memory_mib": 655.1,
+          "machopo_first_ms": 50.0,
+          "chrome_median_ms": 29.4,
+          "chrome_p95_ms": 48.5,
+          "chrome_min_ms": 25.1,
+          "chrome_first_ms": 48.5,
+          "ratio": 1.3588,
+          "peak_memory_mib": 632.0,
           "memory_by_process_mib": {
-            "browser": 180.3,
-            "renderer": 474.8,
-            "total": 655.1
+            "browser": 175.5,
+            "renderer": 456.5,
+            "total": 632.0
           },
           "tests": [
             {
               "name": "Adding100Items",
-              "machopo_sync_ms": 18.2,
-              "machopo_async_ms": 6.35,
+              "machopo_sync_ms": 17.55,
+              "machopo_async_ms": 5.9,
               "chrome_sync_ms": 14.45,
-              "chrome_async_ms": 3.45,
-              "ratio": 1.3715
+              "chrome_async_ms": 3.2,
+              "ratio": 1.3286
             },
             {
               "name": "CompletingAllItems",
-              "machopo_sync_ms": 4.55,
-              "machopo_async_ms": 5.75,
-              "chrome_sync_ms": 4.6,
-              "chrome_async_ms": 2.85,
-              "ratio": 1.3826
+              "machopo_sync_ms": 4.85,
+              "machopo_async_ms": 6.3,
+              "chrome_sync_ms": 4.15,
+              "chrome_async_ms": 3.05,
+              "ratio": 1.5486
             },
             {
               "name": "DeletingAllItems",
-              "machopo_sync_ms": 3.45,
+              "machopo_sync_ms": 3.4,
               "machopo_async_ms": 1.9,
-              "chrome_sync_ms": 3.85,
+              "chrome_sync_ms": 3.7,
               "chrome_async_ms": 0.6,
-              "ratio": 1.2022
+              "ratio": 1.2326
             }
           ]
         },
         "TodoMVC-Vue": {
           "valid": true,
-          "machopo_median_ms": 33.7,
-          "machopo_p95_ms": 39.5,
-          "machopo_min_ms": 32.8,
-          "machopo_first_ms": 39.5,
-          "chrome_median_ms": 24.15,
-          "chrome_p95_ms": 44.4,
-          "chrome_min_ms": 23.1,
-          "chrome_first_ms": 44.4,
-          "ratio": 1.3954,
-          "peak_memory_mib": 405.4,
+          "machopo_median_ms": 34.1,
+          "machopo_p95_ms": 42.2,
+          "machopo_min_ms": 30.7,
+          "machopo_first_ms": 42.2,
+          "chrome_median_ms": 23.55,
+          "chrome_p95_ms": 46.0,
+          "chrome_min_ms": 21.0,
+          "chrome_first_ms": 46.0,
+          "ratio": 1.448,
+          "peak_memory_mib": 404.4,
           "memory_by_process_mib": {
-            "browser": 176.7,
-            "renderer": 228.6,
-            "total": 405.4
+            "browser": 175.1,
+            "renderer": 229.3,
+            "total": 404.4
           },
           "tests": [
             {
               "name": "Adding100Items",
-              "machopo_sync_ms": 2.85,
-              "machopo_async_ms": 17.95,
-              "chrome_sync_ms": 2.1,
-              "chrome_async_ms": 11.4,
-              "ratio": 1.5407
+              "machopo_sync_ms": 2.75,
+              "machopo_async_ms": 18.45,
+              "chrome_sync_ms": 2.2,
+              "chrome_async_ms": 11.0,
+              "ratio": 1.6061
             },
             {
               "name": "CompletingAllItems",
-              "machopo_sync_ms": 1.15,
-              "machopo_async_ms": 7.5,
-              "chrome_sync_ms": 1.5,
+              "machopo_sync_ms": 1.1,
+              "machopo_async_ms": 7.4,
+              "chrome_sync_ms": 1.35,
               "chrome_async_ms": 5.05,
-              "ratio": 1.3206
+              "ratio": 1.3281
             },
             {
               "name": "DeletingAllItems",
-              "machopo_sync_ms": 1.8,
-              "machopo_async_ms": 2.0,
-              "chrome_sync_ms": 2.05,
+              "machopo_sync_ms": 1.9,
+              "machopo_async_ms": 2.1,
+              "chrome_sync_ms": 1.7,
               "chrome_async_ms": 1.8,
-              "ratio": 0.987
+              "ratio": 1.1429
             }
           ]
         },
         "TodoMVC-jQuery": {
           "valid": true,
-          "machopo_median_ms": 149.6,
-          "machopo_p95_ms": 167.7,
-          "machopo_min_ms": 130.0,
-          "machopo_first_ms": 157.7,
-          "chrome_median_ms": 98.75,
-          "chrome_p95_ms": 157.1,
-          "chrome_min_ms": 96.5,
-          "chrome_first_ms": 157.1,
-          "ratio": 1.5149,
-          "peak_memory_mib": 570.6,
+          "machopo_median_ms": 146.45,
+          "machopo_p95_ms": 161.6,
+          "machopo_min_ms": 127.0,
+          "machopo_first_ms": 156.3,
+          "chrome_median_ms": 100.25,
+          "chrome_p95_ms": 146.9,
+          "chrome_min_ms": 91.5,
+          "chrome_first_ms": 146.9,
+          "ratio": 1.4608,
+          "peak_memory_mib": 573.7,
           "memory_by_process_mib": {
-            "browser": 167.4,
-            "renderer": 403.2,
-            "total": 570.6
+            "browser": 169.9,
+            "renderer": 403.8,
+            "total": 573.7
           },
           "tests": [
             {
               "name": "Adding100Items",
-              "machopo_sync_ms": 36.8,
-              "machopo_async_ms": 5.45,
-              "chrome_sync_ms": 25.95,
+              "machopo_sync_ms": 37.25,
+              "machopo_async_ms": 5.35,
+              "chrome_sync_ms": 26.1,
               "chrome_async_ms": 2.4,
-              "ratio": 1.4903
+              "ratio": 1.4947
             },
             {
               "name": "CompletingAllItems",
-              "machopo_sync_ms": 67.3,
-              "machopo_async_ms": 5.65,
-              "chrome_sync_ms": 44.05,
-              "chrome_async_ms": 2.85,
-              "ratio": 1.5554
+              "machopo_sync_ms": 63.4,
+              "machopo_async_ms": 7.05,
+              "chrome_sync_ms": 43.35,
+              "chrome_async_ms": 2.4,
+              "ratio": 1.5399
             },
             {
               "name": "DeletingAllItems",
-              "machopo_sync_ms": 33.6,
-              "machopo_async_ms": 1.1,
-              "chrome_sync_ms": 22.1,
-              "chrome_async_ms": 0.6,
-              "ratio": 1.5286
+              "machopo_sync_ms": 30.35,
+              "machopo_async_ms": 1.0,
+              "chrome_sync_ms": 23.7,
+              "chrome_async_ms": 0.5,
+              "ratio": 1.2955
             }
           ]
         },
         "TodoMVC-Preact-Complex-DOM": {
           "valid": true,
-          "machopo_median_ms": 21.1,
-          "machopo_p95_ms": 25.3,
-          "machopo_min_ms": 19.4,
-          "machopo_first_ms": 25.3,
-          "chrome_median_ms": 13.35,
-          "chrome_p95_ms": 29.0,
-          "chrome_min_ms": 11.2,
-          "chrome_first_ms": 29.0,
-          "ratio": 1.5805,
-          "peak_memory_mib": 542.2,
+          "machopo_median_ms": 21.5,
+          "machopo_p95_ms": 26.3,
+          "machopo_min_ms": 19.3,
+          "machopo_first_ms": 24.3,
+          "chrome_median_ms": 13.1,
+          "chrome_p95_ms": 27.5,
+          "chrome_min_ms": 10.9,
+          "chrome_first_ms": 27.5,
+          "ratio": 1.6412,
+          "peak_memory_mib": 568.9,
           "memory_by_process_mib": {
-            "browser": 177.5,
-            "renderer": 364.7,
-            "total": 542.2
+            "browser": 174.2,
+            "renderer": 394.6,
+            "total": 568.9
           },
           "tests": [
             {
               "name": "Adding100Items",
-              "machopo_sync_ms": 1.7,
-              "machopo_async_ms": 8.85,
-              "chrome_sync_ms": 1.2,
-              "chrome_async_ms": 4.85,
-              "ratio": 1.7438
+              "machopo_sync_ms": 1.8,
+              "machopo_async_ms": 8.55,
+              "chrome_sync_ms": 1.1,
+              "chrome_async_ms": 5.2,
+              "ratio": 1.6429
             },
             {
               "name": "CompletingAllItems",
-              "machopo_sync_ms": 1.0,
-              "machopo_async_ms": 7.85,
-              "chrome_sync_ms": 1.15,
-              "chrome_async_ms": 4.1,
-              "ratio": 1.6857
+              "machopo_sync_ms": 1.25,
+              "machopo_async_ms": 7.3,
+              "chrome_sync_ms": 1.0,
+              "chrome_async_ms": 3.9,
+              "ratio": 1.7449
             },
             {
               "name": "DeletingAllItems",
-              "machopo_sync_ms": 0.4,
-              "machopo_async_ms": 2.25,
+              "machopo_sync_ms": 0.6,
+              "machopo_async_ms": 2.3,
               "chrome_sync_ms": 0.6,
               "chrome_async_ms": 1.2,
-              "ratio": 1.4722
+              "ratio": 1.6111
             }
           ]
         },
         "TodoMVC-Svelte-Complex-DOM": {
           "valid": true,
-          "machopo_median_ms": 21.6,
-          "machopo_p95_ms": 24.0,
-          "machopo_min_ms": 17.0,
-          "machopo_first_ms": 24.0,
-          "chrome_median_ms": 11.95,
+          "machopo_median_ms": 22.1,
+          "machopo_p95_ms": 25.4,
+          "machopo_min_ms": 20.3,
+          "machopo_first_ms": 25.4,
+          "chrome_median_ms": 11.2,
           "chrome_p95_ms": 23.9,
-          "chrome_min_ms": 10.5,
+          "chrome_min_ms": 9.7,
           "chrome_first_ms": 23.9,
-          "ratio": 1.8075,
-          "peak_memory_mib": 545.5,
+          "ratio": 1.9732,
+          "peak_memory_mib": 554.9,
           "memory_by_process_mib": {
-            "browser": 174.0,
-            "renderer": 371.5,
-            "total": 545.5
+            "browser": 177.3,
+            "renderer": 377.6,
+            "total": 554.9
           },
           "tests": [
             {
               "name": "Adding100Items",
-              "machopo_sync_ms": 2.0,
-              "machopo_async_ms": 9.1,
-              "chrome_sync_ms": 1.45,
-              "chrome_async_ms": 4.05,
-              "ratio": 2.0182
+              "machopo_sync_ms": 2.25,
+              "machopo_async_ms": 9.3,
+              "chrome_sync_ms": 1.3,
+              "chrome_async_ms": 4.15,
+              "ratio": 2.1193
             },
             {
               "name": "CompletingAllItems",
               "machopo_sync_ms": 1.0,
-              "machopo_async_ms": 6.15,
-              "chrome_sync_ms": 1.0,
-              "chrome_async_ms": 3.2,
-              "ratio": 1.7024
+              "machopo_async_ms": 6.55,
+              "chrome_sync_ms": 0.9,
+              "chrome_async_ms": 3.0,
+              "ratio": 1.9359
             },
             {
               "name": "DeletingAllItems",
-              "machopo_sync_ms": 0.5,
-              "machopo_async_ms": 2.25,
+              "machopo_sync_ms": 0.6,
+              "machopo_async_ms": 2.05,
               "chrome_sync_ms": 0.75,
               "chrome_async_ms": 1.2,
-              "ratio": 1.4103
+              "ratio": 1.359
             }
           ]
         },
         "TodoMVC-Lit-Complex-DOM": {
           "valid": true,
-          "machopo_median_ms": 27.6,
-          "machopo_p95_ms": 30.4,
-          "machopo_min_ms": 25.2,
-          "machopo_first_ms": 30.4,
-          "chrome_median_ms": 16.85,
-          "chrome_p95_ms": 35.5,
-          "chrome_min_ms": 15.5,
-          "chrome_first_ms": 35.5,
-          "ratio": 1.638,
-          "peak_memory_mib": 577.8,
+          "machopo_median_ms": 27.9,
+          "machopo_p95_ms": 31.9,
+          "machopo_min_ms": 25.7,
+          "machopo_first_ms": 31.9,
+          "chrome_median_ms": 17.0,
+          "chrome_p95_ms": 30.3,
+          "chrome_min_ms": 15.8,
+          "chrome_first_ms": 30.3,
+          "ratio": 1.6412,
+          "peak_memory_mib": 583.8,
           "memory_by_process_mib": {
-            "browser": 177.3,
-            "renderer": 400.4,
-            "total": 577.8
+            "browser": 178.8,
+            "renderer": 405.0,
+            "total": 583.8
           },
           "tests": [
             {
               "name": "Adding100Items",
-              "machopo_sync_ms": 1.7,
-              "machopo_async_ms": 12.9,
-              "chrome_sync_ms": 1.45,
-              "chrome_async_ms": 7.0,
-              "ratio": 1.7278
+              "machopo_sync_ms": 1.9,
+              "machopo_async_ms": 12.6,
+              "chrome_sync_ms": 1.35,
+              "chrome_async_ms": 7.25,
+              "ratio": 1.686
             },
             {
               "name": "CompletingAllItems",
               "machopo_sync_ms": 1.6,
-              "machopo_async_ms": 7.75,
-              "chrome_sync_ms": 1.6,
-              "chrome_async_ms": 3.95,
-              "ratio": 1.6847
+              "machopo_async_ms": 7.8,
+              "chrome_sync_ms": 1.4,
+              "chrome_async_ms": 4.0,
+              "ratio": 1.7407
             },
             {
               "name": "DeletingAllItems",
-              "machopo_sync_ms": 1.4,
-              "machopo_async_ms": 2.15,
-              "chrome_sync_ms": 1.45,
-              "chrome_async_ms": 1.6,
-              "ratio": 1.1639
+              "machopo_sync_ms": 1.3,
+              "machopo_async_ms": 2.1,
+              "chrome_sync_ms": 1.35,
+              "chrome_async_ms": 1.55,
+              "ratio": 1.1724
             }
           ]
         },
         "NewsSite-Next": {
           "valid": true,
-          "machopo_median_ms": 112.8,
-          "machopo_p95_ms": 127.5,
-          "machopo_min_ms": 111.0,
-          "machopo_first_ms": 127.5,
-          "chrome_median_ms": 81.15,
-          "chrome_p95_ms": 92.2,
-          "chrome_min_ms": 76.8,
-          "chrome_first_ms": 89.8,
-          "ratio": 1.39,
-          "peak_memory_mib": 597.1,
+          "machopo_median_ms": 115.25,
+          "machopo_p95_ms": 124.2,
+          "machopo_min_ms": 110.4,
+          "machopo_first_ms": 122.1,
+          "chrome_median_ms": 80.8,
+          "chrome_p95_ms": 92.8,
+          "chrome_min_ms": 75.8,
+          "chrome_first_ms": 88.0,
+          "ratio": 1.4264,
+          "peak_memory_mib": 612.1,
           "memory_by_process_mib": {
-            "browser": 178.5,
-            "renderer": 418.6,
-            "total": 597.1
+            "browser": 180.5,
+            "renderer": 431.6,
+            "total": 612.1
           },
           "tests": [
             {
               "name": "NavigateToUS",
-              "machopo_sync_ms": 18.1,
-              "machopo_async_ms": 21.65,
-              "chrome_sync_ms": 13.7,
-              "chrome_async_ms": 15.2,
-              "ratio": 1.3754
+              "machopo_sync_ms": 19.0,
+              "machopo_async_ms": 22.8,
+              "chrome_sync_ms": 14.5,
+              "chrome_async_ms": 15.0,
+              "ratio": 1.4169
             },
             {
               "name": "NavigateToWorld",
-              "machopo_sync_ms": 16.55,
-              "machopo_async_ms": 20.05,
-              "chrome_sync_ms": 11.5,
-              "chrome_async_ms": 13.9,
-              "ratio": 1.4409
+              "machopo_sync_ms": 16.65,
+              "machopo_async_ms": 19.75,
+              "chrome_sync_ms": 11.6,
+              "chrome_async_ms": 13.95,
+              "ratio": 1.4247
             },
             {
               "name": "NavigateToPolitics",
-              "machopo_sync_ms": 16.2,
-              "machopo_async_ms": 19.55,
-              "chrome_sync_ms": 11.25,
-              "chrome_async_ms": 14.7,
-              "ratio": 1.3776
+              "machopo_sync_ms": 16.05,
+              "machopo_async_ms": 19.95,
+              "chrome_sync_ms": 11.45,
+              "chrome_async_ms": 14.1,
+              "ratio": 1.409
             }
           ]
         },
         "NewsSite-Nuxt": {
           "valid": true,
-          "machopo_median_ms": 105.7,
-          "machopo_p95_ms": 133.2,
-          "machopo_min_ms": 97.7,
-          "machopo_first_ms": 110.7,
-          "chrome_median_ms": 62.25,
-          "chrome_p95_ms": 76.0,
-          "chrome_min_ms": 57.7,
-          "chrome_first_ms": 76.0,
-          "ratio": 1.698,
-          "peak_memory_mib": 596.1,
+          "machopo_median_ms": 103.1,
+          "machopo_p95_ms": 121.0,
+          "machopo_min_ms": 97.6,
+          "machopo_first_ms": 106.4,
+          "chrome_median_ms": 63.15,
+          "chrome_p95_ms": 75.7,
+          "chrome_min_ms": 58.1,
+          "chrome_first_ms": 75.2,
+          "ratio": 1.6326,
+          "peak_memory_mib": 585.0,
           "memory_by_process_mib": {
-            "browser": 177.9,
-            "renderer": 418.3,
-            "total": 596.1
+            "browser": 178.1,
+            "renderer": 406.9,
+            "total": 585.0
           },
           "tests": [
             {
               "name": "NavigateToUS",
-              "machopo_sync_ms": 13.65,
-              "machopo_async_ms": 23.1,
-              "chrome_sync_ms": 8.2,
-              "chrome_async_ms": 13.0,
-              "ratio": 1.7335
+              "machopo_sync_ms": 13.2,
+              "machopo_async_ms": 23.15,
+              "chrome_sync_ms": 7.9,
+              "chrome_async_ms": 12.65,
+              "ratio": 1.7689
             },
             {
               "name": "NavigateToWorld",
-              "machopo_sync_ms": 13.3,
-              "machopo_async_ms": 20.15,
-              "chrome_sync_ms": 7.95,
-              "chrome_async_ms": 12.4,
-              "ratio": 1.6437
+              "machopo_sync_ms": 12.9,
+              "machopo_async_ms": 19.8,
+              "chrome_sync_ms": 8.05,
+              "chrome_async_ms": 11.9,
+              "ratio": 1.6391
             },
             {
               "name": "NavigateToPolitics",
               "machopo_sync_ms": 13.0,
-              "machopo_async_ms": 18.65,
-              "chrome_sync_ms": 7.95,
-              "chrome_async_ms": 12.0,
-              "ratio": 1.5865
+              "machopo_async_ms": 18.4,
+              "chrome_sync_ms": 8.4,
+              "chrome_async_ms": 11.6,
+              "ratio": 1.57
             }
           ]
         },
         "Editor-CodeMirror": {
           "valid": true,
-          "machopo_median_ms": 29.0,
-          "machopo_p95_ms": 45.9,
-          "machopo_min_ms": 26.0,
-          "machopo_first_ms": 45.9,
-          "chrome_median_ms": 20.0,
-          "chrome_p95_ms": 48.2,
-          "chrome_min_ms": 18.5,
-          "chrome_first_ms": 48.2,
-          "ratio": 1.45,
-          "peak_memory_mib": 464.9,
+          "machopo_median_ms": 31.5,
+          "machopo_p95_ms": 46.5,
+          "machopo_min_ms": 26.4,
+          "machopo_first_ms": 46.5,
+          "chrome_median_ms": 19.1,
+          "chrome_p95_ms": 54.0,
+          "chrome_min_ms": 18.2,
+          "chrome_first_ms": 54.0,
+          "ratio": 1.6492,
+          "peak_memory_mib": 455.5,
           "memory_by_process_mib": {
-            "browser": 184.2,
-            "renderer": 280.7,
-            "total": 464.9
+            "browser": 178.5,
+            "renderer": 277.0,
+            "total": 455.5
           },
           "tests": [
             {
               "name": "Long",
-              "machopo_sync_ms": 7.95,
-              "machopo_async_ms": 6.9,
-              "chrome_sync_ms": 5.85,
+              "machopo_sync_ms": 8.25,
+              "machopo_async_ms": 7.6,
+              "chrome_sync_ms": 5.9,
               "chrome_async_ms": 3.4,
-              "ratio": 1.6054
+              "ratio": 1.7043
             },
             {
               "name": "Highlight",
-              "machopo_sync_ms": 11.4,
-              "machopo_async_ms": 1.35,
+              "machopo_sync_ms": 13.85,
+              "machopo_async_ms": 1.75,
               "chrome_sync_ms": 8.85,
               "chrome_async_ms": 1.3,
-              "ratio": 1.2562
+              "ratio": 1.5369
             }
           ]
         },
         "Editor-TipTap": {
           "valid": true,
-          "machopo_median_ms": 128.15,
-          "machopo_p95_ms": 140.7,
-          "machopo_min_ms": 121.7,
-          "machopo_first_ms": 140.7,
-          "chrome_median_ms": 53.95,
-          "chrome_p95_ms": 85.5,
-          "chrome_min_ms": 52.7,
-          "chrome_first_ms": 85.5,
-          "ratio": 2.3753,
-          "peak_memory_mib": 507.9,
+          "machopo_median_ms": 128.35,
+          "machopo_p95_ms": 141.0,
+          "machopo_min_ms": 121.9,
+          "machopo_first_ms": 141.0,
+          "chrome_median_ms": 56.55,
+          "chrome_p95_ms": 90.1,
+          "chrome_min_ms": 48.4,
+          "chrome_first_ms": 90.1,
+          "ratio": 2.2697,
+          "peak_memory_mib": 513.7,
           "memory_by_process_mib": {
-            "browser": 174.3,
-            "renderer": 333.6,
-            "total": 507.9
+            "browser": 171.5,
+            "renderer": 342.2,
+            "total": 513.7
           },
           "tests": [
             {
               "name": "Long",
-              "machopo_sync_ms": 60.35,
-              "machopo_async_ms": 5.5,
-              "chrome_sync_ms": 29.15,
-              "chrome_async_ms": 1.9,
-              "ratio": 2.1208
+              "machopo_sync_ms": 61.55,
+              "machopo_async_ms": 5.45,
+              "chrome_sync_ms": 28.7,
+              "chrome_async_ms": 1.0,
+              "ratio": 2.2559
             },
             {
               "name": "Highlight",
-              "machopo_sync_ms": 56.4,
-              "machopo_async_ms": 3.8,
-              "chrome_sync_ms": 21.25,
-              "chrome_async_ms": 2.35,
-              "ratio": 2.5508
+              "machopo_sync_ms": 56.15,
+              "machopo_async_ms": 3.95,
+              "chrome_sync_ms": 24.45,
+              "chrome_async_ms": 2.4,
+              "ratio": 2.2384
             }
           ]
         },
         "Charts-observable-plot": {
           "valid": true,
-          "machopo_median_ms": 54.55,
-          "machopo_p95_ms": 63.7,
-          "machopo_min_ms": 48.2,
-          "machopo_first_ms": 63.7,
-          "chrome_median_ms": 46.0,
-          "chrome_p95_ms": 66.8,
-          "chrome_min_ms": 38.7,
-          "chrome_first_ms": 66.8,
-          "ratio": 1.1859,
-          "peak_memory_mib": 511.8,
+          "machopo_median_ms": 53.85,
+          "machopo_p95_ms": 67.7,
+          "machopo_min_ms": 48.8,
+          "machopo_first_ms": 67.7,
+          "chrome_median_ms": 46.4,
+          "chrome_p95_ms": 69.1,
+          "chrome_min_ms": 40.1,
+          "chrome_first_ms": 69.1,
+          "ratio": 1.1606,
+          "peak_memory_mib": 509.4,
           "memory_by_process_mib": {
-            "browser": 174.7,
-            "renderer": 337.1,
-            "total": 511.8
+            "browser": 168.8,
+            "renderer": 340.6,
+            "total": 509.4
           },
           "tests": [
             {
               "name": "Stacked by 6",
-              "machopo_sync_ms": 12.05,
+              "machopo_sync_ms": 12.3,
               "machopo_async_ms": 5.45,
-              "chrome_sync_ms": 14.2,
-              "chrome_async_ms": 3.05,
-              "ratio": 1.0145
+              "chrome_sync_ms": 14.1,
+              "chrome_async_ms": 3.2,
+              "ratio": 1.026
             },
             {
               "name": "Stacked by 20",
-              "machopo_sync_ms": 13.0,
-              "machopo_async_ms": 10.4,
-              "chrome_sync_ms": 14.1,
-              "chrome_async_ms": 4.2,
-              "ratio": 1.2787
+              "machopo_sync_ms": 13.45,
+              "machopo_async_ms": 10.75,
+              "chrome_sync_ms": 13.75,
+              "chrome_async_ms": 4.55,
+              "ratio": 1.3224
             },
             {
               "name": "Dotted",
-              "machopo_sync_ms": 4.85,
-              "machopo_async_ms": 7.2,
-              "chrome_sync_ms": 7.0,
-              "chrome_async_ms": 3.75,
-              "ratio": 1.1209
+              "machopo_sync_ms": 4.75,
+              "machopo_async_ms": 6.5,
+              "chrome_sync_ms": 6.35,
+              "chrome_async_ms": 3.45,
+              "ratio": 1.148
             }
           ]
         },
         "Charts-chartjs": {
           "valid": true,
-          "machopo_median_ms": 63.7,
-          "machopo_p95_ms": 87.7,
-          "machopo_min_ms": 58.3,
-          "machopo_first_ms": 87.7,
-          "chrome_median_ms": 70.75,
-          "chrome_p95_ms": 116.3,
-          "chrome_min_ms": 67.0,
-          "chrome_first_ms": 116.3,
-          "ratio": 0.9004,
-          "peak_memory_mib": 482.7,
+          "machopo_median_ms": 64.4,
+          "machopo_p95_ms": 90.5,
+          "machopo_min_ms": 58.0,
+          "machopo_first_ms": 90.5,
+          "chrome_median_ms": 79.5,
+          "chrome_p95_ms": 122.9,
+          "chrome_min_ms": 66.7,
+          "chrome_first_ms": 122.9,
+          "ratio": 0.8101,
+          "peak_memory_mib": 503.3,
           "memory_by_process_mib": {
-            "browser": 181.3,
-            "renderer": 301.3,
-            "total": 482.7
+            "browser": 185.7,
+            "renderer": 317.6,
+            "total": 503.3
           },
           "tests": [
             {
               "name": "Draw scatter",
-              "machopo_sync_ms": 27.3,
-              "machopo_async_ms": 0.45,
-              "chrome_sync_ms": 15.8,
-              "chrome_async_ms": 11.7,
-              "ratio": 1.0091
+              "machopo_sync_ms": 28.45,
+              "machopo_async_ms": 0.8,
+              "chrome_sync_ms": 20.8,
+              "chrome_async_ms": 11.8,
+              "ratio": 0.8972
             },
             {
               "name": "Show tooltip",
-              "machopo_sync_ms": 0.45,
-              "machopo_async_ms": 16.1,
-              "chrome_sync_ms": 0.4,
-              "chrome_async_ms": 17.15,
-              "ratio": 0.943
+              "machopo_sync_ms": 0.5,
+              "machopo_async_ms": 15.4,
+              "chrome_sync_ms": 0.5,
+              "chrome_async_ms": 19.05,
+              "ratio": 0.8133
             },
             {
               "name": "Draw opaque scatter",
-              "machopo_sync_ms": 17.25,
+              "machopo_sync_ms": 17.45,
               "machopo_async_ms": 0.3,
-              "chrome_sync_ms": 12.7,
-              "chrome_async_ms": 11.55,
-              "ratio": 0.7237
+              "chrome_sync_ms": 14.25,
+              "chrome_async_ms": 12.1,
+              "ratio": 0.6736
             }
           ]
         },
         "React-Stockcharts-SVG": {
           "valid": true,
-          "machopo_median_ms": 110.85,
-          "machopo_p95_ms": 129.6,
-          "machopo_min_ms": 103.6,
-          "machopo_first_ms": 124.2,
-          "chrome_median_ms": 75.8,
-          "chrome_p95_ms": 96.7,
-          "chrome_min_ms": 67.3,
-          "chrome_first_ms": 94.6,
-          "ratio": 1.4624,
-          "peak_memory_mib": 526.7,
+          "machopo_median_ms": 110.05,
+          "machopo_p95_ms": 123.7,
+          "machopo_min_ms": 107.4,
+          "machopo_first_ms": 123.7,
+          "chrome_median_ms": 75.3,
+          "chrome_p95_ms": 95.0,
+          "chrome_min_ms": 68.8,
+          "chrome_first_ms": 93.3,
+          "ratio": 1.4615,
+          "peak_memory_mib": 532.2,
           "memory_by_process_mib": {
-            "browser": 172.2,
-            "renderer": 354.5,
-            "total": 526.7
+            "browser": 173.1,
+            "renderer": 359.1,
+            "total": 532.2
           },
           "tests": [
             {
               "name": "Render",
-              "machopo_sync_ms": 21.75,
-              "machopo_async_ms": 4.8,
-              "chrome_sync_ms": 20.65,
+              "machopo_sync_ms": 24.45,
+              "machopo_async_ms": 4.75,
+              "chrome_sync_ms": 22.0,
               "chrome_async_ms": 2.75,
-              "ratio": 1.1346
+              "ratio": 1.1798
             },
             {
               "name": "PanTheChart",
-              "machopo_sync_ms": 11.9,
-              "machopo_async_ms": 16.7,
+              "machopo_sync_ms": 12.25,
+              "machopo_async_ms": 16.75,
               "chrome_sync_ms": 3.05,
-              "chrome_async_ms": 11.6,
-              "ratio": 1.9522
+              "chrome_async_ms": 11.5,
+              "ratio": 1.9931
             },
             {
               "name": "ZoomTheChart",
-              "machopo_sync_ms": 51.9,
-              "machopo_async_ms": 1.95,
-              "chrome_sync_ms": 33.25,
-              "chrome_async_ms": 1.1,
-              "ratio": 1.5677
+              "machopo_sync_ms": 50.05,
+              "machopo_async_ms": 1.75,
+              "chrome_sync_ms": 35.85,
+              "chrome_async_ms": 1.0,
+              "ratio": 1.4057
             }
           ]
         },
         "Perf-Dashboard": {
           "valid": true,
-          "machopo_median_ms": 82.5,
-          "machopo_p95_ms": 89.4,
-          "machopo_min_ms": 76.0,
-          "machopo_first_ms": 84.5,
-          "chrome_median_ms": 57.2,
-          "chrome_p95_ms": 67.9,
-          "chrome_min_ms": 53.9,
-          "chrome_first_ms": 67.9,
-          "ratio": 1.4423,
-          "peak_memory_mib": 491.2,
+          "machopo_median_ms": 80.65,
+          "machopo_p95_ms": 96.7,
+          "machopo_min_ms": 76.5,
+          "machopo_first_ms": 83.9,
+          "chrome_median_ms": 59.75,
+          "chrome_p95_ms": 72.0,
+          "chrome_min_ms": 55.2,
+          "chrome_first_ms": 72.0,
+          "ratio": 1.3498,
+          "peak_memory_mib": 490.6,
           "memory_by_process_mib": {
-            "browser": 175.0,
-            "renderer": 316.2,
-            "total": 491.2
+            "browser": 174.7,
+            "renderer": 315.9,
+            "total": 490.6
           },
           "tests": [
             {
               "name": "Render",
-              "machopo_sync_ms": 13.05,
-              "machopo_async_ms": 1.9,
-              "chrome_sync_ms": 8.1,
-              "chrome_async_ms": 4.7,
-              "ratio": 1.168
+              "machopo_sync_ms": 13.35,
+              "machopo_async_ms": 1.65,
+              "chrome_sync_ms": 8.0,
+              "chrome_async_ms": 5.1,
+              "ratio": 1.145
             },
             {
               "name": "SelectingPoints",
-              "machopo_sync_ms": 36.85,
+              "machopo_sync_ms": 36.2,
               "machopo_async_ms": 0.7,
-              "chrome_sync_ms": 20.9,
+              "chrome_sync_ms": 23.2,
               "chrome_async_ms": 7.2,
-              "ratio": 1.3363
+              "ratio": 1.2138
             },
             {
               "name": "SelectingRange",
-              "machopo_sync_ms": 26.45,
-              "machopo_async_ms": 0.9,
-              "chrome_sync_ms": 11.9,
-              "chrome_async_ms": 3.7,
-              "ratio": 1.7532
+              "machopo_sync_ms": 26.25,
+              "machopo_async_ms": 0.65,
+              "chrome_sync_ms": 11.75,
+              "chrome_async_ms": 3.65,
+              "ratio": 1.7468
             }
           ]
         }
       },
-      "chrome_drift_pct": 0.76,
+      "chrome_drift_pct": -0.68,
       "regressions": [
         {
-          "suite": "TodoMVC-WebComponents",
-          "reason": "machopo median +10.8%, ratio +10.8%",
-          "prev_machopo_median_ms": 31.95,
-          "machopo_median_ms": 35.4,
-          "machopo_change_pct": 10.8,
-          "prev_ratio": 1.5778,
-          "ratio": 1.7481,
-          "ratio_change_pct": 10.79
+          "suite": "Editor-CodeMirror",
+          "reason": "machopo median +8.6%, ratio +13.7%",
+          "prev_machopo_median_ms": 29.0,
+          "machopo_median_ms": 31.5,
+          "machopo_change_pct": 8.62,
+          "prev_ratio": 1.45,
+          "ratio": 1.6492,
+          "ratio_change_pct": 13.74
         },
         {
-          "suite": "TodoMVC-Vue",
-          "reason": "machopo median +6.1%, ratio +6.1%",
-          "prev_machopo_median_ms": 31.75,
-          "machopo_median_ms": 33.7,
-          "machopo_change_pct": 6.14,
-          "prev_ratio": 1.3147,
-          "ratio": 1.3954,
-          "ratio_change_pct": 6.14
+          "suite": "TodoMVC-Svelte-Complex-DOM",
+          "reason": "ratio +9.2%",
+          "prev_machopo_median_ms": 21.6,
+          "machopo_median_ms": 22.1,
+          "machopo_change_pct": 2.31,
+          "prev_ratio": 1.8075,
+          "ratio": 1.9732,
+          "ratio_change_pct": 9.17
         },
         {
           "suite": "TodoMVC-JavaScript-ES5",
-          "reason": "ratio +5.4%",
-          "prev_machopo_median_ms": 40.3,
-          "machopo_median_ms": 42.1,
-          "machopo_change_pct": 4.47,
-          "prev_ratio": 1.1304,
-          "ratio": 1.1909,
-          "ratio_change_pct": 5.35
-        },
-        {
-          "suite": "NewsSite-Nuxt",
-          "reason": "ratio +8.7%",
-          "prev_machopo_median_ms": 102.75,
-          "machopo_median_ms": 105.7,
-          "machopo_change_pct": 2.87,
-          "prev_ratio": 1.5616,
-          "ratio": 1.698,
-          "ratio_change_pct": 8.73
-        },
-        {
-          "suite": "TodoMVC-JavaScript-ES6-Webpack-Complex-DOM",
-          "reason": "ratio +5.2%",
-          "prev_machopo_median_ms": 55.15,
-          "machopo_median_ms": 55.9,
-          "machopo_change_pct": 1.36,
-          "prev_ratio": 1.6687,
-          "ratio": 1.7551,
-          "ratio_change_pct": 5.18
+          "reason": "ratio +7.9%",
+          "prev_machopo_median_ms": 42.1,
+          "machopo_median_ms": 42.45,
+          "machopo_change_pct": 0.83,
+          "prev_ratio": 1.1909,
+          "ratio": 1.2844,
+          "ratio_change_pct": 7.85
         }
       ],
       "environment": {
-        "date": "2026-12-01",
-        "machopo": "eeafe2d1fa8c",
+        "date": "2026-12-02",
+        "machopo": "98f7d19efd30",
         "profile": "perf",
         "chrome": "152.0.7977.82",
         "os": "Linux-7.2.7-valve2-2-neptune-72-g31504582a073-x86_64-with-glibc2.39",
