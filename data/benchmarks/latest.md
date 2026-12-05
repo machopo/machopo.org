@@ -1,42 +1,35 @@
 # Speedometer 3.1 Benchmark Summary
 
-- Run ID: `20261204T203809Z-9df93d25`
-- Timestamp: `2026-12-04T20:38:09Z`
+- Run ID: `20261205T204113Z-af82e6f4`
+- Timestamp: `2026-12-05T20:41:13Z`
 - Machine: `steam-machine` — Steam Machine (SteamOS) (AMD Custom CPU 1772, AMD Radeon Graphics (RADV NAVI33) (DiscreteGpu, Vulkan))
-- machopo: `9df93d259152` (`perf` profile), Chrome: `152.0.7977.82`
+- machopo: `af82e6f4cccb` (`perf` profile), Chrome: `152.0.7977.82`
 - Iterations: 10, Valid suites: 20/20
-- Speedometer 3.1 score: machopo `20.1` vs Chrome `27.72`
-- Geometric mean (`machopo / Chrome`): `1.38x`
-- Peak memory (max suite): `617.7 MiB`
-
-## Regressions (4)
-
-- `Charts-chartjs`: ratio +7.5%
-- `TodoMVC-JavaScript-ES6-Webpack-Complex-DOM`: ratio +6.1%
-- `TodoMVC-Angular-Complex-DOM`: ratio +7.1%
-- `TodoMVC-jQuery`: ratio +6.6%
+- Speedometer 3.1 score: machopo `22.35` vs Chrome `27.97`
+- Geometric mean (`machopo / Chrome`): `1.25x`
+- Peak memory (max suite): `588.8 MiB`
 
 ## Suites
 
 | Suite | machopo median (ms) | p95 (ms) | min (ms) | first (ms) | Chrome median (ms) | Ratio |
 | --- | --- | --- | --- | --- | --- | --- |
-| `TodoMVC-JavaScript-ES5` | 40.55 | 49.70 | 36.80 | 49.70 | 35.45 | 1.14x |
-| `TodoMVC-JavaScript-ES6-Webpack-Complex-DOM` | 54.15 | 67.00 | 49.50 | 58.20 | 32.10 | 1.69x |
-| `TodoMVC-WebComponents` | 29.70 | 32.30 | 27.50 | 30.40 | 20.00 | 1.49x |
-| `TodoMVC-React-Complex-DOM` | 40.15 | 50.20 | 38.20 | 50.20 | 33.05 | 1.21x |
-| `TodoMVC-React-Redux` | 39.70 | 48.50 | 38.40 | 48.50 | 38.40 | 1.03x |
-| `TodoMVC-Backbone` | 37.25 | 44.50 | 33.80 | 44.50 | 28.50 | 1.31x |
-| `TodoMVC-Angular-Complex-DOM` | 39.75 | 50.50 | 36.10 | 50.50 | 29.25 | 1.36x |
-| `TodoMVC-Vue` | 32.40 | 39.10 | 30.30 | 39.10 | 23.60 | 1.37x |
-| `TodoMVC-jQuery` | 148.30 | 161.60 | 127.80 | 156.50 | 98.40 | 1.51x |
-| `TodoMVC-Preact-Complex-DOM` | 19.55 | 22.60 | 16.30 | 22.60 | 14.20 | 1.38x |
-| `TodoMVC-Svelte-Complex-DOM` | 20.40 | 23.80 | 18.60 | 23.80 | 12.00 | 1.70x |
-| `TodoMVC-Lit-Complex-DOM` | 28.95 | 32.10 | 23.80 | 32.10 | 18.45 | 1.57x |
-| `NewsSite-Next` | 101.20 | 120.10 | 100.30 | 113.60 | 82.40 | 1.23x |
-| `NewsSite-Nuxt` | 93.65 | 116.70 | 85.90 | 97.20 | 60.95 | 1.54x |
-| `Editor-CodeMirror` | 27.60 | 46.30 | 25.90 | 46.30 | 20.80 | 1.33x |
-| `Editor-TipTap` | 167.05 | 182.80 | 157.00 | 182.80 | 54.80 | 3.05x |
-| `Charts-observable-plot` | 47.20 | 60.20 | 43.30 | 60.20 | 40.70 | 1.16x |
-| `Charts-chartjs` | 67.45 | 82.50 | 61.70 | 82.50 | 71.80 | 0.94x |
-| `React-Stockcharts-SVG` | 101.60 | 115.10 | 94.30 | 115.10 | 77.90 | 1.30x |
-| `Perf-Dashboard` | 71.50 | 91.90 | 64.10 | 71.90 | 60.75 | 1.18x |
+| `TodoMVC-JavaScript-ES5` | 39.70 | 47.10 | 35.40 | 47.10 | 33.30 | 1.19x |
+| `TodoMVC-JavaScript-ES6-Webpack-Complex-DOM` | 51.00 | 57.20 | 48.90 | 57.20 | 35.15 | 1.45x |
+| `TodoMVC-WebComponents` | 25.80 | 32.50 | 24.20 | 27.80 | 20.25 | 1.27x |
+| `TodoMVC-React-Complex-DOM` | 39.25 | 43.80 | 38.40 | 43.50 | 34.20 | 1.15x |
+| `TodoMVC-React-Redux` | 38.55 | 47.40 | 36.70 | 47.40 | 36.50 | 1.06x |
+| `TodoMVC-Backbone` | 35.60 | 40.70 | 28.30 | 40.70 | 28.30 | 1.26x |
+| `TodoMVC-Angular-Complex-DOM` | 38.40 | 51.40 | 34.10 | 51.40 | 28.50 | 1.35x |
+| `TodoMVC-Vue` | 30.40 | 37.30 | 29.30 | 37.30 | 23.40 | 1.30x |
+| `TodoMVC-jQuery` | 146.15 | 156.80 | 125.60 | 150.20 | 102.65 | 1.42x |
+| `TodoMVC-Preact-Complex-DOM` | 18.35 | 23.90 | 15.80 | 23.90 | 13.20 | 1.39x |
+| `TodoMVC-Svelte-Complex-DOM` | 18.05 | 20.40 | 16.00 | 20.40 | 11.20 | 1.61x |
+| `TodoMVC-Lit-Complex-DOM` | 24.40 | 27.30 | 21.60 | 26.00 | 17.45 | 1.40x |
+| `NewsSite-Next` | 91.50 | 101.10 | 88.50 | 101.10 | 82.40 | 1.11x |
+| `NewsSite-Nuxt` | 82.90 | 90.10 | 78.70 | 90.10 | 62.60 | 1.32x |
+| `Editor-CodeMirror` | 25.20 | 44.50 | 23.30 | 44.50 | 20.35 | 1.24x |
+| `Editor-TipTap` | 95.30 | 127.30 | 89.60 | 127.30 | 54.80 | 1.74x |
+| `Charts-observable-plot` | 43.35 | 58.30 | 39.80 | 58.30 | 45.10 | 0.96x |
+| `Charts-chartjs` | 60.05 | 87.90 | 52.70 | 87.90 | 71.25 | 0.84x |
+| `React-Stockcharts-SVG` | 93.85 | 106.30 | 88.70 | 106.30 | 74.55 | 1.26x |
+| `Perf-Dashboard` | 59.75 | 70.90 | 56.00 | 64.20 | 57.15 | 1.05x |
