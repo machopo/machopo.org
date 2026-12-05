@@ -180,12 +180,13 @@
       <details class="method-box">
         <summary>How we measure</summary>
         <p style="margin:10px 0 0;color:var(--text-muted);font-size:13px">
-          Both machopo (<code>--remote-debugging-pipe --headless</code>) and Chrome for Testing run the official
-          Speedometer 3.1 workload back-to-back on the same isolated hardware with DOM summary validation on every suite.
+          Both Machopo (<code>--remote-debugging-pipe --headless</code>) and Chrome for Testing
+          (<code>--headless=new --remote-debugging-pipe</code>) run each Speedometer 3.1 suite back-to-back in a fresh
+          browser process on the same isolated hardware, with DOM summary validation against Chrome's first iteration on every suite.
           Suite numbers report the median across iterations (with p95, min, and first iteration also captured).
-          The official Speedometer 3.1 score is <code>1000 / geomean(suite_medians)</code> when all 20 default suites are valid;
-          if any suite is invalid, the official score is reported as <code>N/A</code> and only the valid subset's
-          <code>machopo / Chrome</code> geometric mean ratio is shown. A &gt;5% shift in Chrome's score on the same machine and
+          The composite Speedometer 3.1 score is computed as <code>1000 / geomean(suite_medians)</code> when all 20 default suites are valid;
+          if any suite is invalid, the composite score is reported as <code>N/A</code> and only the valid subset's
+          <code>Machopo / Chrome</code> geometric mean ratio is shown. A &gt;5% shift in Chrome's score on the same machine and
           Chrome version triggers a baseline drift warning, and a &gt;5% suite slowdown triggers a regression alert.
         </p>
         <dl class="method-grid">
@@ -267,7 +268,7 @@
     const scoreText = entry.score_machopo != null ? entry.score_machopo.toFixed(2) : "N/A";
     const scoreSub = entry.score_machopo != null
       ? `${entry.valid_suites}/${entry.total_suites} valid suites · ${entry.iterations} iterations · higher is better`
-      : `Partial run (${entry.valid_suites}/${entry.total_suites} valid suites) — official score requires all 20`;
+      : `Partial run (${entry.valid_suites}/${entry.total_suites} valid suites) — composite score requires all 20`;
     const ratioText = D.formatRatio(entry.ratio_geomean);
     const ratioBadge = entry.ratio_geomean != null
       ? `<span class="badge ${D.ratioBadgeClass(entry.ratio_geomean)}">${entry.ratio_geomean <= 1 ? "faster" : "vs Chrome"}</span>`

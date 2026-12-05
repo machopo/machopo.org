@@ -199,7 +199,7 @@
       container.innerHTML = D.renderStateBox(
         mode === "score" ? "No complete 20-suite Speedometer scores yet" : "No Chrome ratio values yet",
         mode === "score"
-          ? "Official Speedometer 3.1 scores require all 20 default suites to be valid. Switch to Ratio to view valid subsets."
+          ? "Composite Speedometer 3.1 scores require all 20 default suites to be valid. Switch to Ratio to view valid subsets."
           : "No machopo / Chrome ratios were recorded in these runs."
       );
       return;

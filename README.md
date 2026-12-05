@@ -1,6 +1,6 @@
 # machopo.org
 
-Static website and continuous metrics hub for [machopo](https://github.com/machopo/machopo) — a Chromium-architecture browser engine written in Rust.
+Static website and continuous metrics hub for [Machopo](https://github.com/machopo/machopo) — a WebAssembly browser engine with a modular DOM supporting both V8 for JavaScript and Wasmtime for WebAssembly.
 
 - **`/`** (`site/index.html`) — Project home with live summary cards
 - **`/wpt/`** (`site/wpt/index.html`) — Full upstream Web Platform Tests coverage (`All WPT` & `Enrolled`), historical SVG trend, regressions/improvements/enroll candidates, and 3-level drilldown to individual subtest assertion messages
