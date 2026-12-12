@@ -189,7 +189,8 @@
     const values = [];
     runs.forEach((r) => {
       if (mode === "ratio") {
-        if (r.ratio_geomean !== null && r.ratio_geomean !== undefined) values.push(Number(r.ratio_geomean));
+        const sp = D.timeRatioToSpeed(r.ratio_geomean);
+        if (sp !== null) values.push(sp);
       } else {
         if (r.score_machopo !== null && r.score_machopo !== undefined) values.push(Number(r.score_machopo));
         if (r.score_chrome !== null && r.score_chrome !== undefined) values.push(Number(r.score_chrome));
@@ -197,10 +198,10 @@
     });
     if (!values.length) {
       container.innerHTML = D.renderStateBox(
-        mode === "score" ? "No complete 20-suite Speedometer scores yet" : "No Chrome ratio values yet",
+        mode === "score" ? "No complete 20-suite Speedometer scores yet" : "No relative speed values yet",
         mode === "score"
-          ? "Composite Speedometer 3.1 scores require all 20 default suites to be valid. Switch to Ratio to view valid subsets."
-          : "No machopo / Chrome ratios were recorded in these runs."
+          ? "Composite Speedometer 3.1 scores require all 20 default suites to be valid. Switch to Speed (×) to view valid subsets."
+          : "No comparison speeds were recorded in these runs."
       );
       return;
     }
@@ -221,8 +222,10 @@
 
     if (mode === "ratio" && maxVal >= 1) {
       const yOne = yAt(1);
+      const uniqueNames = new Set(runs.map((r) => D.baselineInfo(r).shortName));
+      const parityName = uniqueNames.size === 1 ? [...uniqueNames][0] : "baseline";
       gridSvg += `<line x1="${pad.left}" y1="${yOne.toFixed(1)}" x2="${W - pad.right}" y2="${yOne.toFixed(1)}" stroke="var(--chrome)" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.7" />`;
-      gridSvg += `<text class="chart-axis-text" x="${W - pad.right}" y="${(yOne - 5).toFixed(1)}" text-anchor="end" style="fill:var(--chrome)">1.00× Chrome parity</text>`;
+      gridSvg += `<text class="chart-axis-text" x="${W - pad.right}" y="${(yOne - 5).toFixed(1)}" text-anchor="end" style="fill:var(--chrome)">1.00× ${D.escapeHtml(parityName)} parity</text>`;
     }
 
     const labelCount = Math.min(runs.length, 6);
@@ -239,16 +242,35 @@
       xAxisSvg += `<text class="chart-axis-text" x="${xAt(idx).toFixed(1)}" y="${H - 8}" text-anchor="middle">${D.escapeHtml(D.formatShortDate(runs[idx].timestamp))}</text>`;
     }
 
-    function buildSeriesPath(extractor) {
+    // Detect baseline browser / PGO transitions so the comparison curve breaks cleanly instead of
+    // connecting two different browsers (while keeping the orange machopo score curve continuous).
+    const transitions = [];
+    for (let i = 1; i < runs.length; i++) {
+      const prevBase = D.baselineInfo(runs[i - 1]);
+      const curBase = D.baselineInfo(runs[i]);
+      if (prevBase.key !== curBase.key) {
+        transitions.push({ idx: i, base: curBase });
+      }
+    }
+
+    function buildSeriesPath(extractor, breakOnBaselineChange = false) {
       const segs = [];
       let current = [];
+      let lastKey = null;
       runs.forEach((r, i) => {
         const v = extractor(r);
+        const curKey = D.baselineInfo(r).key;
+        if (breakOnBaselineChange && current.length && lastKey !== null && curKey !== lastKey) {
+          segs.push(current);
+          current = [];
+        }
         if (v !== null && v !== undefined && Number.isFinite(Number(v))) {
           current.push([xAt(i), yAt(Number(v)), i, Number(v), r]);
+          lastKey = curKey;
         } else if (current.length) {
           segs.push(current);
           current = [];
+          lastKey = null;
         }
       });
       if (current.length) segs.push(current);
@@ -256,14 +278,24 @@
     }
 
     let seriesSvg = "";
+    transitions.forEach(({ idx, base }) => {
+      const xMid = (xAt(idx - 1) + xAt(idx)) / 2;
+      const anchor = xMid > W - 150 ? "end" : "start";
+      const labelX = anchor === "end" ? xMid - 4 : xMid + 4;
+      seriesSvg += `<line x1="${xMid.toFixed(1)}" y1="${pad.top}" x2="${xMid.toFixed(1)}" y2="${(pad.top + plotH).toFixed(1)}" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="3 3" />`;
+      seriesSvg += `<text class="chart-axis-text" x="${labelX.toFixed(1)}" y="${(pad.top + 11).toFixed(1)}" text-anchor="${anchor}" style="fill:var(--chrome);font-size:10px">${D.escapeHtml(`${base.shortName} (${base.pgoTag})`)}</text>`;
+    });
+
     if (mode === "score") {
-      const chromeSegs = buildSeriesPath((r) => r.score_chrome);
-      const machopoSegs = buildSeriesPath((r) => r.score_machopo);
+      const chromeSegs = buildSeriesPath((r) => r.score_chrome, true);
+      const machopoSegs = buildSeriesPath((r) => r.score_machopo, false);
       chromeSegs.forEach((seg) => {
         if (seg.length === 1) {
           const [x, y] = seg[0];
-          seriesSvg += `<line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${W - pad.right}" y2="${y.toFixed(1)}" stroke="var(--chrome)" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.55" />`;
-          seriesSvg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="var(--chrome)" stroke="var(--bg-elevated)" stroke-width="2" />`;
+          if (runs.length === 1) {
+            seriesSvg += `<line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${W - pad.right}" y2="${y.toFixed(1)}" stroke="var(--chrome)" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.55" />`;
+          }
+          seriesSvg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="var(--chrome)" stroke="var(--bg-elevated)" stroke-width="2" />`;
         } else {
           const d = seg.map((pt, i) => `${i === 0 ? "M" : "L"}${pt[0].toFixed(1)},${pt[1].toFixed(1)}`).join(" ");
           seriesSvg += `<path d="${d}" fill="none" stroke="var(--chrome)" stroke-width="1.8" stroke-dasharray="5 4" />`;
@@ -275,7 +307,9 @@
       machopoSegs.forEach((seg) => {
         if (seg.length === 1) {
           const [x, y] = seg[0];
-          seriesSvg += `<line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${W - pad.right}" y2="${y.toFixed(1)}" stroke="var(--accent)" stroke-width="2" opacity="0.45" />`;
+          if (runs.length === 1) {
+            seriesSvg += `<line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${W - pad.right}" y2="${y.toFixed(1)}" stroke="var(--accent)" stroke-width="2" opacity="0.45" />`;
+          }
           seriesSvg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="var(--accent)" stroke="var(--bg-elevated)" stroke-width="2" />`;
         } else {
           const d = seg.map((pt, i) => `${i === 0 ? "M" : "L"}${pt[0].toFixed(1)},${pt[1].toFixed(1)}`).join(" ");
@@ -286,12 +320,14 @@
         }
       });
     } else {
-      const ratioSegs = buildSeriesPath((r) => r.ratio_geomean);
+      const ratioSegs = buildSeriesPath((r) => D.timeRatioToSpeed(r.ratio_geomean), true);
       ratioSegs.forEach((seg) => {
         if (seg.length === 1) {
           const [x, y] = seg[0];
-          seriesSvg += `<line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${W - pad.right}" y2="${y.toFixed(1)}" stroke="var(--accent)" stroke-width="2" opacity="0.45" />`;
-          seriesSvg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" fill="var(--accent)" stroke="var(--bg-elevated)" stroke-width="2" />`;
+          if (runs.length === 1) {
+            seriesSvg += `<line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${W - pad.right}" y2="${y.toFixed(1)}" stroke="var(--accent)" stroke-width="2" opacity="0.45" />`;
+          }
+          seriesSvg += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="var(--accent)" stroke="var(--bg-elevated)" stroke-width="2" />`;
         } else {
           const d = seg.map((pt, i) => `${i === 0 ? "M" : "L"}${pt[0].toFixed(1)},${pt[1].toFixed(1)}`).join(" ");
           seriesSvg += `<path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round" />`;
@@ -305,7 +341,7 @@
     // Highlight Chrome baseline drift points with an amber warning ring.
     runs.forEach((r, i) => {
       if (!r.chrome_baseline_drift) return;
-      const val = mode === "ratio" ? r.ratio_geomean : r.score_chrome;
+      const val = mode === "ratio" ? D.timeRatioToSpeed(r.ratio_geomean) : r.score_chrome;
       if (val === null || val === undefined) return;
       const x = xAt(i);
       const y = yAt(Number(val));
@@ -343,23 +379,25 @@
 
     function showTip(idx) {
       const r = runs[idx];
+      const base = D.baselineInfo(r);
       const cx = xAt(idx);
       hoverLine.setAttribute("x1", cx.toFixed(1));
       hoverLine.setAttribute("x2", cx.toFixed(1));
       hoverLine.setAttribute("visibility", "visible");
 
       const driftHtml = r.chrome_baseline_drift
-        ? `<div style="color:var(--warn-text);font-weight:600;margin-top:4px">⚠ Chrome baseline drift (&gt;5%)</div>`
+        ? `<div style="color:var(--warn-text);font-weight:600;margin-top:4px">⚠ ${D.escapeHtml(base.shortName)} baseline drift (&gt;5%)</div>`
         : "";
       const memHtml = r.peak_memory_mib != null
         ? `<div class="num" style="color:var(--text-muted)">Peak RAM: ${Number(r.peak_memory_mib).toFixed(1)} MiB</div>`
         : "";
 
+      const speed = D.timeRatioToSpeed(r.ratio_geomean);
       tip.innerHTML = `
         <div style="font-weight:650">${D.escapeHtml(D.formatDate(r.timestamp))}</div>
-        <div class="mono" style="color:var(--text-muted);font-size:11px;margin-bottom:4px">machopo ${D.escapeHtml(D.shortRev(r.machopo_rev))} · Chrome ${D.escapeHtml(r.chrome_version || "?")}</div>
-        <div class="num">machopo: <strong>${r.score_machopo != null ? r.score_machopo.toFixed(2) : "N/A"}</strong> · Chrome: <strong>${r.score_chrome != null ? r.score_chrome.toFixed(2) : "N/A"}</strong></div>
-        <div class="num">Geomean ratio: <strong>${D.formatRatio(r.ratio_geomean)}</strong> (${r.valid_suites}/${r.total_suites} valid)</div>
+        <div class="mono" style="color:var(--text-muted);font-size:11px;margin-bottom:4px">machopo ${D.escapeHtml(D.shortRev(r.machopo_rev))} (no PGO) · ${D.escapeHtml(base.shortName)} ${D.escapeHtml(base.version)} (${D.escapeHtml(base.pgoTag)})</div>
+        <div class="num">machopo: <strong>${r.score_machopo != null ? r.score_machopo.toFixed(2) : "N/A"}</strong> · ${D.escapeHtml(base.shortName)}: <strong>${r.score_chrome != null ? r.score_chrome.toFixed(2) : "N/A"}</strong></div>
+        <div class="num">Speed vs ${D.escapeHtml(base.shortName)}: <strong>${D.formatRatio(speed)}</strong> (${r.valid_suites}/${r.total_suites} valid)</div>
         ${memHtml}
         ${driftHtml}
       `;

@@ -186,12 +186,45 @@
     return `<span class="badge badge-${escapeHtml(clean)}">${escapeHtml(clean.toUpperCase())}</span>`;
   }
 
+  function timeRatioToSpeed(ratio) {
+    const n = Number(ratio);
+    if (ratio === null || ratio === undefined || !Number.isFinite(n) || n <= 0) return null;
+    return 1 / n;
+  }
+
+  function speedBadgeClass(speed) {
+    if (speed === null || speed === undefined || !Number.isFinite(Number(speed))) return "badge-muted";
+    const s = Number(speed);
+    if (s >= 1.0) return "badge-pass";
+    if (s >= 0.8) return "badge-muted";
+    if (s >= 0.65) return "badge-timeout";
+    return "badge-fail";
+  }
+
   function ratioBadgeClass(ratio) {
     if (ratio === null || ratio === undefined) return "badge-muted";
     if (ratio <= 1.15) return "badge-pass";
     if (ratio <= 1.6) return "badge-muted";
     if (ratio <= 2.0) return "badge-timeout";
     return "badge-fail";
+  }
+
+  function baselineInfo(run) {
+    const rawName = (run && run.chrome_name) || "Chrome for Testing";
+    const shortName = /chromium/i.test(rawName) ? "Chromium" : "Chrome";
+    const hasPgo = run && run.chrome_pgo !== undefined && run.chrome_pgo !== null ? Boolean(run.chrome_pgo) : true;
+    const pgoTag = hasPgo ? "PGO" : "no PGO";
+    const buildDesc = hasPgo ? "ThinLTO + PGO" : "ThinLTO, no PGO";
+    const version = (run && run.chrome_version) || "?";
+    return {
+      name: rawName,
+      shortName,
+      hasPgo,
+      pgoTag,
+      buildDesc,
+      version,
+      key: `${rawName}|${hasPgo ? "pgo" : "nopgo"}`,
+    };
   }
 
   window.MachopoSite = {
@@ -215,6 +248,9 @@
     statusNameFromCode,
     renderStatusBadge,
     ratioBadgeClass,
+    timeRatioToSpeed,
+    speedBadgeClass,
+    baselineInfo,
   };
 
   if (document.readyState === "loading") {

@@ -39,25 +39,28 @@
   }
 
   function extractSuiteValues(suite, metric, stat) {
+    const D = window.MachopoSite;
     if (!suite || !suite.valid) {
-      return { valid: false, machopoMs: null, chromeMs: null, ratio: null };
+      return { valid: false, machopoMs: null, chromeMs: null, speed: null };
     }
     if (metric === "sync") {
       const m = sumSubtestPhase(suite.tests, "machopo_sync_ms");
       const c = sumSubtestPhase(suite.tests, "chrome_sync_ms");
-      return { valid: true, machopoMs: m, chromeMs: c, ratio: m != null && c ? m / c : null };
+      return { valid: true, machopoMs: m, chromeMs: c, speed: m && c != null ? c / m : null };
     }
     if (metric === "async") {
       const m = sumSubtestPhase(suite.tests, "machopo_async_ms");
       const c = sumSubtestPhase(suite.tests, "chrome_async_ms");
-      return { valid: true, machopoMs: m, chromeMs: c, ratio: m != null && c ? m / c : null };
+      return { valid: true, machopoMs: m, chromeMs: c, speed: m && c != null ? c / m : null };
     }
     const mKey = `machopo_${stat}_ms`;
     const cKey = `chrome_${stat}_ms`;
     const m = suite[mKey] != null ? Number(suite[mKey]) : null;
     const c = suite[cKey] != null ? Number(suite[cKey]) : null;
-    const ratio = stat === "median" && suite.ratio != null ? Number(suite.ratio) : (m != null && c ? m / c : null);
-    return { valid: true, machopoMs: m, chromeMs: c, ratio };
+    const speed = stat === "median" && suite.ratio != null
+      ? D.timeRatioToSpeed(suite.ratio)
+      : (m && c != null ? c / m : null);
+    return { valid: true, machopoMs: m, chromeMs: c, speed };
   }
 
   function renderMachinePicker(machines, selectedId) {
@@ -90,8 +93,9 @@
     }
   }
 
-  function renderSuiteDetail(name, suite) {
+  function renderSuiteDetail(name, suite, base) {
     const D = window.MachopoSite;
+    const baseShort = (base && base.shortName) || "Chrome";
     if (!suite.valid) {
       const reasons = [];
       if (suite.status && suite.status !== "done") reasons.push(`status: ${suite.status}`);
@@ -108,7 +112,7 @@
     const statsHtml = `
       <div class="suite-detail-meta num">
         <span>machopo median <strong>${D.formatMs(suite.machopo_median_ms)}</strong> · p95 ${D.formatMs(suite.machopo_p95_ms)} · min ${D.formatMs(suite.machopo_min_ms)} · first ${D.formatMs(suite.machopo_first_ms)}</span>
-        ${suite.chrome_median_ms != null ? `<span>Chrome median <strong>${D.formatMs(suite.chrome_median_ms)}</strong> · p95 ${D.formatMs(suite.chrome_p95_ms)} · min ${D.formatMs(suite.chrome_min_ms)}</span>` : ""}
+        ${suite.chrome_median_ms != null ? `<span>${D.escapeHtml(baseShort)} median <strong>${D.formatMs(suite.chrome_median_ms)}</strong> · p95 ${D.formatMs(suite.chrome_p95_ms)} · min ${D.formatMs(suite.chrome_min_ms)}</span>` : ""}
         ${memHtml}
       </div>
     `;
@@ -123,7 +127,7 @@
       const cTotal = (t.chrome_sync_ms != null || t.chrome_async_ms != null)
         ? (t.chrome_sync_ms || 0) + (t.chrome_async_ms || 0)
         : null;
-      const ratio = t.ratio != null ? t.ratio : (cTotal ? mTotal / cTotal : null);
+      const speed = t.ratio != null ? D.timeRatioToSpeed(t.ratio) : (mTotal > 0 && cTotal != null ? cTotal / mTotal : null);
       return `
         <tr>
           <td class="mono" style="font-size:12px">${D.escapeHtml(t.name)}</td>
@@ -131,7 +135,7 @@
           <td class="align-right num">${D.formatMs(t.machopo_async_ms)}</td>
           <td class="align-right num">${D.formatMs(t.chrome_sync_ms)}</td>
           <td class="align-right num">${D.formatMs(t.chrome_async_ms)}</td>
-          <td class="align-right"><span class="badge ${D.ratioBadgeClass(ratio)} num">${D.formatRatio(ratio)}</span></td>
+          <td class="align-right"><span class="badge ${D.speedBadgeClass(speed)} num">${D.formatRatio(speed)}</span></td>
         </tr>
       `;
     }).join("");
@@ -146,9 +150,9 @@
                 <th>Sub-test</th>
                 <th class="align-right">machopo Sync</th>
                 <th class="align-right">machopo Async</th>
-                <th class="align-right">Chrome Sync</th>
-                <th class="align-right">Chrome Async</th>
-                <th class="align-right">Ratio</th>
+                <th class="align-right">${D.escapeHtml(baseShort)} Sync</th>
+                <th class="align-right">${D.escapeHtml(baseShort)} Async</th>
+                <th class="align-right">Speed</th>
               </tr>
             </thead>
             <tbody>${rows}</tbody>
@@ -158,7 +162,7 @@
     `;
   }
 
-  function renderHowWeMeasure(entry, machineInfo) {
+  function renderHowWeMeasure(entry, machineInfo, base) {
     const D = window.MachopoSite;
     const env = entry.environment || {};
     const fields = [
@@ -169,9 +173,9 @@
       ["GPU", env.gpu || (machineInfo && machineInfo.gpu) || "—"],
       ["Power", env.power || "—"],
       ["Renderers", env.renderers || "—"],
-      ["Build profile", entry.profile || env.profile || "—"],
-      ["machopo commit", entry.machopo_rev || env.machopo || "—"],
-      ["Chrome baseline", entry.chrome_version || env.chrome || "—"],
+      ["Machopo build", `${entry.profile || env.profile || "perf"} (ThinLTO, no PGO)`],
+      ["Machopo commit", entry.machopo_rev || env.machopo || "—"],
+      ["Baseline browser", `${base.name} ${base.version} (${base.buildDesc})`],
       ["Iterations", entry.iterations != null ? String(entry.iterations) : "—"],
       ["Measured at", D.formatDate(entry.timestamp)],
     ];
@@ -180,14 +184,16 @@
       <details class="method-box">
         <summary>How we measure</summary>
         <p style="margin:10px 0 0;color:var(--text-muted);font-size:13px">
-          Both Machopo (<code>--remote-debugging-pipe --headless</code>) and Chrome for Testing
-          (<code>--headless=new --remote-debugging-pipe</code>) run each Speedometer 3.1 suite back-to-back in a fresh
-          browser process on the same isolated hardware, with DOM summary validation against Chrome's first iteration on every suite.
+          Both Machopo (<code>--remote-debugging-pipe --headless</code>, <code>perf</code> profile: ThinLTO, no PGO) and
+          ${D.escapeHtml(base.name)} ${D.escapeHtml(base.version)} (${D.escapeHtml(base.buildDesc)},
+          <code>--headless=new --remote-debugging-pipe</code>) run each Speedometer 3.1 suite back-to-back in a fresh
+          browser process on the same isolated hardware, with DOM summary validation against ${D.escapeHtml(base.shortName)}'s first iteration on every suite.
           Suite numbers report the median across iterations (with p95, min, and first iteration also captured).
           The composite Speedometer 3.1 score is computed as <code>1000 / geomean(suite_medians)</code> when all 20 default suites are valid;
           if any suite is invalid, the composite score is reported as <code>N/A</code> and only the valid subset's
-          <code>Machopo / Chrome</code> geometric mean ratio is shown. A &gt;5% shift in Chrome's score on the same machine and
-          Chrome version triggers a baseline drift warning, and a &gt;5% suite slowdown triggers a regression alert.
+          relative speed (<code>${D.escapeHtml(base.shortName)} / Machopo</code> geometric mean; &gt;1.00× means Machopo is faster, higher is better) is shown. Each historical point records
+          its exact comparison browser, version, and PGO mode; a &gt;5% shift on the same machine, browser, and version
+          triggers a baseline drift warning, and a &gt;5% suite slowdown triggers a regression alert.
         </p>
         <dl class="method-grid">
           ${fields.map(([k, v]) => `<div class="method-item"><dt>${D.escapeHtml(k)}</dt><dd>${D.escapeHtml(v)}</dd></div>`).join("")}
@@ -218,14 +224,19 @@
     renderMachinePicker(latest.machines || {}, selectedId);
 
     const entry = latest.by_machine[selectedId];
+    const base = D.baselineInfo(entry);
     const machineInfo = (latest.machines && latest.machines[selectedId]) || { label: selectedId };
     const machineRuns = ((state.history && state.history.runs) || []).filter((r) => r.machine_id === selectedId);
     const regressions = Array.isArray(entry.regressions) ? entry.regressions : [];
     const regNames = new Set(regressions.map((r) => r.suite));
 
+    const subEl = document.getElementById("bench-subtitle");
+    if (subEl) {
+      subEl.textContent = `Hardware-isolated performance tracking against ${base.name} ${base.version} (${base.buildDesc}).`;
+    }
     const foot = document.getElementById("bench-footer-meta");
     if (foot) {
-      foot.textContent = `Updated ${D.formatDate(entry.timestamp)} · ${machineInfo.label || selectedId} · machopo ${D.shortRev(entry.machopo_rev)} · Chrome ${entry.chrome_version || "?"}`;
+      foot.textContent = `Updated ${D.formatDate(entry.timestamp)} · ${machineInfo.label || selectedId} · machopo ${D.shortRev(entry.machopo_rev)} (no PGO) · ${base.shortName} ${base.version} (${base.pgoTag})`;
     }
 
     // Alerts.
@@ -238,8 +249,8 @@
       }
       alertsHtml += `
         <div class="alert alert-warn">
-          <strong>Chrome baseline drift detected${D.escapeHtml(driftPct)}:</strong>
-          Chrome's own score shifted more than 5% on the same machine and Chrome version (${D.escapeHtml(entry.chrome_version || "unknown")}),
+          <strong>${D.escapeHtml(base.shortName)} baseline drift detected${D.escapeHtml(driftPct)}:</strong>
+          ${D.escapeHtml(base.shortName)}'s own score shifted more than 5% on the same machine and version (${D.escapeHtml(base.version)}),
           indicating background load, thermal throttling, or power profile changes. Treat absolute millisecond changes cautiously.
         </div>
       `;
@@ -269,13 +280,14 @@
     const scoreSub = entry.score_machopo != null
       ? `${entry.valid_suites}/${entry.total_suites} valid suites · ${entry.iterations} iterations · higher is better`
       : `Partial run (${entry.valid_suites}/${entry.total_suites} valid suites) — composite score requires all 20`;
-    const ratioText = D.formatRatio(entry.ratio_geomean);
-    const ratioBadge = entry.ratio_geomean != null
-      ? `<span class="badge ${D.ratioBadgeClass(entry.ratio_geomean)}">${entry.ratio_geomean <= 1 ? "faster" : "vs Chrome"}</span>`
+    const speed = D.timeRatioToSpeed(entry.ratio_geomean);
+    const speedText = D.formatRatio(speed);
+    const speedBadge = speed != null
+      ? `<span class="badge ${D.speedBadgeClass(speed)}">${speed >= 1 ? "faster" : `vs ${D.escapeHtml(base.shortName)}`}</span>`
       : "";
     const chromeSub = entry.score_chrome != null
-      ? `Chrome ${entry.score_chrome.toFixed(2)} (v${entry.chrome_version || "?"}) · lower ratio is better`
-      : `Chrome v${entry.chrome_version || "?"} · lower ratio is better`;
+      ? `${base.shortName} ${entry.score_chrome.toFixed(2)} (v${base.version}, ${base.pgoTag}) · higher is better`
+      : `${base.shortName} v${base.version} (${base.pgoTag}) · higher is better`;
     const memText = entry.peak_memory_mib != null ? `${entry.peak_memory_mib.toFixed(1)} MiB` : "—";
 
     // Prepare suite rows.
@@ -301,10 +313,10 @@
     filtered.sort((a, b) => {
       if (a.valid !== b.valid) return a.valid ? -1 : 1;
       if (params.sort === "name") return a.name.localeCompare(b.name);
-      if (params.sort === "ratio_asc") return (a.ratio ?? Infinity) - (b.ratio ?? Infinity);
+      if (params.sort === "ratio_asc") return (b.speed ?? -1) - (a.speed ?? -1);
       if (params.sort === "machopo_desc") return (b.machopoMs ?? -1) - (a.machopoMs ?? -1);
       if (params.sort === "chrome_desc") return (b.chromeMs ?? -1) - (a.chromeMs ?? -1);
-      return (b.ratio ?? -1) - (a.ratio ?? -1);
+      return (a.speed ?? Infinity) - (b.speed ?? Infinity);
     });
 
     const maxMs = Math.max(
@@ -334,7 +346,7 @@
                   <span class="bar-ms num">${D.formatMs(item.machopoMs)}</span>
                 </div>
                 <div class="bar-line">
-                  <span class="bar-tag">Chrome</span>
+                  <span class="bar-tag">${D.escapeHtml(base.shortName)}</span>
                   <div class="bar-track"><div class="bar-fill bar-fill-chrome" style="width:${cPct.toFixed(2)}%"></div></div>
                   <span class="bar-ms num">${D.formatMs(item.chromeMs)}</span>
                 </div>
@@ -343,7 +355,7 @@
             const memNote = item.suite.peak_memory_mib != null
               ? `<span class="num" style="font-size:11px;color:var(--text-faint)">${item.suite.peak_memory_mib.toFixed(0)} MiB</span>`
               : "";
-            rightHtml = `<span class="badge ${D.ratioBadgeClass(item.ratio)} num">${D.formatRatio(item.ratio)}</span>${memNote}`;
+            rightHtml = `<span class="badge ${D.speedBadgeClass(item.speed)} num">${D.formatRatio(item.speed)}</span>${memNote}`;
           }
 
           return `
@@ -357,7 +369,7 @@
                 <div>${middleHtml}</div>
                 <div class="suite-ratio-col">${rightHtml}</div>
               </div>
-              ${isOpen ? renderSuiteDetail(item.name, item.suite) : ""}
+              ${isOpen ? renderSuiteDetail(item.name, item.suite, base) : ""}
             </div>
           `;
         }).join("")
@@ -375,26 +387,26 @@
           <div class="kpi-sub">${D.escapeHtml(scoreSub)}</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Geomean vs Chrome</div>
-          <div class="kpi-value num">${D.escapeHtml(ratioText)} ${ratioBadge}</div>
+          <div class="kpi-label">Speed vs ${D.escapeHtml(base.shortName)}</div>
+          <div class="kpi-value num">${D.escapeHtml(speedText)} ${speedBadge}</div>
           <div class="kpi-sub">${D.escapeHtml(chromeSub)}</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Peak memory &amp; build</div>
           <div class="kpi-value num">${D.escapeHtml(memText)}</div>
-          <div class="kpi-sub mono">${D.escapeHtml(D.shortRev(entry.machopo_rev))} · ${D.escapeHtml(entry.profile)} · ${D.escapeHtml(D.formatShortDate(entry.timestamp))}</div>
+          <div class="kpi-sub mono">${D.escapeHtml(D.shortRev(entry.machopo_rev))} · ${D.escapeHtml(entry.profile)} (no PGO) · ${D.escapeHtml(D.formatShortDate(entry.timestamp))}</div>
         </div>
       </section>
 
       <section class="section-card">
         <div class="section-head">
           <div>
-            <h2 class="section-title">${params.chart === "ratio" ? "machopo / Chrome ratio over time" : "Speedometer 3.1 score over time"}</h2>
-            <span class="section-meta">${D.escapeHtml(machineInfo.label || selectedId)} · ${params.chart === "ratio" ? "Lower is better (1.00× = Chrome parity)" : "Higher is better · Orange: machopo · Blue dashed: Chrome"}</span>
+            <h2 class="section-title">${params.chart === "ratio" ? `Relative speed vs ${D.escapeHtml(base.shortName)} over time` : "Speedometer 3.1 score over time"}</h2>
+            <span class="section-meta">${D.escapeHtml(machineInfo.label || selectedId)} · ${params.chart === "ratio" ? `Higher is better (1.00× = ${D.escapeHtml(base.shortName)} parity · &gt;1.00× = faster · hover points for browser &amp; PGO)` : `Higher is better · Orange: machopo (no PGO) · Blue dashed: ${D.escapeHtml(base.shortName)} (${D.escapeHtml(base.pgoTag)})`}</span>
           </div>
           <div class="segmented" role="group" aria-label="Trend mode" id="bench-chart-toggle">
             <button type="button" data-chart="score" class="${params.chart === "score" ? "active" : ""}">Score</button>
-            <button type="button" data-chart="ratio" class="${params.chart === "ratio" ? "active" : ""}">Ratio</button>
+            <button type="button" data-chart="ratio" class="${params.chart === "ratio" ? "active" : ""}">Speed (×)</button>
           </div>
         </div>
         <div id="bench-trend-chart"></div>
@@ -407,8 +419,8 @@
             <span class="section-meta">Click any suite row to expand sub-test Sync / Async timings and process RSS.</span>
           </div>
           <div class="legend-row">
-            <span class="legend-item"><span class="legend-dot" style="background:var(--accent)"></span>machopo</span>
-            <span class="legend-item"><span class="legend-dot" style="background:var(--chrome)"></span>Chrome</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--accent)"></span>machopo (no PGO)</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--chrome)"></span>${D.escapeHtml(base.shortName)} (${D.escapeHtml(base.pgoTag)})</span>
           </div>
         </div>
 
@@ -426,10 +438,10 @@
               <option value="first" ${params.stat === "first" ? "selected" : ""}>First iter</option>
             </select>
             <select class="select" id="sort-select" aria-label="Sort order">
-              <option value="ratio_desc" ${params.sort === "ratio_desc" ? "selected" : ""}>Slowest ratio first</option>
-              <option value="ratio_asc" ${params.sort === "ratio_asc" ? "selected" : ""}>Fastest ratio first</option>
+              <option value="ratio_desc" ${params.sort === "ratio_desc" ? "selected" : ""}>Slowest speed first</option>
+              <option value="ratio_asc" ${params.sort === "ratio_asc" ? "selected" : ""}>Fastest speed first</option>
               <option value="machopo_desc" ${params.sort === "machopo_desc" ? "selected" : ""}>Slowest machopo ms</option>
-              <option value="chrome_desc" ${params.sort === "chrome_desc" ? "selected" : ""}>Slowest Chrome ms</option>
+              <option value="chrome_desc" ${params.sort === "chrome_desc" ? "selected" : ""}>Slowest ${D.escapeHtml(base.shortName)} ms</option>
               <option value="name" ${params.sort === "name" ? "selected" : ""}>Suite name A–Z</option>
             </select>
             <select class="select" id="show-select" aria-label="Filter suites">
@@ -446,7 +458,7 @@
         <div class="suite-list">${rowsHtml}</div>
       </section>
 
-      ${renderHowWeMeasure(entry, machineInfo)}
+      ${renderHowWeMeasure(entry, machineInfo, base)}
     `;
 
     const runsForChart = machineRuns.length ? machineRuns : [entry];

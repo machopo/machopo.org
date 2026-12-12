@@ -42,16 +42,21 @@
       const entry = mid ? benchRes.data.by_machine[mid] : null;
       const machine = mid && benchRes.data.machines ? benchRes.data.machines[mid] : null;
       if (entry) {
+        const base = D.baselineInfo(entry);
+        const speed = D.timeRatioToSpeed(entry.ratio_geomean);
+        const speedText = speed != null
+          ? `${D.formatRatio(speed)}${speed >= 1 ? " faster" : ""}`
+          : "—";
         benchScoreEl.textContent = entry.score_machopo != null
           ? `${entry.score_machopo.toFixed(2)}`
-          : D.formatRatio(entry.ratio_geomean);
+          : D.formatRatio(speed);
         const chromePart = entry.score_chrome != null
-          ? `vs Chrome ${entry.score_chrome.toFixed(2)} (${D.formatRatio(entry.ratio_geomean)})`
-          : `geomean ${D.formatRatio(entry.ratio_geomean)}`;
+          ? `vs ${base.shortName} ${entry.score_chrome.toFixed(2)} (${speedText}, ${base.pgoTag})`
+          : `speed ${speedText}`;
         benchDetailEl.textContent = `${chromePart} · ${entry.valid_suites}/${entry.total_suites} valid suites`;
         const memPart = entry.peak_memory_mib != null ? `Peak RAM: ${entry.peak_memory_mib.toFixed(1)} MiB` : "";
         const labelPart = machine ? machine.label : mid;
-        benchExtraEl.textContent = [labelPart, memPart].filter(Boolean).join(" · ");
+        benchExtraEl.textContent = [labelPart, `${base.shortName} ${base.version}`, memPart].filter(Boolean).join(" · ");
         benchMetaEl.textContent = `${D.formatShortDate(entry.timestamp)} · ${D.shortRev(entry.machopo_rev)}`;
       } else {
         benchScoreEl.textContent = "No data";
