@@ -1,46 +1,46 @@
 # WPT Coverage Summary
 
-- Run ID: `20261214T175902Z-9de84716`
-- Timestamp: `2026-12-14T17:59:02Z`
-- machopo commit: `9de8471659b33f446faa65361b6faba30ab2a38b`
+- Run ID: `20261215T180145Z-7490920a`
+- Timestamp: `2026-12-15T18:01:45Z`
+- machopo commit: `7490920a311843cb82a0517abe165f83992bfe86`
 - WPT commit: `0f195499f06d0833e768b01a1a8ce942b8622fc8`
-- Machine: `steam-machine` (`release` profile, `3251s`)
+- Machine: `steam-machine` (`release` profile, `3233s`)
 
 ## Overview
 
 | Scope | Subtests passing | Test files passing | Fail | Error | Timeout | Crash | Skip |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| All WPT | 1815963/2158535 (84.1%) | 35144/69208 (50.8%) | 28143 | 3693 | 2145 | 3 | 80 |
-| Enrolled (`include.txt`) | 842584/897101 (93.9%) | 16810/20771 (80.9%) | 3290 | 484 | 187 | 0 | 0 |
+| All WPT | 1816439/2158539 (84.2%) | 35275/69208 (51.0%) | 28034 | 3687 | 2129 | 3 | 80 |
+| Enrolled (`include.txt`) | 842888/897360 (93.9%) | 16902/20872 (81.0%) | 3295 | 484 | 191 | 0 | 0 |
 
 ## Changes
 
-- Regressions: 28
-- Newly passing / improvements: 174
-- Enroll candidates: 106
+- Regressions: 22
+- Newly passing / improvements: 170
+- Enroll candidates: 105
 
 ### Regressions (top 20)
 
-- `/focus/focus-event-after-switching-iframes.sub.html`: pass -> timeout (subtests 4 -> 1)
-- `/css/css-contain/content-visibility/content-visibility-paint-containment-004.html`: pass -> fail (subtests 1 -> 0)
-- `/css/css-syntax/serialize-escape-identifiers.html`: pass -> fail (subtests 1 -> 0)
-- `/html-ruby-extensions/html-ruby-311.html`: pass -> fail (subtests 1 -> 0)
-- `/html-ruby-extensions/html-ruby-414.html`: pass -> fail (subtests 1 -> 0)
-- `/html/semantics/grouping-content/the-ol-element/reversed-1d.html`: pass -> fail (subtests 1 -> 0)
-- `/infrastructure/reftest/reftest_match_and_mismatch-2.html`: pass -> fail (subtests 1 -> 0)
-- `/infrastructure/reftest/reftest_match_and_mismatch-6.html`: pass -> fail (subtests 1 -> 0)
-- `/infrastructure/reftest/reftest_wait_0.html`: pass -> fail (subtests 1 -> 0)
-- `/loading/early-hints/iframe-pdf.h2.window.html`: pass -> fail (subtests 1 -> 0)
-- `/mathml/presentation-markup/operators/mo-form-dynamic-002.html`: pass -> fail (subtests 1 -> 0)
-- `/mathml/presentation-markup/tables/columnspan-rowspan-005.html`: pass -> fail (subtests 1 -> 0)
-- `/mathml/presentation-markup/tables/dynamic-columnspan-rowspan-002c.html`: pass -> fail (subtests 1 -> 0)
-- `/mathml/relations/html5-tree/dynamic-mozilla-162063.xhtml`: pass -> fail (subtests 1 -> 0)
-- `/mixed-content/gen/iframe-data-inherit.meta/opt-in/beacon.https.html`: fail -> fail (subtests 4 -> 3)
-- `/mixed-content/gen/iframe-inherit.meta/opt-in/beacon.https.html`: fail -> fail (subtests 4 -> 3)
-- `/mixed-content/gen/srcdoc-inherit.meta/opt-in/beacon.https.html`: fail -> fail (subtests 4 -> 3)
-- `/mixed-content/gen/top.meta/opt-in/beacon.https.html`: fail -> fail (subtests 4 -> 3)
-- `/navigation-timing/test-timing-attributes-dependent-on-document-load.html`: pass -> fail (subtests 1 -> 0)
-- `/png/apng/fcTL-dispose-in-region-background.html`: pass -> fail (subtests 1 -> 0)
+- `/navigation-timing/redirect-tao.html`: pass -> fail (subtests 6 -> 4)
+- `/html-ruby-extensions/html-ruby-314.html`: pass -> fail (subtests 1 -> 0)
+- `/html-ruby-extensions/html-ruby-413.html`: pass -> fail (subtests 1 -> 0)
+- `/html-ruby-extensions/html-ruby-415.html`: pass -> fail (subtests 1 -> 0)
+- `/html/browsers/browsing-the-web/overlapping-navigations-and-traversals/cross-document-traversal-cross-document-nav.html`: fail -> fail (subtests 1 -> 0)
+- `/html/syntax/charset/after-1kb.html`: pass -> fail (subtests 1 -> 0)
+- `/infrastructure/reftest/legacy/reftest_cycle.html`: pass -> fail (subtests 1 -> 0)
+- `/infrastructure/reftest/reftest.https.html`: pass -> fail (subtests 1 -> 0)
+- `/infrastructure/reftest/reftest_multiple_match-0.html`: pass -> fail (subtests 1 -> 0)
+- `/mathml/presentation-markup/operators/mo-lspace-rspace-dynamic.html`: pass -> fail (subtests 1 -> 0)
+- `/mathml/presentation-markup/operators/mo-not-in-dictionary-lspace-rspace.html`: pass -> fail (subtests 1 -> 0)
+- `/mathml/presentation-markup/spaces/mspace-children.html`: pass -> fail (subtests 1 -> 0)
+- `/mathml/presentation-markup/tables/dynamic-columnspan-rowspan-001a.html`: pass -> fail (subtests 1 -> 0)
+- `/mathml/presentation-markup/tables/dynamic-columnspan-rowspan-002a.html`: pass -> fail (subtests 1 -> 0)
+- `/mathml/relations/css-styling/mi-fontstyle-fontweight.html`: pass -> fail (subtests 1 -> 0)
+- `/png/apng/fcTL-dispose-background.html`: pass -> fail (subtests 1 -> 0)
+- `/svg/linking/reftests/media-fragment-override-multiple.html`: pass -> fail (subtests 1 -> 0)
+- `/svg/linking/reftests/media-fragment-spatial-decimal-values.html`: pass -> fail (subtests 1 -> 0)
+- `/svg/painting/reftests/zero-scale-svg-transform-inside-g-tag.html`: pass -> fail (subtests 1 -> 0)
+- `/svg/struct/reftests/currentScale-change-repaint.html`: pass -> fail (subtests 1 -> 0)
 
 ### Enroll candidates (top 20)
 
@@ -112,7 +112,7 @@
 | `cors` | 21/27 (77.8%) | 447/463 (96.5%) | 0/0 | 0 |
 | `cpu-performance` | 0/1 (0.0%) | 0/1 (0.0%) | 0/0 | 0 |
 | `credential-management` | 1/16 (6.2%) | 32/151 (21.2%) | 0/0 | 0 |
-| `css` | 18502/34336 (53.9%) | 113027/203144 (55.6%) | 7837/9264 | 1 |
+| `css` | 18517/34336 (53.9%) | 113044/203144 (55.6%) | 7837/9264 | 1 |
 | `cssom` | 2/2 (100.0%) | 2/2 (100.0%) | 0/0 | 0 |
 | `custom-elements` | 60/198 (30.3%) | 2740/3690 (74.3%) | 60/198 | 0 |
 | `delegated-ink` | 0/5 (0.0%) | 0/14 (0.0%) | 0/0 | 0 |
@@ -125,7 +125,7 @@
 | `direct-sockets` | 0/4 (0.0%) | 0/6 (0.0%) | 0/0 | 0 |
 | `document-picture-in-picture` | 1/22 (4.5%) | 1/40 (2.5%) | 0/0 | 0 |
 | `document-policy` | 0/10 (0.0%) | 3/19 (15.8%) | 0/0 | 0 |
-| `dom` | 527/825 (63.9%) | 63774/65836 (96.9%) | 513/755 | 0 |
+| `dom` | 528/825 (64.0%) | 63833/65836 (97.0%) | 514/755 | 0 |
 | `domparsing` | 24/82 (29.3%) | 307/1701 (18.0%) | 24/82 | 0 |
 | `domxpath` | 2/36 (5.6%) | 4/1147 (0.3%) | 0/0 | 0 |
 | `dpub-aam` | 0/1 (0.0%) | 0/39 (0.0%) | 0/0 | 0 |
@@ -143,11 +143,11 @@
 | `fenced-frame` | 4/9 (44.4%) | 6/19 (31.6%) | 0/0 | 0 |
 | `fetch` | 504/952 (52.9%) | 9037/11250 (80.3%) | 400/622 | 1 |
 | `file-system-access` | 0/10 (0.0%) | 34/162 (21.0%) | 0/0 | 0 |
-| `focus` | 38/43 (88.4%) | 52/59 (88.1%) | 0/0 | 0 |
+| `focus` | 39/43 (90.7%) | 55/59 (93.2%) | 0/0 | 0 |
 | `font-access` | 0/12 (0.0%) | 5/38 (13.2%) | 0/0 | 0 |
 | `forced-colors-mode` | 14/63 (22.2%) | 15/87 (17.2%) | 0/0 | 0 |
 | `fs` | 0/101 (0.0%) | 14/925 (1.5%) | 0/0 | 0 |
-| `fullscreen` | 3/101 (3.0%) | 115/259 (44.4%) | 0/0 | 0 |
+| `fullscreen` | 83/101 (82.2%) | 237/259 (91.5%) | 83/101 | 0 |
 | `gamepad` | 1/6 (16.7%) | 42/116 (36.2%) | 0/0 | 0 |
 | `generic-sensor` | 0/3 (0.0%) | 2/46 (4.3%) | 0/0 | 0 |
 | `geolocation` | 5/22 (22.7%) | 93/131 (71.0%) | 5/22 | 0 |
@@ -158,20 +158,20 @@
 | `gyroscope` | 1/10 (10.0%) | 4/54 (7.4%) | 0/0 | 0 |
 | `hr-time` | 12/18 (66.7%) | 106/118 (89.8%) | 9/14 | 0 |
 | `hsts` | 1/1 (100.0%) | 1/1 (100.0%) | 0/0 | 0 |
-| `html` | 6849/10423 (65.7%) | 112760/157069 (71.8%) | 3564/4276 | 0 |
+| `html` | 6868/10423 (65.9%) | 112858/157069 (71.9%) | 3571/4276 | 0 |
 | `html-aam` | 0/35 (0.0%) | 0/886 (0.0%) | 0/0 | 0 |
 | `html-media-capture` | 0/2 (0.0%) | 14/22 (63.6%) | 0/0 | 0 |
-| `html-ruby-extensions` | 15/84 (17.9%) | 15/84 (17.9%) | 0/0 | 0 |
+| `html-ruby-extensions` | 16/84 (19.0%) | 16/84 (19.0%) | 0/0 | 0 |
 | `https-upgrades` | 1/6 (16.7%) | 1/6 (16.7%) | 0/0 | 0 |
 | `idle-detection` | 0/12 (0.0%) | 1/63 (1.6%) | 0/0 | 0 |
 | `imagebitmap-renderingcontext` | 14/14 (100.0%) | 20/20 (100.0%) | 14/14 | 0 |
 | `import-maps` | 11/58 (19.0%) | 144/390 (36.9%) | 0/0 | 0 |
 | `inert` | 16/29 (55.2%) | 79/112 (70.5%) | 16/18 | 0 |
-| `infrastructure` | 96/184 (52.2%) | 210/319 (65.8%) | 0/0 | 0 |
+| `infrastructure` | 95/184 (51.6%) | 209/319 (65.5%) | 0/0 | 0 |
 | `input-device-capabilities` | 0/1 (0.0%) | 9/22 (40.9%) | 0/0 | 0 |
 | `input-events` | 3/35 (8.6%) | 117/3253 (3.6%) | 0/0 | 0 |
 | `installedapp` | 0/2 (0.0%) | 14/18 (77.8%) | 0/0 | 0 |
-| `intersection-observer` | 123/152 (80.9%) | 375/421 (89.1%) | 123/152 | 0 |
+| `intersection-observer` | 124/152 (81.6%) | 376/421 (89.3%) | 124/152 | 0 |
 | `intervention-reporting` | 2/2 (100.0%) | 4/4 (100.0%) | 0/0 | 0 |
 | `is-input-pending` | 10/12 (83.3%) | 38/41 (92.7%) | 10/12 | 0 |
 | `jpegxl` | 5/59 (8.5%) | 5/63 (7.9%) | 0/0 | 0 |
@@ -186,7 +186,7 @@
 | `longtask-timing` | 0/21 (0.0%) | 1/56 (1.8%) | 0/0 | 0 |
 | `magnetometer` | 1/10 (10.0%) | 6/111 (5.4%) | 0/0 | 0 |
 | `managed` | 0/2 (0.0%) | 0/9 (0.0%) | 0/0 | 0 |
-| `mathml` | 257/622 (41.3%) | 770/4360 (17.7%) | 0/0 | 0 |
+| `mathml` | 253/622 (40.7%) | 766/4360 (17.6%) | 0/0 | 0 |
 | `measure-memory` | 0/16 (0.0%) | 4/20 (20.0%) | 0/0 | 0 |
 | `media-capabilities` | 0/12 (0.0%) | 44/294 (15.0%) | 0/0 | 0 |
 | `media-playback-quality` | 0/1 (0.0%) | 11/30 (36.7%) | 0/0 | 0 |
@@ -206,7 +206,7 @@
 | `mst-content-hint` | 0/4 (0.0%) | 5/23 (21.7%) | 0/0 | 0 |
 | `nav-tracking-mitigations` | 0/2 (0.0%) | 0/2 (0.0%) | 0/0 | 0 |
 | `navigation-api` | 4/484 (0.8%) | 6/565 (1.1%) | 0/0 | 0 |
-| `navigation-timing` | 49/58 (84.5%) | 432/453 (95.4%) | 49/58 | 0 |
+| `navigation-timing` | 49/58 (84.5%) | 431/453 (95.1%) | 49/58 | 0 |
 | `netinfo` | 0/3 (0.0%) | 74/84 (88.1%) | 0/3 | 0 |
 | `network-error-logging` | 0/12 (0.0%) | 0/12 (0.0%) | 0/0 | 0 |
 | `notifications` | 0/29 (0.0%) | 21/296 (7.1%) | 0/0 | 0 |
@@ -223,11 +223,11 @@
 | `performance-timeline` | 41/74 (55.4%) | 240/289 (83.0%) | 41/74 | 0 |
 | `periodic-background-sync` | 0/3 (0.0%) | 20/68 (29.4%) | 0/0 | 0 |
 | `permissions` | 4/18 (22.2%) | 97/189 (51.3%) | 0/0 | 0 |
-| `permissions-policy` | 9/118 (7.6%) | 314/612 (51.3%) | 3/3 | 0 |
+| `permissions-policy` | 24/118 (20.3%) | 485/612 (79.2%) | 3/3 | 0 |
 | `permissions-request` | 0/2 (0.0%) | 8/14 (57.1%) | 0/0 | 0 |
 | `permissions-revoke` | 0/2 (0.0%) | 8/14 (57.1%) | 0/0 | 0 |
 | `picture-in-picture` | 0/18 (0.0%) | 1/44 (2.3%) | 0/0 | 0 |
-| `png` | 7/36 (19.4%) | 7/36 (19.4%) | 0/0 | 0 |
+| `png` | 6/36 (16.7%) | 6/36 (16.7%) | 0/0 | 0 |
 | `pointerevents` | 97/260 (37.3%) | 1028/1418 (72.5%) | 64/110 | 0 |
 | `pointerlock` | 2/20 (10.0%) | 40/72 (55.6%) | 0/0 | 0 |
 | `preload` | 16/86 (18.6%) | 110/889 (12.4%) | 5/15 | 0 |
@@ -248,7 +248,7 @@
 | `scheduler` | 0/118 (0.0%) | 2/218 (0.9%) | 0/0 | 0 |
 | `screen-capture` | 1/15 (6.7%) | 16/187 (8.6%) | 0/0 | 0 |
 | `screen-details` | 0/3 (0.0%) | 0/9 (0.0%) | 0/0 | 0 |
-| `screen-orientation` | 2/15 (13.3%) | 34/64 (53.1%) | 2/5 | 0 |
+| `screen-orientation` | 2/15 (13.3%) | 38/64 (59.4%) | 2/5 | 0 |
 | `screen-wake-lock` | 4/18 (22.2%) | 43/73 (58.9%) | 4/18 | 0 |
 | `scroll-animations` | 26/275 (9.5%) | 345/2096 (16.5%) | 0/0 | 0 |
 | `scroll-performance-timing` | 0/1 (0.0%) | 0/2 (0.0%) | 0/0 | 0 |
@@ -270,12 +270,12 @@
 | `streams` | 223/314 (71.0%) | 4307/4428 (97.3%) | 222/297 | 0 |
 | `subapps` | 0/8 (0.0%) | 11/51 (21.6%) | 0/0 | 0 |
 | `subresource-integrity` | 3/36 (8.3%) | 225/489 (46.0%) | 0/0 | 0 |
-| `svg` | 227/1369 (16.6%) | 10847/14310 (75.8%) | 77/109 | 0 |
+| `svg` | 230/1369 (16.8%) | 10850/14310 (75.8%) | 77/109 | 0 |
 | `svg-aam` | 0/7 (0.0%) | 0/54 (0.0%) | 0/0 | 0 |
 | `timing-entrytypes-registry` | 3/3 (100.0%) | 8/8 (100.0%) | 0/0 | 0 |
 | `touch-events` | 2/15 (13.3%) | 49/183 (26.8%) | 0/0 | 0 |
 | `trust-tokens` | 0/3 (0.0%) | 6/15 (40.0%) | 0/0 | 0 |
-| `trusted-types` | 11/241 (4.6%) | 65/873 (7.4%) | 0/0 | 0 |
+| `trusted-types` | 11/241 (4.6%) | 65/875 (7.4%) | 0/0 | 0 |
 | `ua-client-hints` | 4/4 (100.0%) | 94/94 (100.0%) | 4/4 | 0 |
 | `uievents` | 56/74 (75.7%) | 398/434 (91.7%) | 36/43 | 0 |
 | `upgrade-insecure-requests` | 72/197 (36.5%) | 381/1000 (38.1%) | 0/0 | 0 |
@@ -305,7 +305,7 @@
 | `webdriver` | 1/1 (100.0%) | 14/14 (100.0%) | 0/0 | 0 |
 | `webgl` | 1/17 (5.9%) | 9/4231 (0.2%) | 0/0 | 0 |
 | `webhid` | 1/6 (16.7%) | 43/162 (26.5%) | 0/0 | 0 |
-| `webidl` | 32/62 (51.6%) | 744/827 (90.0%) | 10/14 | 0 |
+| `webidl` | 33/62 (53.2%) | 747/827 (90.3%) | 10/14 | 0 |
 | `webmcp` | 3/74 (4.1%) | 15/180 (8.3%) | 0/0 | 0 |
 | `webmessaging` | 148/162 (91.4%) | 278/296 (93.9%) | 124/136 | 0 |
 | `webmidi` | 0/1 (0.0%) | 12/89 (13.5%) | 0/0 | 0 |
@@ -323,7 +323,7 @@
 | `webtransport` | 0/107 (0.0%) | 3/976 (0.3%) | 0/0 | 0 |
 | `webusb` | 2/49 (4.1%) | 78/844 (9.2%) | 0/0 | 0 |
 | `webvtt` | 3/323 (0.9%) | 9/495 (1.8%) | 0/0 | 0 |
-| `webxr` | 2/165 (1.2%) | 139/1250 (11.1%) | 0/0 | 0 |
+| `webxr` | 2/165 (1.2%) | 140/1252 (11.2%) | 0/0 | 0 |
 | `window-management` | 0/5 (0.0%) | 0/9 (0.0%) | 0/0 | 0 |
 | `workers` | 293/336 (87.2%) | 1385/1558 (88.9%) | 293/336 | 0 |
 | `worklets` | 0/22 (0.0%) | 0/250 (0.0%) | 0/0 | 0 |
