@@ -362,7 +362,7 @@
       const speed = D.timeRatioToSpeed(r.ratio_geomean);
       tip.innerHTML = `
         <div style="font-weight:650">${D.escapeHtml(D.formatDate(r.timestamp))}</div>
-        <div class="mono" style="color:var(--text-muted);font-size:11px;margin-bottom:4px">machopo ${D.escapeHtml(D.shortRev(r.machopo_rev))} (no PGO) · ${D.escapeHtml(base.shortName)} ${D.escapeHtml(base.version)} (${D.escapeHtml(base.pgoTag)})</div>
+        <div class="mono" style="color:var(--text-muted);font-size:11px;margin-bottom:4px">machopo ${D.escapeHtml(D.shortRev(r.machopo_rev))} · ${D.escapeHtml(base.shortName)} ${D.escapeHtml(base.version)}</div>
         <div class="num">machopo: <strong>${r.score_machopo != null ? r.score_machopo.toFixed(2) : "N/A"}</strong> · ${D.escapeHtml(base.shortName)}: <strong>${r.score_chrome != null ? r.score_chrome.toFixed(2) : "N/A"}</strong></div>
         <div class="num">Speed vs ${D.escapeHtml(base.shortName)}: <strong>${D.formatRatio(speed)}</strong> (${r.valid_suites}/${r.total_suites} valid)</div>
         ${memHtml}

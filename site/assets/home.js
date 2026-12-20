@@ -51,7 +51,7 @@
           ? `${entry.score_machopo.toFixed(2)}`
           : D.formatRatio(speed);
         const chromePart = entry.score_chrome != null
-          ? `vs ${base.shortName} ${entry.score_chrome.toFixed(2)} (${speedText}, ${base.pgoTag})`
+          ? `vs ${base.shortName} ${entry.score_chrome.toFixed(2)} (${speedText})`
           : `speed ${speedText}`;
         benchDetailEl.textContent = `${chromePart} · ${entry.valid_suites}/${entry.total_suites} valid suites`;
         const memPart = entry.peak_memory_mib != null ? `Peak RAM: ${entry.peak_memory_mib.toFixed(1)} MiB` : "";

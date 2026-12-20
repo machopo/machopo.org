@@ -232,11 +232,11 @@
 
     const subEl = document.getElementById("bench-subtitle");
     if (subEl) {
-      subEl.textContent = `Hardware-isolated performance tracking against ${base.name} ${base.version} (${base.buildDesc}).`;
+      subEl.textContent = `Hardware-isolated performance tracking against ${base.name} ${base.version}.`;
     }
     const foot = document.getElementById("bench-footer-meta");
     if (foot) {
-      foot.textContent = `Updated ${D.formatDate(entry.timestamp)} · ${machineInfo.label || selectedId} · machopo ${D.shortRev(entry.machopo_rev)} (no PGO) · ${base.shortName} ${base.version} (${base.pgoTag})`;
+      foot.textContent = `Updated ${D.formatDate(entry.timestamp)} · ${machineInfo.label || selectedId} · machopo ${D.shortRev(entry.machopo_rev)} · ${base.shortName} ${base.version}`;
     }
 
     // Alerts.
@@ -286,8 +286,8 @@
       ? `<span class="badge ${D.speedBadgeClass(speed)}">${speed >= 1 ? "faster" : `vs ${D.escapeHtml(base.shortName)}`}</span>`
       : "";
     const chromeSub = entry.score_chrome != null
-      ? `${base.shortName} ${entry.score_chrome.toFixed(2)} (v${base.version}, ${base.pgoTag}) · higher is better`
-      : `${base.shortName} v${base.version} (${base.pgoTag}) · higher is better`;
+      ? `${base.shortName} ${entry.score_chrome.toFixed(2)} (v${base.version}) · higher is better`
+      : `${base.shortName} v${base.version} · higher is better`;
     const memText = entry.peak_memory_mib != null ? `${entry.peak_memory_mib.toFixed(1)} MiB` : "—";
 
     // Prepare suite rows.
@@ -394,7 +394,7 @@
         <div class="kpi-card">
           <div class="kpi-label">Peak memory &amp; build</div>
           <div class="kpi-value num">${D.escapeHtml(memText)}</div>
-          <div class="kpi-sub mono">${D.escapeHtml(D.shortRev(entry.machopo_rev))} · ${D.escapeHtml(entry.profile)} (no PGO) · ${D.escapeHtml(D.formatShortDate(entry.timestamp))}</div>
+          <div class="kpi-sub mono">${D.escapeHtml(D.shortRev(entry.machopo_rev))} · ${D.escapeHtml(entry.profile)} · ${D.escapeHtml(D.formatShortDate(entry.timestamp))}</div>
         </div>
       </section>
 
@@ -402,7 +402,7 @@
         <div class="section-head">
           <div>
             <h2 class="section-title">${params.chart === "ratio" ? `Relative speed vs ${D.escapeHtml(base.shortName)} over time` : "Speedometer 3.1 score over time"}</h2>
-            <span class="section-meta">${D.escapeHtml(machineInfo.label || selectedId)} · ${params.chart === "ratio" ? `Higher is better (1.00× = ${D.escapeHtml(base.shortName)} parity · &gt;1.00× = faster · hover points for browser &amp; PGO)` : `Higher is better · Orange: machopo (no PGO) · Blue dashed: ${D.escapeHtml(base.shortName)} (${D.escapeHtml(base.pgoTag)})`}</span>
+            <span class="section-meta">${D.escapeHtml(machineInfo.label || selectedId)} · ${params.chart === "ratio" ? `Higher is better (1.00× = ${D.escapeHtml(base.shortName)} parity · &gt;1.00× = faster)` : `Higher is better · Orange: machopo · Blue dashed: ${D.escapeHtml(base.shortName)}`}</span>
           </div>
           <div class="segmented" role="group" aria-label="Trend mode" id="bench-chart-toggle">
             <button type="button" data-chart="score" class="${params.chart === "score" ? "active" : ""}">Score</button>
@@ -419,8 +419,8 @@
             <span class="section-meta">Click any suite row to expand sub-test Sync / Async timings and process RSS.</span>
           </div>
           <div class="legend-row">
-            <span class="legend-item"><span class="legend-dot" style="background:var(--accent)"></span>machopo (no PGO)</span>
-            <span class="legend-item"><span class="legend-dot" style="background:var(--chrome)"></span>${D.escapeHtml(base.shortName)} (${D.escapeHtml(base.pgoTag)})</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--accent)"></span>machopo</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--chrome)"></span>${D.escapeHtml(base.shortName)}</span>
           </div>
         </div>
 
