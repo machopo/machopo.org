@@ -4,6 +4,7 @@
 
   const THEME_KEY = "machopo-theme";
   const VALID_THEMES = ["system", "light", "dark"];
+  const darkMediaQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   const jsonCache = new Map();
 
   function getSavedTheme() {
@@ -16,28 +17,58 @@
     return "system";
   }
 
-  function applyTheme(mode) {
-    const resolved = VALID_THEMES.includes(mode) ? mode : "system";
-    document.documentElement.setAttribute("data-theme", resolved);
-    try {
-      localStorage.setItem(THEME_KEY, resolved);
-    } catch (_) {
-      // Ignore storage errors.
-    }
-    document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
-      const active = btn.getAttribute("data-theme-btn") === resolved;
-      btn.classList.toggle("active", active);
-      btn.setAttribute("aria-pressed", active ? "true" : "false");
+  function getEffectiveTheme(mode) {
+    const current = mode || document.documentElement.getAttribute("data-theme") || getSavedTheme();
+    if (current === "dark" || current === "light") return current;
+    return darkMediaQuery && darkMediaQuery.matches ? "dark" : "light";
+  }
+
+  function syncThemeButtons(mode) {
+    const effective = getEffectiveTheme(mode);
+    const isDark = effective === "dark";
+    const label = isDark ? "Switch to light mode" : "Switch to dark mode";
+    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("title", label);
+      btn.setAttribute("aria-pressed", isDark ? "true" : "false");
     });
   }
 
+  function applyTheme(mode, options = {}) {
+    const resolved = VALID_THEMES.includes(mode) ? mode : "system";
+    document.documentElement.setAttribute("data-theme", resolved);
+    if (options.persist !== false) {
+      try {
+        localStorage.setItem(THEME_KEY, resolved);
+      } catch (_) {
+        // Ignore storage errors.
+      }
+    }
+    syncThemeButtons(resolved);
+  }
+
+  function toggleTheme() {
+    const next = getEffectiveTheme() === "dark" ? "light" : "dark";
+    applyTheme(next);
+  }
+
   function initThemeControls() {
-    applyTheme(getSavedTheme());
-    document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        applyTheme(btn.getAttribute("data-theme-btn"));
-      });
+    applyTheme(getSavedTheme(), { persist: false });
+    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+      btn.addEventListener("click", toggleTheme);
     });
+    if (darkMediaQuery) {
+      const onSystemThemeChange = () => {
+        if (document.documentElement.getAttribute("data-theme") === "system") {
+          syncThemeButtons("system");
+        }
+      };
+      if (darkMediaQuery.addEventListener) {
+        darkMediaQuery.addEventListener("change", onSystemThemeChange);
+      } else if (darkMediaQuery.addListener) {
+        darkMediaQuery.addListener(onSystemThemeChange);
+      }
+    }
   }
 
   function escapeHtml(value) {
@@ -229,6 +260,7 @@
 
   window.MachopoSite = {
     applyTheme,
+    toggleTheme,
     initThemeControls,
     escapeHtml,
     formatInt,
