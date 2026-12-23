@@ -26,6 +26,17 @@ jobs:
         with:
           ref: main
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies and build Astro site
+        run: |
+          npm ci
+          npm run build
+
       - name: Assemble static site and metrics data
         env:
           GH_TOKEN: ${{ github.token }}
@@ -35,9 +46,9 @@ jobs:
           rm -rf _site /tmp/wpt-release
           mkdir -p _site/data /tmp/wpt-release
 
-          # Copy zero-build static frontend (includes site/CNAME) and disable Jekyll
-          # so underscore-prefixed shards like `_root.json` are served verbatim.
-          cp -a site/. _site/
+          # Copy built static frontend (includes public/CNAME and public/assets/) and
+          # disable Jekyll so underscore-prefixed shards like `_root.json` are served verbatim.
+          cp -a dist/. _site/
           touch _site/.nojekyll
 
           if [ -d data ]; then

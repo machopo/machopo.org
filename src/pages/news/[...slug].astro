@@ -1,0 +1,81 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import "../../styles/pages.css";
+
+export async function getStaticPaths() {
+  const posts = (
+    await getCollection("news", ({ data }) => !data.draft)
+  ).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+  return posts.map((post, idx) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      newer: idx > 0 ? posts[idx - 1] : null,
+      older: idx < posts.length - 1 ? posts[idx + 1] : null,
+    },
+  }));
+}
+
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+
+function formatDate(d: Date): string {
+  return d.toISOString().slice(0, 10);
+}
+---
+<BaseLayout
+  title={`${post.data.title} — Machopo News`}
+  description={post.data.summary}
+  activeNav="news"
+  basePrefix="../../"
+>
+  <main class="container page-main">
+    <div class="article-shell">
+      <a class="article-back" href="../">← Back to News</a>
+
+      <header class="article-header">
+        <div class="article-meta">
+          <time class="mono" datetime={post.data.date.toISOString()}>
+            {formatDate(post.data.date)}
+          </time>
+          <span>·</span>
+          <span>{post.data.author}</span>
+          {post.data.tags.length > 0 && (
+            <div class="news-tags">
+              {post.data.tags.map((tag) => (
+                <span class="news-tag">{tag}</span>
+              ))}
+            </div>
+          )}
+        </div>
+        <h1 class="article-title">{post.data.title}</h1>
+        <p class="article-summary">{post.data.summary}</p>
+      </header>
+
+      <article class="prose">
+        <Content />
+      </article>
+
+      {(newer || older) && (
+        <nav class="article-pager" aria-label="Post navigation">
+          {newer ? (
+            <a class="pager-link" href={`../${newer.id}/`}>
+              <span class="pager-label">← Newer</span>
+              <span class="pager-title">{newer.data.title}</span>
+            </a>
+          ) : (
+            <div />
+          )}
+          {older && (
+            <a class="pager-link" href={`../${older.id}/`}>
+              <span class="pager-label">Older →</span>
+              <span class="pager-title">{older.data.title}</span>
+            </a>
+          )}
+        </nav>
+      )}
+    </div>
+  </main>
+</BaseLayout>

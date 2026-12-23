@@ -1,0 +1,668 @@
+---
+import { ARCHITECTURE_LAYERS, type ArchLayer } from "../data/architecture";
+
+/**
+ * Multi-process vertical isometric stack with Tokio-style slim 3D tiles:
+ *   Top    (z = Z0) : Browser Process  (single solid slab)
+ *   Middle (z = Z1) : Renderer Process (Wasmtime | V8 / DOM / Pipeline & CC)
+ *   Bottom (z = Z2) : GPU Process      (single solid slab)
+ *   + Left-side stacked satellites tucked behind Renderer:
+ *       Upper: Elise GC      -> illuminates violet wireframe around Elise + Wasmtime + V8 + DOM
+ *       Lower: IPC & Sandbox -> illuminates amber wireframe + conduits across processes
+ */
+
+interface Pt {
+  x: number;
+  y: number;
+}
+
+const CX = 272;
+const CY = 18;
+const S = 174;     // isometric diamond edge length (348px wide)
+const SY = 0.43;   // vertical projection ratio (~150px diamond height)
+const H = 9;       // slim, crisp tokio.rs-like 3D extrusion thickness
+const DZ = 144;    // equal vertical distance between Browser -> Renderer -> Viz
+
+const Z_BROWSER = 0;
+const Z_RENDERER = DZ;
+const Z_VIZ = DZ * 2;
+const Z_SAT = Z_RENDERER + 24;
+const GAP = 0.045;
+
+function iso(u: number, v: number, z: number): Pt {
+  const lu = u * S;
+  const lv = v * S;
+  return {
+    x: Number((CX + (lu - lv)).toFixed(2)),
+    y: Number((CY + (lu + lv) * SY + z).toFixed(2)),
+  };
+}
+
+function poly(pts: Pt[]): string {
+  return pts.map((p) => `${p.x},${p.y}`).join(" ");
+}
+
+interface IsoBlock {
+  top: string;
+  left: string;
+  right: string;
+  frontEdge: string;
+  outline: string;
+}
+
+function buildBlock(u0: number, u1: number, v0: number, v1: number, z: number, h = H): IsoBlock {
+  const tTop = iso(u0, v0, z);
+  const tRight = iso(u1, v0, z);
+  const tBot = iso(u1, v1, z);
+  const tLeft = iso(u0, v1, z);
+
+  const bRight: Pt = { x: tRight.x, y: Number((tRight.y + h).toFixed(2)) };
+  const bBot: Pt = { x: tBot.x, y: Number((tBot.y + h).toFixed(2)) };
+  const bLeft: Pt = { x: tLeft.x, y: Number((tLeft.y + h).toFixed(2)) };
+
+  return {
+    top: poly([tTop, tRight, tBot, tLeft]),
+    left: poly([tLeft, tBot, bBot, bLeft]),
+    right: poly([tBot, tRight, bRight, bBot]),
+    frontEdge: poly([tLeft, tBot, tRight]),
+    outline: poly([tTop, tRight, tBot, tLeft]),
+  };
+}
+
+/**
+ * Exact tangent affine transform laying icons & text flush onto the isometric top face.
+ * +x runs along +u (down-right), +y runs along +v (down-left).
+ */
+function isoPlane(u: number, v: number, z: number): string {
+  const p = iso(u, v, z);
+  const norm = Math.hypot(1, SY);
+  const a = 1 / norm;
+  const b = SY / norm;
+  const c = -1 / norm;
+  const d = SY / norm;
+  return `matrix(${a.toFixed(4)} ${b.toFixed(4)} ${c.toFixed(4)} ${d.toFixed(4)} ${p.x} ${p.y})`;
+}
+
+/**
+ * Perpendicular isometric top-face transform for slim side-rail satellites.
+ * +x runs along -v (up-right, parallel to Renderer's left edge), +y runs along +u (down-right).
+ */
+function isoPlaneSide(u: number, v: number, z: number): string {
+  const p = iso(u, v, z);
+  const norm = Math.hypot(1, SY);
+  const a = 1 / norm;
+  const b = -SY / norm;
+  const c = 1 / norm;
+  const d = SY / norm;
+  return `matrix(${a.toFixed(4)} ${b.toFixed(4)} ${c.toFixed(4)} ${d.toFixed(4)} ${p.x} ${p.y})`;
+}
+
+// =============================================================================
+// Equal-Step Multi-Process Isometric Layers (painted bottom -> top)
+// =============================================================================
+
+// Layer 3 (Bottom): GPU Process — single slim slab with 2x2 tile etching
+const vizBlock = buildBlock(0, 1, 0, 1, Z_VIZ);
+const vizGridLines = [
+  { a: iso(0.5, 0.08, Z_VIZ), b: iso(0.5, 0.92, Z_VIZ) },
+  { a: iso(0.08, 0.5, Z_VIZ), b: iso(0.92, 0.5, Z_VIZ) },
+];
+const vizInnerFrame = poly([
+  iso(0.06, 0.06, Z_VIZ),
+  iso(0.94, 0.06, Z_VIZ),
+  iso(0.94, 0.94, Z_VIZ),
+  iso(0.06, 0.94, Z_VIZ),
+]);
+
+// Left-side tucked satellites (aligned strictly into two equal halves [0..0.4775] & [0.5225..1.0],
+// slim side rails tucked beneath Renderer's left edge just like tokio.rs's Bytes behind Hyper)
+const SAT_HALF_T = 0.5 - GAP / 2; // 0.4775
+const SAT_HALF_B = 0.5 + GAP / 2; // 0.5225
+const SAT_U0 = -0.41;
+const SAT_U1 = 0.16;
+
+const eliseBlock = buildBlock(SAT_U0, SAT_U1, 0.0, SAT_HALF_T, Z_SAT);
+const ipcBlock = buildBlock(SAT_U0, SAT_U1, SAT_HALF_B, 1.0, Z_SAT);
+
+// Layer 2 (Middle): Renderer Process — 4 cleanly tiled slim blocks inside [0..1] x [0..1]
+const HALF_L = 0.5 - GAP / 2;
+const HALF_R = 0.5 + GAP / 2;
+const ROW1_END = 0.32;
+const ROW2_START = ROW1_END + GAP;
+const ROW2_END = 0.64;
+const ROW3_START = ROW2_END + GAP;
+
+const wasmBlock = buildBlock(0, HALF_L, 0, ROW1_END, Z_RENDERER);
+const v8Block = buildBlock(HALF_R, 1, 0, ROW1_END, Z_RENDERER);
+const domBlock = buildBlock(0, 1, ROW2_START, ROW2_END, Z_RENDERER);
+const pipeBlock = buildBlock(0, 1, ROW3_START, 1, Z_RENDERER);
+
+// Layer 1 (Top): Browser Process — single slim slab with subtle chrome-bar etching
+const browserBlock = buildBlock(0, 1, 0, 1, Z_BROWSER);
+const browserChromeLine = { a: iso(0.06, 0.20, Z_BROWSER), b: iso(0.94, 0.20, Z_BROWSER) };
+const browserInnerFrame = poly([
+  iso(0.06, 0.06, Z_BROWSER),
+  iso(0.94, 0.06, Z_BROWSER),
+  iso(0.94, 0.94, Z_BROWSER),
+  iso(0.06, 0.94, Z_BROWSER),
+]);
+
+// --- Wireframe Overlay 1 (elise GC): cleanly outlines elise + Wasmtime + V8 + DOM ---
+const eliseWireBlocks = [eliseBlock, wasmBlock, v8Block, domBlock];
+
+// --- Wireframe Overlay 2 (IPC & Sandbox): frames all process layers + conduits ---
+const ipcWireBlocks = [vizBlock, ipcBlock, wasmBlock, v8Block, domBlock, pipeBlock, browserBlock];
+const verticalConduits: Array<{ top: Pt; mid: Pt; bot: Pt }> = [
+  { top: iso(0.24, 0.20, Z_BROWSER + H), mid: iso(0.24, 0.20, Z_RENDERER), bot: iso(0.24, 0.20, Z_VIZ) },
+  { top: iso(0.76, 0.20, Z_BROWSER + H), mid: iso(0.76, 0.20, Z_RENDERER), bot: iso(0.76, 0.20, Z_VIZ) },
+  { top: iso(0.50, 0.84, Z_BROWSER + H), mid: iso(0.50, 0.84, Z_RENDERER), bot: iso(0.50, 0.84, Z_VIZ) },
+];
+const ipcConduit = { a: iso(0.08, 0.78, Z_SAT), b: iso(0.08, 0.78, Z_RENDERER + H) };
+
+// Group left-menu items cleanly by process role + boundary
+const menuGroups: Array<{ label: string | null; items: ArchLayer[] }> = [
+  { label: null, items: ARCHITECTURE_LAYERS.filter((l) => l.process === "overview") },
+  { label: "Browser", items: ARCHITECTURE_LAYERS.filter((l) => l.process === "browser") },
+  { label: "Renderer", items: ARCHITECTURE_LAYERS.filter((l) => l.process === "renderer") },
+  { label: "GPU", items: ARCHITECTURE_LAYERS.filter((l) => l.process === "viz") },
+  { label: "Boundary", items: ARCHITECTURE_LAYERS.filter((l) => l.process === "boundary") },
+];
+
+const stackLayerIds = ARCHITECTURE_LAYERS.filter((l) => !l.isOverview).map((l) => l.id);
+---
+<section class="tk-stack" id="architecture" aria-labelledby="arch-heading-overview" data-scroll-stack>
+  <div class="tk-stack-grid">
+    <!-- Column 1: Sticky jump menu -->
+    <div class="tk-menu-col">
+      <div class="tk-sticky-anchor tk-menu-anchor">
+        <nav class="tk-menu" aria-label="Architecture stack layers">
+          {menuGroups.map((group) => (
+            <div class="tk-menu-group">
+              {group.label && <div class="tk-menu-heading mono">{group.label}</div>}
+              <ul>
+                {group.items.map((layer) => (
+                  <li
+                    class:list={[`layer-theme-${layer.id}`, { "is-active": layer.isOverview }]}
+                    data-stack-nav={layer.id}
+                  >
+                    <a href={`#arch-card-${layer.id}`} data-stack-jump={layer.id}>
+                      <span class="tk-menu-dot" aria-hidden="true"></span>
+                      <span>{layer.menuLabel}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+      </div>
+    </div>
+
+    <!-- Column 2: Scrolling layer cards -->
+    <div class="tk-cards-col">
+      {ARCHITECTURE_LAYERS.map((layer) => (
+        <article
+          id={`arch-card-${layer.id}`}
+          class:list={["tk-card", `layer-theme-${layer.id}`, { "is-overview": layer.isOverview }]}
+          data-stack-card={layer.id}
+        >
+          <span class="tk-card-badge">{layer.badge}</span>
+          <h2 id={`arch-heading-${layer.id}`} class="tk-card-title">{layer.title}</h2>
+          <p class="tk-card-summary">{layer.summary}</p>
+
+          {layer.highlights.length > 0 && (
+            <ul class="tk-card-highlights">
+              {layer.highlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+
+          {layer.crates.length > 0 && (
+            <div class="tk-card-crates">
+              {layer.crates.map((c) => (
+                <a class="crate-chip mono" href={c.href} target="_blank" rel="noopener">
+                  {c.name}{c.external ? " ↗" : ""}
+                </a>
+              ))}
+            </div>
+          )}
+
+          {layer.code && (
+            <div class="arch-code-box">
+              {layer.codeTitle && <div class="arch-code-title mono">{layer.codeTitle}</div>}
+              <pre class="arch-code-pre"><code>{layer.code}</code></pre>
+            </div>
+          )}
+        </article>
+      ))}
+    </div>
+
+    <!-- Column 3: Sticky multi-process vertical isometric stack (slim Tokio-textured tiles) -->
+    <div class="tk-visual-col">
+      <div class="tk-sticky-anchor tk-visual-anchor" data-stack-anchor>
+        <svg
+          class="tile-svg tile-svg-iso"
+          viewBox="8 2 456 470"
+          role="img"
+          aria-label="Interactive multi-process isometric diagram of Browser, Renderer, GPU, Elise Garbage Collector, and IPC"
+        >
+          <defs>
+            <linearGradient id="tile-sheen" x1="12%" y1="0%" x2="88%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.30" />
+              <stop offset="42%" stop-color="#ffffff" stop-opacity="0.08" />
+              <stop offset="100%" stop-color="#000000" stop-opacity="0.14" />
+            </linearGradient>
+            <linearGradient id="tile-band" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+              <stop offset="45%" stop-color="#ffffff" stop-opacity="0.12" />
+              <stop offset="55%" stop-color="#ffffff" stop-opacity="0.03" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+            </linearGradient>
+            <filter id="tile-shadow" x="-15%" y="-15%" width="130%" height="145%">
+              <feDropShadow dx="0" dy="9" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.16" />
+            </filter>
+          </defs>
+
+          <!-- ===============================================================
+               LAYER 3 (Bottom): GPU Process — single slim slab
+               =============================================================== -->
+          <g
+            class="tile-layer layer-theme-viz is-active"
+            data-iso-layer="viz"
+            tabindex="0"
+            role="button"
+            aria-label="GPU Process: Viz Display Compositor, wgpu and Hardware VSync"
+          >
+            <g filter="url(#tile-shadow)">
+              <polygon class="tile-side-left" points={vizBlock.left} />
+              <polygon class="tile-side-right" points={vizBlock.right} />
+              <polygon class="tile-face" points={vizBlock.top} />
+            </g>
+            <polygon class="tile-sheen" points={vizBlock.top} />
+            <polygon class="tile-band" points={vizBlock.top} />
+            <polygon class="tile-etch" points={vizInnerFrame} />
+            {vizGridLines.map((l) => (
+              <line class="tile-etch" x1={l.a.x} y1={l.a.y} x2={l.b.x} y2={l.b.y} />
+            ))}
+            <polyline class="tile-rim" points={vizBlock.frontEdge} />
+            <g transform={isoPlane(0.50, 0.50, Z_VIZ)}>
+              <g class="tile-icon" transform="translate(-34, -15)">
+                <rect x="2" y="2" width="14" height="14" rx="2.5" />
+                <rect x="6" y="6" width="6" height="6" rx="1" />
+                <line x1="6" y1="0" x2="6" y2="2" />
+                <line x1="12" y1="0" x2="12" y2="2" />
+                <line x1="6" y1="16" x2="6" y2="18" />
+                <line x1="12" y1="16" x2="12" y2="18" />
+                <line x1="0" y1="6" x2="2" y2="6" />
+                <line x1="0" y1="12" x2="2" y2="12" />
+                <line x1="16" y1="6" x2="18" y2="6" />
+                <line x1="16" y1="12" x2="18" y2="12" />
+              </g>
+              <text class="tile-label tile-label-lg" x="13" y="0" text-anchor="middle">GPU</text>
+              <text class="tile-sublabel" y="18" text-anchor="middle">wgpu · Metal · DX12 · Vulkan</text>
+            </g>
+          </g>
+
+          <!-- ===============================================================
+               LEFT-SIDE TUCKED SATELLITES (stacked vertically, back -> front):
+               Upper: elise GC  |  Lower: IPC & Sandbox
+               =============================================================== -->
+          <g
+            class="tile-layer layer-theme-elise is-active"
+            data-iso-layer="elise"
+            tabindex="0"
+            role="button"
+            aria-label="Elise: Concurrent GC for Wasmtime, V8 and DOM"
+          >
+            <g filter="url(#tile-shadow)">
+              <polygon class="tile-side-left" points={eliseBlock.left} />
+              <polygon class="tile-side-right" points={eliseBlock.right} />
+              <polygon class="tile-face" points={eliseBlock.top} />
+            </g>
+            <polygon class="tile-sheen" points={eliseBlock.top} />
+            <polygon class="tile-band" points={eliseBlock.top} />
+            <polyline class="tile-rim" points={eliseBlock.frontEdge} />
+            <!-- Label runs parallel to Renderer's left edge along the slim exposed rail -->
+            <g transform={isoPlaneSide(-0.30, SAT_HALF_T / 2, Z_SAT)}>
+              <!-- GC cycle ring icon -->
+              <g class="tile-icon" transform="translate(-31, -11) scale(0.8)">
+                <path d="M14.5 7.5A6 6 0 0 0 4.2 5.2" />
+                <polyline points="3.5,2.5 4,5.5 7,5" />
+                <path d="M3.5 10.5A6 6 0 0 0 13.8 12.8" />
+                <polyline points="14.5,15.5 14,12.5 11,13" />
+              </g>
+              <text class="tile-label tile-label-xs" x="9" y="0" text-anchor="middle">Elise</text>
+              <text class="tile-sublabel tile-sublabel-xs" x="0" y="13" text-anchor="middle">Concurrent GC</text>
+            </g>
+          </g>
+
+          <g
+            class="tile-layer layer-theme-ipc is-active"
+            data-iso-layer="ipc"
+            tabindex="0"
+            role="button"
+            aria-label="Cross-Process: IPC, Wire Protocol and Sandbox"
+          >
+            <g filter="url(#tile-shadow)">
+              <polygon class="tile-side-left" points={ipcBlock.left} />
+              <polygon class="tile-side-right" points={ipcBlock.right} />
+              <polygon class="tile-face" points={ipcBlock.top} />
+            </g>
+            <polygon class="tile-sheen" points={ipcBlock.top} />
+            <polygon class="tile-band" points={ipcBlock.top} />
+            <polyline class="tile-rim" points={ipcBlock.frontEdge} />
+            <g transform={isoPlaneSide(-0.30, (SAT_HALF_B + 1.0) / 2, Z_SAT)}>
+              <!-- Shield icon -->
+              <g class="tile-icon" transform="translate(-26, -11) scale(0.8)">
+                <path d="M9 1.5L2.5 4.2v4.6c0 4.1 2.8 7.6 6.5 8.7 3.7-1.1 6.5-4.6 6.5-8.7V4.2L9 1.5z" />
+                <path d="M6.5 9.2l1.8 1.8 3.4-3.6" />
+              </g>
+              <text class="tile-label tile-label-xs" x="8" y="0" text-anchor="middle">IPC</text>
+              <text class="tile-sublabel tile-sublabel-xs" x="0" y="13" text-anchor="middle">Sandbox</text>
+            </g>
+          </g>
+
+          <!-- ===============================================================
+               LAYER 2 (Middle): Renderer Process — 4 slim tiled components
+               =============================================================== -->
+          <g
+            class="tile-layer layer-theme-wasmtime is-active"
+            data-iso-layer="wasmtime"
+            tabindex="0"
+            role="button"
+            aria-label="Renderer: Wasmtime WebAssembly Engine"
+          >
+            <!-- Left-back tile: Wasmtime -->
+            <g filter="url(#tile-shadow)">
+              <polygon class="tile-side-left" points={wasmBlock.left} />
+              <polygon class="tile-side-right" points={wasmBlock.right} />
+              <polygon class="tile-face" points={wasmBlock.top} />
+            </g>
+            <polygon class="tile-sheen" points={wasmBlock.top} />
+            <polygon class="tile-band" points={wasmBlock.top} />
+            <polyline class="tile-rim" points={wasmBlock.frontEdge} />
+            <g transform={isoPlane(HALF_L / 2, ROW1_END / 2 + 0.02, Z_RENDERER)}>
+              <g class="tile-icon" transform="translate(-40, -11) scale(0.75)">
+                <polygon points="9,1 16.5,5.2 16.5,12.8 9,17 1.5,12.8 1.5,5.2" />
+                <polyline points="5.5,7 7.2,11.8 9,8.4 10.8,11.8 12.5,7" />
+              </g>
+              <text class="tile-label tile-label-xs" x="7" y="0" text-anchor="middle">Wasmtime</text>
+              <text class="tile-sublabel tile-sublabel-xs" y="13" text-anchor="middle">Wasm · WIT</text>
+            </g>
+          </g>
+
+          <g
+            class="tile-layer layer-theme-v8 is-active"
+            data-iso-layer="v8"
+            tabindex="0"
+            role="button"
+            aria-label="Renderer: V8 JavaScript Engine"
+          >
+            <!-- Right-back tile: V8 -->
+            <g filter="url(#tile-shadow)">
+              <polygon class="tile-side-left" points={v8Block.left} />
+              <polygon class="tile-side-right" points={v8Block.right} />
+              <polygon class="tile-face" points={v8Block.top} />
+            </g>
+            <polygon class="tile-sheen" points={v8Block.top} />
+            <polygon class="tile-band" points={v8Block.top} />
+            <polyline class="tile-rim" points={v8Block.frontEdge} />
+            <g transform={isoPlane(HALF_R + HALF_L / 2, ROW1_END / 2 + 0.02, Z_RENDERER)}>
+              <g class="tile-icon" transform="translate(-24, -11) scale(0.78)">
+                <polygon points="10,1 3,10 8.5,10 7.5,17 15,8 9.5,8" />
+              </g>
+              <text class="tile-label tile-label-xs" x="8" y="0" text-anchor="middle">V8</text>
+              <text class="tile-sublabel tile-sublabel-xs" y="13" text-anchor="middle">JavaScript</text>
+            </g>
+          </g>
+
+          <g
+            class="tile-layer layer-theme-dom is-active"
+            data-iso-layer="dom"
+            tabindex="0"
+            role="button"
+            aria-label="Renderer: Modular DOM and Web APIs"
+          >
+            <g filter="url(#tile-shadow)">
+              <polygon class="tile-side-left" points={domBlock.left} />
+              <polygon class="tile-side-right" points={domBlock.right} />
+              <polygon class="tile-face" points={domBlock.top} />
+            </g>
+            <polygon class="tile-sheen" points={domBlock.top} />
+            <polygon class="tile-band" points={domBlock.top} />
+            <polyline class="tile-rim" points={domBlock.frontEdge} />
+            <g transform={isoPlane(0.50, (ROW2_START + ROW2_END) / 2 + 0.01, Z_RENDERER)}>
+              <g class="tile-icon" transform="translate(-44, -12) scale(0.84)">
+                <circle cx="9" cy="3.5" r="2.2" />
+                <circle cx="4" cy="14" r="2.2" />
+                <circle cx="14" cy="14" r="2.2" />
+                <path d="M9 5.7v3.3M9 9L4 11.8M9 9l5 2.8" />
+              </g>
+              <text class="tile-label tile-label-sm" x="10" y="0" text-anchor="middle">DOM</text>
+              <text class="tile-sublabel tile-sublabel-xs" x="0" y="14" text-anchor="middle">Nodes · Events · Web APIs</text>
+            </g>
+          </g>
+
+          <g
+            class="tile-layer layer-theme-pipeline is-active"
+            data-iso-layer="pipeline"
+            tabindex="0"
+            role="button"
+            aria-label="Renderer: Style, Layout and Compositor"
+          >
+            <g filter="url(#tile-shadow)">
+              <polygon class="tile-side-left" points={pipeBlock.left} />
+              <polygon class="tile-side-right" points={pipeBlock.right} />
+              <polygon class="tile-face" points={pipeBlock.top} />
+            </g>
+            <polygon class="tile-sheen" points={pipeBlock.top} />
+            <polygon class="tile-band" points={pipeBlock.top} />
+            <polyline class="tile-rim" points={pipeBlock.frontEdge} />
+            <g transform={isoPlane(0.50, (ROW3_START + 1.0) / 2 + 0.01, Z_RENDERER)}>
+              <g class="tile-icon" transform="translate(-72, -12) scale(0.84)">
+                <polygon points="9,2 17,6.2 9,10.4 1,6.2" />
+                <polyline points="1,10 9,14.2 17,10" />
+                <polyline points="1,13.6 9,17.8 17,13.6" />
+              </g>
+              <text class="tile-label tile-label-sm" x="8" y="0" text-anchor="middle">Pipeline &amp; CC</text>
+              <text class="tile-sublabel tile-sublabel-xs" x="4" y="14" text-anchor="middle">Style · Layout · Raster</text>
+            </g>
+          </g>
+
+          <!-- ===============================================================
+               LAYER 1 (Top): Browser Process — single slim slab
+               =============================================================== -->
+          <g
+            class="tile-layer layer-theme-browser is-active"
+            data-iso-layer="browser"
+            tabindex="0"
+            role="button"
+            aria-label="Browser Process: Shell, Navigation and Services"
+          >
+            <g filter="url(#tile-shadow)">
+              <polygon class="tile-side-left" points={browserBlock.left} />
+              <polygon class="tile-side-right" points={browserBlock.right} />
+              <polygon class="tile-face" points={browserBlock.top} />
+            </g>
+            <polygon class="tile-sheen" points={browserBlock.top} />
+            <polygon class="tile-band" points={browserBlock.top} />
+            <polygon class="tile-etch" points={browserInnerFrame} />
+            <line
+              class="tile-etch"
+              x1={browserChromeLine.a.x}
+              y1={browserChromeLine.a.y}
+              x2={browserChromeLine.b.x}
+              y2={browserChromeLine.b.y}
+            />
+            <polyline class="tile-rim" points={browserBlock.frontEdge} />
+            <g transform={isoPlane(0.50, 0.50, Z_BROWSER)}>
+              <g class="tile-icon" transform="translate(-56, -15)">
+                <rect x="1.5" y="2.5" width="15" height="13" rx="2.5" />
+                <line x1="1.5" y1="6.8" x2="16.5" y2="6.8" />
+                <circle cx="4.5" cy="4.7" r="0.8" fill="#ffffff" stroke="none" />
+                <circle cx="7.2" cy="4.7" r="0.8" fill="#ffffff" stroke="none" />
+              </g>
+              <text class="tile-label tile-label-lg" x="10" y="0" text-anchor="middle">Browser</text>
+              <text class="tile-sublabel" y="18" text-anchor="middle">Shell · Net · Storage · Audio</text>
+            </g>
+          </g>
+
+          <!-- Wireframe 1: elise GC (cleanly outlines elise + Wasmtime + V8 + DOM) -->
+          <g class="tile-wireframe wireframe-elise" data-iso-flow="elise" aria-hidden="true">
+            {eliseWireBlocks.map((b) => (
+              <polygon class="wire-outline" points={b.outline} />
+            ))}
+          </g>
+
+          <!-- Wireframe 2: IPC & Sandbox (frames all process layers + vertical conduits) -->
+          <g class="tile-wireframe wireframe-ipc" data-iso-flow="ipc" aria-hidden="true">
+            {ipcWireBlocks.map((b) => (
+              <polygon class="wire-outline" points={b.outline} />
+            ))}
+            {verticalConduits.map((c) => (
+              <g>
+                <line class="wire-strut" x1={c.top.x} y1={c.top.y} x2={c.bot.x} y2={c.bot.y} />
+                <circle class="wire-node" cx={c.top.x} cy={c.top.y} r="3" />
+                <circle class="wire-node" cx={c.mid.x} cy={c.mid.y} r="3.5" />
+                <circle class="wire-node" cx={c.bot.x} cy={c.bot.y} r="3" />
+              </g>
+            ))}
+            <line class="wire-strut" x1={ipcConduit.a.x} y1={ipcConduit.a.y} x2={ipcConduit.b.x} y2={ipcConduit.b.y} />
+            <circle class="wire-node" cx={ipcConduit.a.x} cy={ipcConduit.a.y} r="3" />
+          </g>
+        </svg>
+
+        <div class="iso-caption mono" data-iso-caption>
+          Multi-process architecture: Browser (top) · Renderer (middle) · GPU (bottom)
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline define:vars={{ stackLayerIds }}>
+  (function () {
+    const root = document.querySelector("[data-scroll-stack]");
+    if (!root) return;
+
+    const anchor = root.querySelector("[data-stack-anchor]");
+    const flowOverlays = Array.from(root.querySelectorAll("[data-iso-flow]"));
+    const caption = root.querySelector("[data-iso-caption]");
+    const navItems = Array.from(root.querySelectorAll("[data-stack-nav]"));
+    const cards = new Map(
+      Array.from(root.querySelectorAll("[data-stack-card]")).map((el) => [
+        el.getAttribute("data-stack-card"),
+        el,
+      ])
+    );
+    const isoLayers = stackLayerIds
+      .map((id) => ({
+        id,
+        svgGroup: root.querySelector(`[data-iso-layer="${id}"]`),
+        card: cards.get(id),
+      }))
+      .filter((item) => item.svgGroup && item.card);
+
+    const captionMap = {
+      overview: "Multi-process architecture: Browser (top) · Renderer (middle) · GPU (bottom)",
+      browser: "Browser Process · native windows, tabs, navigation, network, storage & audio",
+      wasmtime: "Renderer Process · Wasmtime WebAssembly engine with machopo:dom WIT & gc-elise",
+      v8: "Renderer Process · V8 JavaScript runtime with unified heap tracing & isolated workers",
+      dom: "Renderer Process · engine-agnostic DOM tree & Web API declaration table",
+      elise: "Garbage Collector · Elise traces Wasmtime GC objects, V8 wrappers & DOM as one heap",
+      pipeline: "Renderer Process · 10-stage incremental style, layout, paint & compositor",
+      viz: "GPU Process · Viz SurfaceAggregator, wgpu & native hardware VSync",
+      ipc: "Cross-Process Boundary · bounded wire protocol, shared memory & OS sandboxes",
+    };
+
+    let activeId = null;
+    let rafPending = false;
+
+    function applyState(nextId) {
+      if (nextId === activeId) return;
+      activeId = nextId;
+
+      const isOverview = nextId === "overview";
+
+      for (const item of isoLayers) {
+        const focused = item.id === nextId;
+        const lit = isOverview || focused;
+        item.svgGroup.classList.toggle("is-active", lit);
+        item.svgGroup.classList.toggle("is-focused", focused);
+      }
+
+      for (const overlay of flowOverlays) {
+        overlay.classList.toggle("is-active", overlay.getAttribute("data-iso-flow") === nextId);
+      }
+
+      for (const nav of navItems) {
+        nav.classList.toggle("is-active", nav.getAttribute("data-stack-nav") === nextId);
+      }
+
+      if (caption && captionMap[nextId]) {
+        caption.textContent = captionMap[nextId];
+      }
+    }
+
+    function updateOnScroll() {
+      rafPending = false;
+      if (!anchor || isoLayers.length === 0) return;
+
+      const box = anchor.getBoundingClientRect();
+      const triggerY = box.height > 0 ? (box.top + 3 * box.bottom) / 4 : window.innerHeight * 0.55;
+
+      let chosen = "overview";
+      let bestTop = -Infinity;
+
+      for (const item of isoLayers) {
+        const cardTop = item.card.getBoundingClientRect().top;
+        if (cardTop < triggerY && cardTop > bestTop) {
+          bestTop = cardTop;
+          chosen = item.id;
+        }
+      }
+
+      applyState(chosen);
+    }
+
+    function scheduleUpdate() {
+      if (rafPending) return;
+      rafPending = true;
+      window.requestAnimationFrame(updateOnScroll);
+    }
+
+    function scrollToLayer(id) {
+      const target = cards.get(id);
+      if (!target) return;
+      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({
+        behavior: prefersReduced ? "auto" : "smooth",
+        block: "center",
+      });
+    }
+
+    root.querySelectorAll("[data-stack-jump]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const id = link.getAttribute("data-stack-jump");
+        if (!id || !cards.has(id)) return;
+        event.preventDefault();
+        scrollToLayer(id);
+      });
+    });
+
+    for (const item of isoLayers) {
+      item.svgGroup.addEventListener("click", () => scrollToLayer(item.id));
+      item.svgGroup.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          scrollToLayer(item.id);
+        }
+      });
+    }
+
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    updateOnScroll();
+  })();
+</script>

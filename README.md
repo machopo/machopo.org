@@ -2,20 +2,32 @@
 
 Static website and continuous metrics hub for [Machopo](https://github.com/machopo/machopo) — a WebAssembly browser engine with a modular DOM supporting both V8 for JavaScript and Wasmtime for WebAssembly.
 
-- **`/`** (`site/index.html`) — Project home with live summary cards
-- **`/wpt/`** (`site/wpt/index.html`) — Full upstream Web Platform Tests coverage (`All WPT` & `Enrolled`), historical SVG trend, regressions/improvements/enroll candidates, and 3-level drilldown to individual subtest assertion messages
-- **`/benchmarks/`** (`site/benchmarks/index.html`) — Hardware-isolated Speedometer 3.1 scores vs Chrome for Testing, historical trends, interactive suite dual bars, expandable Sync/Async sub-test breakdowns, and methodology details
+- **`/`** (`src/pages/index.astro`) — Project home with live summary cards, interactive architecture stack, and latest news
+- **`/news/`** (`src/pages/news/`) — Markdown-powered engineering updates, individual post pages, and RSS feed (`/news/rss.xml`)
+- **`/wpt/`** (`src/pages/wpt/index.astro` + `public/assets/wpt.js`) — Full upstream Web Platform Tests coverage (`All WPT` & `Enrolled`), historical SVG trend, regressions/improvements/enroll candidates, and 3-level drilldown to individual subtest assertion messages
+- **`/benchmarks/`** (`src/pages/benchmarks/index.astro` + `public/assets/benchmarks.js`) — Hardware-isolated Speedometer 3.1 scores vs Chromium/Chrome, historical trends, interactive suite dual bars, expandable Sync/Async sub-test breakdowns, and methodology details
 
 ## Repository Layout
 
 ```text
 machopo.org/
-├── site/                    # Zero-build static frontend (HTML, CSS, vanilla JS, native SVG)
+├── astro.config.mjs         # Static Astro build + local /data/ dev middleware
+├── package.json
+├── src/
+│   ├── content.config.ts    # News Markdown collection schema
+│   ├── content/news/*.md    # News posts
+│   ├── data/architecture.ts # Structured architecture stack data for Home
+│   ├── layouts/BaseLayout.astro
+│   ├── components/ArchitectureStack.astro
+│   ├── styles/pages.css     # Styles for Home architecture stack & News
+│   └── pages/
+│       ├── index.astro
+│       ├── news/            # List, post pages, and rss.xml
+│       ├── wpt/index.astro  # Thin shell wrapping public/assets/wpt.js
+│       └── benchmarks/index.astro # Thin shell wrapping public/assets/benchmarks.js
+├── public/
 │   ├── CNAME                # Custom domain (machopo.org)
-│   ├── index.html
-│   ├── wpt/index.html
-│   ├── benchmarks/index.html
-│   └── assets/
+│   └── assets/              # Vanilla JS & CSS shared across all pages
 ├── data/                    # Lightweight history & latest summaries committed to `main`
 │   ├── wpt/{history.json,latest.json,latest.md}
 │   └── benchmarks/{history.json,latest.json,latest.md}
@@ -24,19 +36,32 @@ machopo.org/
 
 Heavy WPT detail artifacts (`tree.json`, `diff.json`, `dirs/**/*.json`, and `wpt-prev-status.json.gz`) are uploaded to the rolling prerelease tag `latest` rather than committed to git, keeping repository history under ~500 KB/year while providing full per-subtest drilldown on the deployed site.
 
-## Local Preview & Publishing
+## Local Development & Publishing
+
+### Developing the website (`npm run dev`)
+
+```bash
+npm install
+npm run dev
+```
+
+`astro.config.mjs` includes a dev-only middleware that serves `/data/*` from `../machopo/target/metrics/staging/data/` when present (including downloaded WPT detail shards) and falls back to this repository's `data/` directory.
+
+To add a news post, create a Markdown file in `src/content/news/` with frontmatter (`title`, `date`, `summary`, optional `author`, `tags`, `draft`).
+
+### Testing a static production build with `metrics.py serve`
 
 From the sibling `../machopo` checkout:
 
 ```bash
-# Preview `site/` overlaid with local `target/metrics/staging/data/`
-python3 scripts/metrics.py serve --site-repo ../machopo.org --host 127.0.0.1 --port 8080
+npm --prefix ../machopo.org run build
+python3 scripts/metrics.py serve --site ../machopo.org/dist --host 127.0.0.1 --port 8080
 
 # Publish lightweight JSON to `main` and upload WPT details to the rolling `latest` Release
 python3 scripts/metrics.py publish --site-repo ../machopo.org
 ```
 
-`publish` refuses to run on a dirty working tree or non-`main` branch, runs `git pull --rebase` before merging `data/`, stages only `data/` (never touching edits in `site/`), and uploads the `latest` Release before pushing `main` so GitHub Actions always deploys the matching WPT shard tarball.
+`publish` refuses to run on a dirty working tree or non-`main` branch, runs `git pull --rebase` before merging `data/`, stages only `data/` (never touching edits in `src/` or `public/`), and uploads the `latest` Release before pushing `main` so GitHub Actions always deploys the matching WPT shard tarball.
 
 ## GitHub Pages & Custom Domain (`machopo.org`) Setup
 

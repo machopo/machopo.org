@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout
+  title="Web Platform Tests — machopo.org"
+  description="Full upstream Web Platform Tests coverage, historical trends, regressions, and per-subtest results for Machopo."
+  activeNav="wpt"
+  basePrefix="../"
+>
+  <main class="container page-main" id="wpt-root">
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">Web Platform Tests</h1>
+        <p class="page-subtitle" id="wpt-subtitle">Full upstream WPT sweep with All WPT and Enrolled (include.txt) views.</p>
+      </div>
+      <div class="segmented" role="group" aria-label="WPT scope" id="scope-toggle">
+        <button type="button" data-scope="all" class="active">All WPT</button>
+        <button type="button" data-scope="enrolled">Enrolled (include.txt)</button>
+      </div>
+    </div>
+
+    <div id="wpt-content">
+      <div class="state-box"><h3>Loading WPT data…</h3><p>Fetching latest results and directory tree.</p></div>
+    </div>
+  </main>
+
+  <Fragment slot="footer">
+    <div id="wpt-footer-meta">machopo.org — Web Platform Tests</div>
+    <div class="footer-links">
+      <a href="../data/wpt/latest.json">latest.json</a>
+      <a href="../data/wpt/latest.md">latest.md</a>
+      <a href="../data/wpt/history.json">history.json</a>
+      <a href="../data/wpt/tree.json">tree.json</a>
+      <a href="../data/wpt/diff.json">diff.json</a>
+    </div>
+  </Fragment>
+
+  <Fragment slot="scripts">
+    <script is:inline src="../assets/charts.js" defer></script>
+    <script is:inline src="../assets/wpt.js" defer></script>
+  </Fragment>
+</BaseLayout>

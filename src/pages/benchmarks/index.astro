@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+<BaseLayout
+  title="Benchmarks — machopo.org"
+  description="Speedometer 3.1 benchmark scores, Machopo vs Chromium/Chrome suite comparisons, sub-test sync/async breakdowns, and historical trends."
+  activeNav="benchmarks"
+  basePrefix="../"
+>
+  <main class="container page-main" id="bench-root">
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">Benchmarks</h1>
+        <p class="page-subtitle" id="bench-subtitle">Hardware-isolated performance tracking against Chromium / Chrome.</p>
+      </div>
+      <div id="machine-picker-wrap"></div>
+    </div>
+
+    <div class="tab-row" role="tablist" aria-label="Benchmark suites">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true">Speedometer 3.1</button>
+    </div>
+
+    <div id="bench-content">
+      <div class="state-box"><h3>Loading benchmark data…</h3><p>Fetching Speedometer 3.1 results and machine history.</p></div>
+    </div>
+  </main>
+
+  <Fragment slot="footer">
+    <div id="bench-footer-meta">machopo.org — Benchmarks</div>
+    <div class="footer-links">
+      <a href="../data/benchmarks/latest.json">latest.json</a>
+      <a href="../data/benchmarks/latest.md">latest.md</a>
+      <a href="../data/benchmarks/history.json">history.json</a>
+    </div>
+  </Fragment>
+
+  <Fragment slot="scripts">
+    <script is:inline src="../assets/charts.js" defer></script>
+    <script is:inline src="../assets/benchmarks.js" defer></script>
+  </Fragment>
+</BaseLayout>

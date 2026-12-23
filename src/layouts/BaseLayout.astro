@@ -1,0 +1,73 @@
+---
+export interface Props {
+  title: string;
+  description: string;
+  activeNav: "home" | "news" | "wpt" | "benchmarks";
+  basePrefix?: string;
+}
+
+const { title, description, activeNav, basePrefix = "./" } = Astro.props;
+
+const homeHref = basePrefix;
+const newsHref = activeNav === "news" && basePrefix === "../" ? "./" : `${basePrefix}news/`;
+const wptHref = activeNav === "wpt" ? "./" : `${basePrefix}wpt/`;
+const benchHref = activeNav === "benchmarks" ? "./" : `${basePrefix}benchmarks/`;
+---
+<!DOCTYPE html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="alternate" type="application/rss+xml" title="Machopo News" href={`${basePrefix}news/rss.xml`} />
+  <script is:inline>try{var t=localStorage.getItem("machopo-theme");document.documentElement.setAttribute("data-theme",(t==="light"||t==="dark"||t==="system")?t:"system")}catch(e){document.documentElement.setAttribute("data-theme","system")}</script>
+  <link rel="stylesheet" href={`${basePrefix}assets/style.css`} />
+  <slot name="head" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-nav">
+        <a class="brand" href={homeHref}>
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span>Machopo</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary">
+          <a class:list={["nav-link", { active: activeNav === "home" }]} href={homeHref}>Home</a>
+          <a class:list={["nav-link", { active: activeNav === "news" }]} href={newsHref}>News</a>
+          <a class:list={["nav-link", { active: activeNav === "wpt" }]} href={wptHref}>Web Platform Tests</a>
+          <a class:list={["nav-link", { active: activeNav === "benchmarks" }]} href={benchHref}>Benchmarks</a>
+          <a class="nav-link" href="https://github.com/machopo/machopo" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+      <div class="header-actions">
+        <div class="segmented" role="group" aria-label="Color theme">
+          <button type="button" data-theme-btn="system">System</button>
+          <button type="button" data-theme-btn="light">Light</button>
+          <button type="button" data-theme-btn="dark">Dark</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <slot />
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <slot name="footer">
+        <div>machopo.org — A WebAssembly browser from the future</div>
+        <div class="footer-links">
+          <a href={`${basePrefix}news/rss.xml`}>news/rss.xml</a>
+          <a href={`${basePrefix}data/wpt/latest.json`}>wpt/latest.json</a>
+          <a href={`${basePrefix}data/benchmarks/latest.json`}>benchmarks/latest.json</a>
+          <a href="https://github.com/machopo/machopo" target="_blank" rel="noopener">github</a>
+        </div>
+      </slot>
+    </div>
+  </footer>
+
+  <script is:inline src={`${basePrefix}assets/app.js`} defer></script>
+  <slot name="scripts" />
+</body>
+</html>
