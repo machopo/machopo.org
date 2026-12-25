@@ -1424,6 +1424,61 @@
         "enrolled_subtests_pass": 705,
         "enrolled_files_pass": 36
       }
+    },
+    {
+      "id": "20261225T175057Z-ceb8fec6",
+      "timestamp": "2026-12-25T17:50:57Z",
+      "machopo_rev": "ceb8fec6ed860eb075a22f2473925a7b57e0f83f",
+      "wpt_rev": "0f195499f06d0833e768b01a1a8ce942b8622fc8",
+      "machine": "steam-machine",
+      "profile": "release",
+      "duration_s": 2804,
+      "all": {
+        "files": {
+          "pass": 38060,
+          "fail": 26438,
+          "error": 2966,
+          "timeout": 1661,
+          "crash": 3,
+          "skip": 80,
+          "total": 69208
+        },
+        "subtests": {
+          "pass": 1854418,
+          "fail": 302989,
+          "error": 2352,
+          "timeout": 2110,
+          "crash": 3,
+          "skip": 80,
+          "total": 2161952
+        }
+      },
+      "enrolled": {
+        "files": {
+          "pass": 19154,
+          "fail": 3254,
+          "error": 483,
+          "timeout": 211,
+          "crash": 0,
+          "skip": 0,
+          "total": 23102
+        },
+        "subtests": {
+          "pass": 858786,
+          "fail": 51560,
+          "error": 396,
+          "timeout": 302,
+          "crash": 0,
+          "skip": 0,
+          "total": 911044
+        }
+      },
+      "delta": {
+        "all_subtests_pass": 1848,
+        "all_files_pass": 255,
+        "enrolled_subtests_pass": 1595,
+        "enrolled_files_pass": 282
+      }
     }
   ]
 }
