@@ -2,7 +2,7 @@
 export interface Props {
   title: string;
   description: string;
-  activeNav: "home" | "news" | "wpt" | "benchmarks";
+  activeNav: "home" | "news" | "wpt" | "benchmarks" | "download";
   basePrefix?: string;
 }
 
@@ -12,6 +12,7 @@ const homeHref = basePrefix;
 const newsHref = activeNav === "news" && basePrefix === "../" ? "./" : `${basePrefix}news/`;
 const wptHref = activeNav === "wpt" ? "./" : `${basePrefix}wpt/`;
 const benchHref = activeNav === "benchmarks" ? "./" : `${basePrefix}benchmarks/`;
+const downloadHref = activeNav === "download" ? "./" : `${basePrefix}download/`;
 ---
 <!DOCTYPE html>
 <html lang="en" data-theme="system">
@@ -36,8 +37,9 @@ const benchHref = activeNav === "benchmarks" ? "./" : `${basePrefix}benchmarks/`
         <nav class="nav-links" aria-label="Primary">
           <a class:list={["nav-link", { active: activeNav === "home" }]} href={homeHref}>Home</a>
           <a class:list={["nav-link", { active: activeNav === "news" }]} href={newsHref}>News</a>
-          <a class:list={["nav-link", { active: activeNav === "wpt" }]} href={wptHref}>Web Platform Tests</a>
+          <a class:list={["nav-link", { active: activeNav === "wpt" }]} href={wptHref} aria-label="Web Platform Tests"><span class="nav-long">Web Platform Tests</span><span class="nav-short">WPT</span></a>
           <a class:list={["nav-link", { active: activeNav === "benchmarks" }]} href={benchHref}>Benchmarks</a>
+          <a class:list={["nav-link", { active: activeNav === "download" }]} href={downloadHref}>Download</a>
         </nav>
       </div>
       <div class="header-actions">

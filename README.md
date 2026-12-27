@@ -6,6 +6,7 @@ Static website and continuous metrics hub for [Machopo](https://github.com/macho
 - **`/news/`** (`src/pages/news/`) — Markdown-powered engineering updates, individual post pages, and RSS feed (`/news/rss.xml`)
 - **`/wpt/`** (`src/pages/wpt/index.astro` + `public/assets/wpt.js`) — Full upstream Web Platform Tests coverage (`All WPT` & `Enrolled`), historical SVG trend, regressions/improvements/enroll candidates, and 3-level drilldown to individual subtest assertion messages
 - **`/benchmarks/`** (`src/pages/benchmarks/index.astro` + `public/assets/benchmarks.js`) — Hardware-isolated Speedometer 3.1 scores vs Chromium/Chrome, historical trends, interactive suite dual bars, expandable Sync/Async sub-test breakdowns, and methodology details
+- **`/download/`** (`src/pages/download/index.astro` + `public/assets/download.js`) — Links to the newest [nightly build](https://github.com/machopo/nightly-builds) for macOS, Windows, and Linux, with its day, commit, sizes, and SHA-256 from GitHub's API when it answers
 
 ## Repository Layout
 
@@ -24,7 +25,8 @@ machopo.org/
 │       ├── index.astro
 │       ├── news/            # List, post pages, and rss.xml
 │       ├── wpt/index.astro  # Thin shell wrapping public/assets/wpt.js
-│       └── benchmarks/index.astro # Thin shell wrapping public/assets/benchmarks.js
+│       ├── benchmarks/index.astro # Thin shell wrapping public/assets/benchmarks.js
+│       └── download/index.astro # Works without JS; public/assets/download.js adds the build's details
 ├── public/
 │   ├── CNAME                # Custom domain (machopo.org)
 │   └── assets/              # Vanilla JS & CSS shared across all pages
