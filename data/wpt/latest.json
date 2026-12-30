@@ -1,65 +1,65 @@
 {
   "schema_version": 1,
   "run": {
-    "id": "20261229T175310Z-5ad991d8",
-    "timestamp": "2026-12-29T17:53:10Z",
-    "machopo_rev": "5ad991d8afbafc9d03e88718909105eae69142aa",
+    "id": "20261230T175444Z-5943e53b",
+    "timestamp": "2026-12-30T17:54:44Z",
+    "machopo_rev": "5943e53b13032e0c6dfaa9f09f3c3cff5f6ab76d",
     "wpt_rev": "0f195499f06d0833e768b01a1a8ce942b8622fc8",
     "machine": "steam-machine",
     "profile": "release",
-    "duration_s": 2833,
+    "duration_s": 2824,
     "all": {
       "files": {
-        "pass": 38556,
-        "fail": 26008,
-        "error": 2942,
-        "timeout": 1619,
+        "pass": 39340,
+        "fail": 25241,
+        "error": 2948,
+        "timeout": 1596,
         "crash": 3,
         "skip": 80,
         "total": 69208
       },
       "subtests": {
-        "pass": 1863173,
-        "fail": 294922,
-        "error": 2331,
-        "timeout": 2051,
+        "pass": 1868094,
+        "fail": 290045,
+        "error": 2337,
+        "timeout": 2017,
         "crash": 3,
         "skip": 80,
-        "total": 2162560
+        "total": 2162576
       }
     },
     "enrolled": {
       "files": {
-        "pass": 19859,
-        "fail": 3275,
-        "error": 499,
-        "timeout": 211,
+        "pass": 20570,
+        "fail": 3247,
+        "error": 500,
+        "timeout": 204,
         "crash": 0,
         "skip": 0,
-        "total": 23844
+        "total": 24521
       },
       "subtests": {
-        "pass": 870013,
-        "fail": 50553,
+        "pass": 874931,
+        "fail": 50137,
         "error": 407,
-        "timeout": 298,
+        "timeout": 293,
         "crash": 0,
         "skip": 0,
-        "total": 921271
+        "total": 925768
       }
     },
     "delta": {
-      "all_subtests_pass": 8100,
-      "all_files_pass": 440,
-      "enrolled_subtests_pass": 7963,
-      "enrolled_files_pass": 572
+      "all_subtests_pass": 4921,
+      "all_files_pass": 784,
+      "enrolled_subtests_pass": 4918,
+      "enrolled_files_pass": 711
     }
   },
   "delta": {
-    "all_subtests_pass": 8100,
-    "all_files_pass": 440,
-    "enrolled_subtests_pass": 7963,
-    "enrolled_files_pass": 572
+    "all_subtests_pass": 4921,
+    "all_files_pass": 784,
+    "enrolled_subtests_pass": 4918,
+    "enrolled_files_pass": 711
   },
   "top_dirs": [
     {
@@ -1686,17 +1686,17 @@
       "dir": "content-security-policy",
       "all": {
         "files": {
-          "pass": 645,
+          "pass": 647,
           "fail": 186,
           "error": 28,
-          "timeout": 53,
+          "timeout": 51,
           "crash": 0,
           "skip": 0,
           "total": 912
         },
         "subtests": {
-          "pass": 3324,
-          "fail": 924,
+          "pass": 3326,
+          "fail": 922,
           "error": 14,
           "timeout": 42,
           "crash": 0,
@@ -1706,17 +1706,17 @@
       },
       "enrolled": {
         "files": {
-          "pass": 448,
+          "pass": 450,
           "fail": 65,
           "error": 28,
-          "timeout": 37,
+          "timeout": 35,
           "crash": 0,
           "skip": 0,
           "total": 578
         },
         "subtests": {
-          "pass": 1118,
-          "fail": 212,
+          "pass": 1120,
+          "fail": 210,
           "error": 14,
           "timeout": 33,
           "crash": 0,
@@ -2054,42 +2054,42 @@
       "dir": "css",
       "all": {
         "files": {
-          "pass": 19857,
-          "fail": 13861,
-          "error": 406,
-          "timeout": 210,
+          "pass": 20587,
+          "fail": 13141,
+          "error": 405,
+          "timeout": 201,
           "crash": 2,
           "skip": 0,
           "total": 34336
         },
         "subtests": {
-          "pass": 119573,
-          "fail": 84245,
+          "pass": 123723,
+          "fail": 80111,
           "error": 377,
-          "timeout": 221,
+          "timeout": 212,
           "crash": 2,
           "skip": 0,
-          "total": 204418
+          "total": 204425
         }
       },
       "enrolled": {
         "files": {
-          "pass": 8995,
-          "fail": 1308,
+          "pass": 9626,
+          "fail": 1282,
           "error": 6,
-          "timeout": 4,
+          "timeout": 2,
           "crash": 0,
           "skip": 0,
-          "total": 10313
+          "total": 10916
         },
         "subtests": {
-          "pass": 82053,
-          "fail": 31095,
+          "pass": 86524,
+          "fail": 30941,
           "error": 4,
-          "timeout": 4,
+          "timeout": 2,
           "crash": 0,
           "skip": 0,
-          "total": 113156
+          "total": 117471
         }
       },
       "shards": [
@@ -3597,8 +3597,8 @@
           "total": 43
         },
         "subtests": {
-          "pass": 51,
-          "fail": 6,
+          "pass": 52,
+          "fail": 5,
           "error": 0,
           "timeout": 2,
           "crash": 0,
@@ -4278,19 +4278,19 @@
       "dir": "html",
       "all": {
         "files": {
-          "pass": 7244,
-          "fail": 2538,
-          "error": 109,
-          "timeout": 532,
+          "pass": 7271,
+          "fail": 2520,
+          "error": 110,
+          "timeout": 522,
           "crash": 0,
           "skip": 0,
           "total": 10423
         },
         "subtests": {
-          "pass": 135704,
-          "fail": 21057,
+          "pass": 136361,
+          "fail": 20423,
           "error": 54,
-          "timeout": 839,
+          "timeout": 816,
           "crash": 0,
           "skip": 0,
           "total": 157654
@@ -4298,22 +4298,22 @@
       },
       "enrolled": {
         "files": {
-          "pass": 3907,
+          "pass": 3952,
           "fail": 523,
-          "error": 39,
-          "timeout": 87,
+          "error": 40,
+          "timeout": 85,
           "crash": 0,
           "skip": 0,
-          "total": 4556
+          "total": 4600
         },
         "subtests": {
-          "pass": 84512,
-          "fail": 5475,
+          "pass": 84832,
+          "fail": 5240,
           "error": 22,
-          "timeout": 172,
+          "timeout": 170,
           "crash": 0,
           "skip": 0,
-          "total": 90181
+          "total": 90264
         }
       },
       "shards": [
@@ -4714,8 +4714,8 @@
       "all": {
         "files": {
           "pass": 102,
-          "fail": 55,
-          "error": 20,
+          "fail": 49,
+          "error": 26,
           "timeout": 6,
           "crash": 0,
           "skip": 1,
@@ -4723,8 +4723,8 @@
         },
         "subtests": {
           "pass": 217,
-          "fail": 88,
-          "error": 8,
+          "fail": 82,
+          "error": 14,
           "timeout": 5,
           "crash": 0,
           "skip": 1,
@@ -4897,8 +4897,8 @@
       "dir": "intersection-observer",
       "all": {
         "files": {
-          "pass": 125,
-          "fail": 23,
+          "pass": 127,
+          "fail": 21,
           "error": 0,
           "timeout": 4,
           "crash": 0,
@@ -4906,8 +4906,8 @@
           "total": 152
         },
         "subtests": {
-          "pass": 377,
-          "fail": 40,
+          "pass": 379,
+          "fail": 38,
           "error": 0,
           "timeout": 4,
           "crash": 0,
@@ -4917,8 +4917,8 @@
       },
       "enrolled": {
         "files": {
-          "pass": 125,
-          "fail": 23,
+          "pass": 127,
+          "fail": 21,
           "error": 0,
           "timeout": 4,
           "crash": 0,
@@ -4926,8 +4926,8 @@
           "total": 152
         },
         "subtests": {
-          "pass": 377,
-          "fail": 40,
+          "pass": 379,
+          "fail": 38,
           "error": 0,
           "timeout": 4,
           "crash": 0,
@@ -6507,8 +6507,8 @@
       "dir": "navigation-timing",
       "all": {
         "files": {
-          "pass": 52,
-          "fail": 2,
+          "pass": 51,
+          "fail": 3,
           "error": 0,
           "timeout": 4,
           "crash": 0,
@@ -6516,8 +6516,8 @@
           "total": 58
         },
         "subtests": {
-          "pass": 447,
-          "fail": 3,
+          "pass": 446,
+          "fail": 4,
           "error": 0,
           "timeout": 3,
           "crash": 0,
@@ -6527,8 +6527,8 @@
       },
       "enrolled": {
         "files": {
-          "pass": 52,
-          "fail": 2,
+          "pass": 51,
+          "fail": 3,
           "error": 0,
           "timeout": 4,
           "crash": 0,
@@ -6536,8 +6536,8 @@
           "total": 58
         },
         "subtests": {
-          "pass": 447,
-          "fail": 3,
+          "pass": 446,
+          "fail": 4,
           "error": 0,
           "timeout": 3,
           "crash": 0,
@@ -7473,8 +7473,8 @@
       "dir": "png",
       "all": {
         "files": {
-          "pass": 27,
-          "fail": 9,
+          "pass": 28,
+          "fail": 8,
           "error": 0,
           "timeout": 0,
           "crash": 0,
@@ -7482,8 +7482,8 @@
           "total": 36
         },
         "subtests": {
-          "pass": 27,
-          "fail": 9,
+          "pass": 28,
+          "fail": 8,
           "error": 0,
           "timeout": 0,
           "crash": 0,
@@ -7519,8 +7519,8 @@
       "dir": "pointerevents",
       "all": {
         "files": {
-          "pass": 98,
-          "fail": 93,
+          "pass": 104,
+          "fail": 87,
           "error": 66,
           "timeout": 3,
           "crash": 0,
@@ -7528,8 +7528,8 @@
           "total": 260
         },
         "subtests": {
-          "pass": 1029,
-          "fail": 374,
+          "pass": 1087,
+          "fail": 316,
           "error": 1,
           "timeout": 14,
           "crash": 0,
@@ -7539,22 +7539,22 @@
       },
       "enrolled": {
         "files": {
-          "pass": 65,
+          "pass": 77,
           "fail": 28,
           "error": 20,
           "timeout": 0,
           "crash": 0,
           "skip": 0,
-          "total": 113
+          "total": 125
         },
         "subtests": {
-          "pass": 713,
+          "pass": 779,
           "fail": 104,
           "error": 0,
           "timeout": 3,
           "crash": 0,
           "skip": 0,
-          "total": 820
+          "total": 886
         }
       },
       "shards": [
@@ -7933,8 +7933,8 @@
       "dir": "referrer-policy",
       "all": {
         "files": {
-          "pass": 1355,
-          "fail": 31,
+          "pass": 1363,
+          "fail": 23,
           "error": 0,
           "timeout": 5,
           "crash": 1,
@@ -7942,8 +7942,8 @@
           "total": 1392
         },
         "subtests": {
-          "pass": 8334,
-          "fail": 133,
+          "pass": 8342,
+          "fail": 125,
           "error": 0,
           "timeout": 5,
           "crash": 1,
@@ -7953,22 +7953,22 @@
       },
       "enrolled": {
         "files": {
-          "pass": 324,
+          "pass": 339,
           "fail": 0,
           "error": 0,
           "timeout": 0,
           "crash": 0,
           "skip": 0,
-          "total": 324
+          "total": 339
         },
         "subtests": {
-          "pass": 1248,
+          "pass": 1263,
           "fail": 0,
           "error": 0,
           "timeout": 0,
           "crash": 0,
           "skip": 0,
-          "total": 1248
+          "total": 1263
         }
       },
       "shards": [
@@ -8122,8 +8122,8 @@
       "dir": "resize-observer",
       "all": {
         "files": {
-          "pass": 28,
-          "fail": 10,
+          "pass": 29,
+          "fail": 9,
           "error": 0,
           "timeout": 1,
           "crash": 0,
@@ -8131,8 +8131,8 @@
           "total": 39
         },
         "subtests": {
-          "pass": 120,
-          "fail": 13,
+          "pass": 121,
+          "fail": 12,
           "error": 0,
           "timeout": 1,
           "crash": 0,
@@ -8142,8 +8142,8 @@
       },
       "enrolled": {
         "files": {
-          "pass": 28,
-          "fail": 10,
+          "pass": 29,
+          "fail": 9,
           "error": 0,
           "timeout": 1,
           "crash": 0,
@@ -8151,8 +8151,8 @@
           "total": 39
         },
         "subtests": {
-          "pass": 120,
-          "fail": 13,
+          "pass": 121,
+          "fail": 12,
           "error": 0,
           "timeout": 1,
           "crash": 0,
@@ -8168,19 +8168,19 @@
       "dir": "resource-timing",
       "all": {
         "files": {
-          "pass": 88,
+          "pass": 89,
           "fail": 61,
           "error": 10,
-          "timeout": 10,
+          "timeout": 9,
           "crash": 0,
           "skip": 0,
           "total": 169
         },
         "subtests": {
-          "pass": 883,
-          "fail": 287,
+          "pass": 885,
+          "fail": 286,
           "error": 9,
-          "timeout": 9,
+          "timeout": 8,
           "crash": 0,
           "skip": 0,
           "total": 1188
@@ -8188,19 +8188,19 @@
       },
       "enrolled": {
         "files": {
-          "pass": 88,
+          "pass": 89,
           "fail": 61,
           "error": 10,
-          "timeout": 10,
+          "timeout": 9,
           "crash": 0,
           "skip": 0,
           "total": 169
         },
         "subtests": {
-          "pass": 883,
-          "fail": 287,
+          "pass": 885,
+          "fail": 286,
           "error": 9,
-          "timeout": 9,
+          "timeout": 8,
           "crash": 0,
           "skip": 0,
           "total": 1188
@@ -8957,8 +8957,8 @@
       "dir": "shadow-dom",
       "all": {
         "files": {
-          "pass": 230,
-          "fail": 109,
+          "pass": 229,
+          "fail": 110,
           "error": 4,
           "timeout": 3,
           "crash": 0,
@@ -8966,8 +8966,8 @@
           "total": 346
         },
         "subtests": {
-          "pass": 9499,
-          "fail": 315,
+          "pass": 9498,
+          "fail": 316,
           "error": 1,
           "timeout": 4,
           "crash": 0,
@@ -8977,8 +8977,8 @@
       },
       "enrolled": {
         "files": {
-          "pass": 230,
-          "fail": 109,
+          "pass": 229,
+          "fail": 110,
           "error": 4,
           "timeout": 3,
           "crash": 0,
@@ -8986,8 +8986,8 @@
           "total": 346
         },
         "subtests": {
-          "pass": 9499,
-          "fail": 315,
+          "pass": 9498,
+          "fail": 316,
           "error": 1,
           "timeout": 4,
           "crash": 0,
@@ -9096,18 +9096,18 @@
       "all": {
         "files": {
           "pass": 1,
-          "fail": 69,
+          "fail": 70,
           "error": 11,
-          "timeout": 13,
+          "timeout": 12,
           "crash": 0,
           "skip": 0,
           "total": 94
         },
         "subtests": {
           "pass": 2,
-          "fail": 100,
+          "fail": 101,
           "error": 10,
-          "timeout": 10,
+          "timeout": 9,
           "crash": 0,
           "skip": 0,
           "total": 122
@@ -9463,8 +9463,8 @@
       "dir": "svg",
       "all": {
         "files": {
-          "pass": 515,
-          "fail": 767,
+          "pass": 523,
+          "fail": 759,
           "error": 27,
           "timeout": 60,
           "crash": 0,
@@ -9472,8 +9472,8 @@
           "total": 1369
         },
         "subtests": {
-          "pass": 11973,
-          "fail": 3503,
+          "pass": 11982,
+          "fail": 3494,
           "error": 22,
           "timeout": 68,
           "crash": 0,
@@ -9483,22 +9483,22 @@
       },
       "enrolled": {
         "files": {
-          "pass": 80,
-          "fail": 32,
+          "pass": 84,
+          "fail": 31,
           "error": 0,
           "timeout": 0,
           "crash": 0,
           "skip": 0,
-          "total": 112
+          "total": 115
         },
         "subtests": {
-          "pass": 1373,
-          "fail": 1431,
+          "pass": 1382,
+          "fail": 1430,
           "error": 0,
           "timeout": 0,
           "crash": 0,
           "skip": 0,
-          "total": 2804
+          "total": 2812
         }
       },
       "shards": [
@@ -10420,13 +10420,13 @@
           "total": 206
         },
         "subtests": {
-          "pass": 2855,
-          "fail": 612,
+          "pass": 2887,
+          "fail": 590,
           "error": 0,
           "timeout": 1,
           "crash": 0,
           "skip": 0,
-          "total": 3468
+          "total": 3478
         }
       },
       "enrolled": {
@@ -10440,13 +10440,13 @@
           "total": 206
         },
         "subtests": {
-          "pass": 2855,
-          "fail": 612,
+          "pass": 2887,
+          "fail": 590,
           "error": 0,
           "timeout": 1,
           "crash": 0,
           "skip": 0,
-          "total": 3468
+          "total": 3478
         }
       },
       "shards": [
@@ -10927,12 +10927,12 @@
         },
         "subtests": {
           "pass": 15,
-          "fail": 2301,
+          "fail": 2300,
           "error": 9,
           "timeout": 2,
           "crash": 0,
           "skip": 0,
-          "total": 2327
+          "total": 2326
         }
       },
       "enrolled": {
@@ -12249,23 +12249,45 @@
     }
   ],
   "diff": {
-    "total_regressions": 56,
-    "total_improvements": 586,
-    "total_enroll_candidates": 101,
+    "total_regressions": 34,
+    "total_improvements": 952,
+    "total_enroll_candidates": 95,
     "regressions": [
       {
-        "id": "/css/css-mixins/functions/function-attr.html",
+        "id": "/css/css-grid/grid-items/grid-items-minimum-width-vertical-lr-002.html",
+        "enrolled": true,
+        "prev_status": "pass",
+        "status": "fail",
+        "prev_subtests_pass": 44,
+        "prev_subtests_total": 44,
+        "subtests_pass": 0,
+        "subtests_total": 44,
+        "delta": -44
+      },
+      {
+        "id": "/css/css-grid/grid-items/grid-items-minimum-width-vertical-rl-002.html",
+        "enrolled": true,
+        "prev_status": "pass",
+        "status": "fail",
+        "prev_subtests_pass": 44,
+        "prev_subtests_total": 44,
+        "subtests_pass": 0,
+        "subtests_total": 44,
+        "delta": -44
+      },
+      {
+        "id": "/css/css-flexbox/abspos/flex-abspos-staticpos-align-self-vertWM-004.html",
         "enrolled": false,
         "prev_status": "fail",
         "status": "fail",
-        "prev_subtests_pass": 13,
-        "prev_subtests_total": 19,
-        "subtests_pass": 9,
-        "subtests_total": 19,
-        "delta": -4
+        "prev_subtests_pass": 2,
+        "prev_subtests_total": 24,
+        "subtests_pass": 0,
+        "subtests_total": 24,
+        "delta": -2
       },
       {
-        "id": "/compat/webkit-text-fill-color-property-005.html",
+        "id": "/css/WOFF2/header-reserved-001.xht",
         "enrolled": false,
         "prev_status": "pass",
         "status": "fail",
@@ -12276,7 +12298,128 @@
         "delta": -1
       },
       {
-        "id": "/content-security-policy/inheritance/blob-url-inherits-from-initiator.sub.html",
+        "id": "/css/css-grid/grid-lanes/intrinsic-sizing/grid-lanes-intrinsic-size-dynamic-block-size-column.html",
+        "enrolled": false,
+        "prev_status": "pass",
+        "status": "fail",
+        "prev_subtests_pass": 1,
+        "prev_subtests_total": 1,
+        "subtests_pass": 0,
+        "subtests_total": 1,
+        "delta": -1
+      },
+      {
+        "id": "/css/css-grid/grid-lanes/intrinsic-sizing/grid-lanes-intrinsic-size-dynamic-block-size-row.html",
+        "enrolled": false,
+        "prev_status": "pass",
+        "status": "fail",
+        "prev_subtests_pass": 1,
+        "prev_subtests_total": 1,
+        "subtests_pass": 0,
+        "subtests_total": 1,
+        "delta": -1
+      },
+      {
+        "id": "/css/css-grid/subgrid/grid-gap-005.html",
+        "enrolled": false,
+        "prev_status": "pass",
+        "status": "fail",
+        "prev_subtests_pass": 1,
+        "prev_subtests_total": 1,
+        "subtests_pass": 0,
+        "subtests_total": 1,
+        "delta": -1
+      },
+      {
+        "id": "/css/css-grid/subgrid/grid-gap-006.html",
+        "enrolled": false,
+        "prev_status": "pass",
+        "status": "fail",
+        "prev_subtests_pass": 1,
+        "prev_subtests_total": 1,
+        "subtests_pass": 0,
+        "subtests_total": 1,
+        "delta": -1
+      },
+      {
+        "id": "/css/css-grid/subgrid/grid-gap-larger-001.html",
+        "enrolled": false,
+        "prev_status": "pass",
+        "status": "fail",
+        "prev_subtests_pass": 1,
+        "prev_subtests_total": 1,
+        "subtests_pass": 0,
+        "subtests_total": 1,
+        "delta": -1
+      },
+      {
+        "id": "/css/css-transforms/individual-transform/stacking-context-001.html",
+        "enrolled": true,
+        "prev_status": "pass",
+        "status": "fail",
+        "prev_subtests_pass": 1,
+        "prev_subtests_total": 1,
+        "subtests_pass": 0,
+        "subtests_total": 1,
+        "delta": -1
+      },
+      {
+        "id": "/css/css-view-transitions/view-transition-name-is-backdrop-filter-root.html",
+        "enrolled": false,
+        "prev_status": "pass",
+        "status": "fail",
+        "prev_subtests_pass": 1,
+        "prev_subtests_total": 1,
+        "subtests_pass": 0,
+        "subtests_total": 1,
+        "delta": -1
+      },
+      {
+        "id": "/css/filter-effects/backdrop-filter-backdrop-root-animation-in-effect.html",
+        "enrolled": false,
+        "prev_status": "pass",
+        "status": "fail",
+        "prev_subtests_pass": 1,
+        "prev_subtests_total": 1,
+        "subtests_pass": 0,
+        "subtests_total": 1,
+        "delta": -1
+      },
+      {
+        "id": "/html-ruby-extensions/html-ruby-201.html",
+        "enrolled": false,
+        "prev_status": "pass",
+        "status": "fail",
+        "prev_subtests_pass": 1,
+        "prev_subtests_total": 1,
+        "subtests_pass": 0,
+        "subtests_total": 1,
+        "delta": -1
+      },
+      {
+        "id": "/html-ruby-extensions/html-ruby-202.html",
+        "enrolled": false,
+        "prev_status": "pass",
+        "status": "fail",
+        "prev_subtests_pass": 1,
+        "prev_subtests_total": 1,
+        "subtests_pass": 0,
+        "subtests_total": 1,
+        "delta": -1
+      },
+      {
+        "id": "/html-ruby-extensions/html-ruby-203.html",
+        "enrolled": false,
+        "prev_status": "pass",
+        "status": "fail",
+        "prev_subtests_pass": 1,
+        "prev_subtests_total": 1,
+        "subtests_pass": 0,
+        "subtests_total": 1,
+        "delta": -1
+      },
+      {
+        "id": "/html/browsers/browsing-the-web/overlapping-navigations-and-traversals/same-document-traversal-cross-document-traversal.html",
         "enrolled": true,
         "prev_status": "pass",
         "status": "timeout",
@@ -12287,7 +12430,7 @@
         "delta": -1
       },
       {
-        "id": "/css/css-break/border-image-000.html",
+        "id": "/html/semantics/grouping-content/the-ol-element/reversed-1d.html",
         "enrolled": false,
         "prev_status": "pass",
         "status": "fail",
@@ -12298,84 +12441,7 @@
         "delta": -1
       },
       {
-        "id": "/css/css-color/light-dark-image-none-interpolation.html",
-        "enrolled": false,
-        "prev_status": "pass",
-        "status": "fail",
-        "prev_subtests_pass": 1,
-        "prev_subtests_total": 1,
-        "subtests_pass": 0,
-        "subtests_total": 1,
-        "delta": -1
-      },
-      {
-        "id": "/css/css-color/light-dark-image-none.html",
-        "enrolled": false,
-        "prev_status": "pass",
-        "status": "fail",
-        "prev_subtests_pass": 1,
-        "prev_subtests_total": 1,
-        "subtests_pass": 0,
-        "subtests_total": 1,
-        "delta": -1
-      },
-      {
-        "id": "/css/css-images/conic-gradient-color-with-sibling-index.html",
-        "enrolled": false,
-        "prev_status": "pass",
-        "status": "fail",
-        "prev_subtests_pass": 1,
-        "prev_subtests_total": 1,
-        "subtests_pass": 0,
-        "subtests_total": 1,
-        "delta": -1
-      },
-      {
-        "id": "/css/css-images/cross-fade-natural-size.html",
-        "enrolled": false,
-        "prev_status": "pass",
-        "status": "fail",
-        "prev_subtests_pass": 1,
-        "prev_subtests_total": 1,
-        "subtests_pass": 0,
-        "subtests_total": 1,
-        "delta": -1
-      },
-      {
-        "id": "/css/css-images/empty-background-image.html",
-        "enrolled": false,
-        "prev_status": "pass",
-        "status": "fail",
-        "prev_subtests_pass": 1,
-        "prev_subtests_total": 1,
-        "subtests_pass": 0,
-        "subtests_total": 1,
-        "delta": -1
-      },
-      {
-        "id": "/css/css-images/image-orientation/image-orientation-border-image.html",
-        "enrolled": false,
-        "prev_status": "pass",
-        "status": "fail",
-        "prev_subtests_pass": 1,
-        "prev_subtests_total": 1,
-        "subtests_pass": 0,
-        "subtests_total": 1,
-        "delta": -1
-      },
-      {
-        "id": "/css/css-images/image-orientation/image-orientation-list-style-image.html",
-        "enrolled": false,
-        "prev_status": "pass",
-        "status": "fail",
-        "prev_subtests_pass": 1,
-        "prev_subtests_total": 1,
-        "subtests_pass": 0,
-        "subtests_total": 1,
-        "delta": -1
-      },
-      {
-        "id": "/css/css-transforms/transform-fixed-bg-008.tentative.html",
+        "id": "/html/semantics/popovers/popover-progress-backdrop.html",
         "enrolled": true,
         "prev_status": "pass",
         "status": "fail",
@@ -12386,7 +12452,7 @@
         "delta": -1
       },
       {
-        "id": "/css/css-viewport/zoom/border-image-width.html",
+        "id": "/infrastructure/reftest/reftest_match_and_mismatch-2.html",
         "enrolled": false,
         "prev_status": "pass",
         "status": "fail",
@@ -12397,7 +12463,7 @@
         "delta": -1
       },
       {
-        "id": "/css/filter-effects/filter-function/filter-function-conic-gradient.html",
+        "id": "/infrastructure/reftest/testdriver.html",
         "enrolled": false,
         "prev_status": "pass",
         "status": "fail",
@@ -12408,7 +12474,7 @@
         "delta": -1
       },
       {
-        "id": "/css/filter-effects/filter-function/filter-function-repeating-conic-gradient.html",
+        "id": "/mathml/presentation-markup/tables/columnspan-rowspan-005.html",
         "enrolled": false,
         "prev_status": "pass",
         "status": "fail",
@@ -12419,150 +12485,7 @@
         "delta": -1
       },
       {
-        "id": "/fetch/api/abort/general.any.html",
-        "enrolled": true,
-        "prev_status": "fail",
-        "status": "fail",
-        "prev_subtests_pass": 59,
-        "prev_subtests_total": 61,
-        "subtests_pass": 58,
-        "subtests_total": 61,
-        "delta": -1
-      },
-      {
-        "id": "/fetch/api/abort/general.any.sharedworker.html",
-        "enrolled": true,
-        "prev_status": "fail",
-        "status": "fail",
-        "prev_subtests_pass": 59,
-        "prev_subtests_total": 61,
-        "subtests_pass": 58,
-        "subtests_total": 61,
-        "delta": -1
-      },
-      {
-        "id": "/fetch/api/abort/general.any.worker.html",
-        "enrolled": true,
-        "prev_status": "fail",
-        "status": "fail",
-        "prev_subtests_pass": 59,
-        "prev_subtests_total": 61,
-        "subtests_pass": 58,
-        "subtests_total": 61,
-        "delta": -1
-      },
-      {
-        "id": "/html-ruby-extensions/html-ruby-303.html",
-        "enrolled": false,
-        "prev_status": "pass",
-        "status": "fail",
-        "prev_subtests_pass": 1,
-        "prev_subtests_total": 1,
-        "subtests_pass": 0,
-        "subtests_total": 1,
-        "delta": -1
-      },
-      {
-        "id": "/html-ruby-extensions/html-ruby-304.html",
-        "enrolled": false,
-        "prev_status": "pass",
-        "status": "fail",
-        "prev_subtests_pass": 1,
-        "prev_subtests_total": 1,
-        "subtests_pass": 0,
-        "subtests_total": 1,
-        "delta": -1
-      },
-      {
-        "id": "/html-ruby-extensions/html-ruby-311.html",
-        "enrolled": false,
-        "prev_status": "pass",
-        "status": "fail",
-        "prev_subtests_pass": 1,
-        "prev_subtests_total": 1,
-        "subtests_pass": 0,
-        "subtests_total": 1,
-        "delta": -1
-      },
-      {
-        "id": "/html-ruby-extensions/html-ruby-401.html",
-        "enrolled": false,
-        "prev_status": "pass",
-        "status": "fail",
-        "prev_subtests_pass": 1,
-        "prev_subtests_total": 1,
-        "subtests_pass": 0,
-        "subtests_total": 1,
-        "delta": -1
-      },
-      {
-        "id": "/html/browsers/browsing-the-web/overlapping-navigations-and-traversals/cross-document-traversal-cross-document-nav.html",
-        "enrolled": true,
-        "prev_status": "fail",
-        "status": "fail",
-        "prev_subtests_pass": 1,
-        "prev_subtests_total": 2,
-        "subtests_pass": 0,
-        "subtests_total": 2,
-        "delta": -1
-      },
-      {
-        "id": "/html/canvas/element/layers/2d.layer.global-states.filter.ctx-filter.no-transform.tentative.html",
-        "enrolled": false,
-        "prev_status": "pass",
-        "status": "fail",
-        "prev_subtests_pass": 1,
-        "prev_subtests_total": 1,
-        "subtests_pass": 0,
-        "subtests_total": 1,
-        "delta": -1
-      },
-      {
-        "id": "/html/canvas/element/layers/2d.layer.global-states.filter.ctx-filter.rotation.tentative.html",
-        "enrolled": false,
-        "prev_status": "pass",
-        "status": "fail",
-        "prev_subtests_pass": 1,
-        "prev_subtests_total": 1,
-        "subtests_pass": 0,
-        "subtests_total": 1,
-        "delta": -1
-      },
-      {
-        "id": "/html/canvas/element/layers/2d.layer.global-states.filter.no-cxt-filter.no-transform.tentative.html",
-        "enrolled": false,
-        "prev_status": "pass",
-        "status": "fail",
-        "prev_subtests_pass": 1,
-        "prev_subtests_total": 1,
-        "subtests_pass": 0,
-        "subtests_total": 1,
-        "delta": -1
-      },
-      {
-        "id": "/html/canvas/element/layers/2d.layer.global-states.filter.no-cxt-filter.rotation.tentative.html",
-        "enrolled": false,
-        "prev_status": "pass",
-        "status": "fail",
-        "prev_subtests_pass": 1,
-        "prev_subtests_total": 1,
-        "subtests_pass": 0,
-        "subtests_total": 1,
-        "delta": -1
-      },
-      {
-        "id": "/html/semantics/embedded-content/the-video-element/video-loading-poster-deferred.html",
-        "enrolled": false,
-        "prev_status": "pass",
-        "status": "fail",
-        "prev_subtests_pass": 1,
-        "prev_subtests_total": 1,
-        "subtests_pass": 0,
-        "subtests_total": 1,
-        "delta": -1
-      },
-      {
-        "id": "/html/semantics/interactive-elements/the-dialog-element/top-layer-parent-overflow-scroll.html",
+        "id": "/navigation-timing/nav2-test-redirect-server.html",
         "enrolled": true,
         "prev_status": "pass",
         "status": "fail",
@@ -12573,29 +12496,7 @@
         "delta": -1
       },
       {
-        "id": "/html/semantics/permission-element/geolocation-element/icon-different-for-precise-location-reftest.html",
-        "enrolled": false,
-        "prev_status": "pass",
-        "status": "fail",
-        "prev_subtests_pass": 1,
-        "prev_subtests_total": 1,
-        "subtests_pass": 0,
-        "subtests_total": 1,
-        "delta": -1
-      },
-      {
-        "id": "/html/semantics/permission-element/permission-icon/icon-css-property-stroke-reftest.html",
-        "enrolled": false,
-        "prev_status": "pass",
-        "status": "fail",
-        "prev_subtests_pass": 1,
-        "prev_subtests_total": 1,
-        "subtests_pass": 0,
-        "subtests_total": 1,
-        "delta": -1
-      },
-      {
-        "id": "/html/semantics/popovers/popover-iframe-backdrop.html",
+        "id": "/shadow-dom/layout-slot-no-longer-fallback.html",
         "enrolled": true,
         "prev_status": "pass",
         "status": "fail",
@@ -12606,18 +12507,7 @@
         "delta": -1
       },
       {
-        "id": "/html/semantics/popovers/popover-textarea-backdrop.html",
-        "enrolled": true,
-        "prev_status": "pass",
-        "status": "fail",
-        "prev_subtests_pass": 1,
-        "prev_subtests_total": 1,
-        "subtests_pass": 0,
-        "subtests_total": 1,
-        "delta": -1
-      },
-      {
-        "id": "/infrastructure/reftest/reftest_wait_TestRendered.html",
+        "id": "/svg/coordinate-systems/outer-svg-intrinsic-size-003.html",
         "enrolled": false,
         "prev_status": "pass",
         "status": "fail",
@@ -12628,7 +12518,7 @@
         "delta": -1
       },
       {
-        "id": "/infrastructure/testdriver/click_iframe_crossorigin.sub.html",
+        "id": "/svg/coordinate-systems/outer-svg-intrinsic-size-004.html",
         "enrolled": false,
         "prev_status": "pass",
         "status": "fail",
@@ -12639,18 +12529,7 @@
         "delta": -1
       },
       {
-        "id": "/intersection-observer/v2/delay-test.html",
-        "enrolled": true,
-        "prev_status": "pass",
-        "status": "fail",
-        "prev_subtests_pass": 1,
-        "prev_subtests_total": 1,
-        "subtests_pass": 0,
-        "subtests_total": 1,
-        "delta": -1
-      },
-      {
-        "id": "/jpegxl/css-before-content.html",
+        "id": "/svg/linking/reftests/media-fragment-override-multiple.html",
         "enrolled": false,
         "prev_status": "pass",
         "status": "fail",
@@ -12661,7 +12540,7 @@
         "delta": -1
       },
       {
-        "id": "/jpegxl/css-list-style-image.html",
+        "id": "/svg/linking/reftests/media-fragment-spatial-decimal-values.html",
         "enrolled": false,
         "prev_status": "pass",
         "status": "fail",
@@ -12672,7 +12551,7 @@
         "delta": -1
       },
       {
-        "id": "/mathml/presentation-markup/operators/operator-dictionary-empty-and-three-chars.html",
+        "id": "/svg/linking/reftests/media-fragment-spatial-overflow-clamped.html",
         "enrolled": false,
         "prev_status": "pass",
         "status": "fail",
@@ -12683,7 +12562,7 @@
         "delta": -1
       },
       {
-        "id": "/mathml/presentation-markup/tables/dynamic-columnspan-rowspan-002a.html",
+        "id": "/svg/linking/reftests/media-fragment-spatial-percent-zero-size.html",
         "enrolled": false,
         "prev_status": "pass",
         "status": "fail",
@@ -12694,40 +12573,7 @@
         "delta": -1
       },
       {
-        "id": "/permissions/crashtests/permissions-query.any.html",
-        "enrolled": true,
-        "prev_status": "pass",
-        "status": "fail",
-        "prev_subtests_pass": 18,
-        "prev_subtests_total": 18,
-        "subtests_pass": 17,
-        "subtests_total": 18,
-        "delta": -1
-      },
-      {
-        "id": "/permissions/crashtests/permissions-query.any.sharedworker.html",
-        "enrolled": true,
-        "prev_status": "pass",
-        "status": "fail",
-        "prev_subtests_pass": 18,
-        "prev_subtests_total": 18,
-        "subtests_pass": 17,
-        "subtests_total": 18,
-        "delta": -1
-      },
-      {
-        "id": "/permissions/crashtests/permissions-query.any.worker.html",
-        "enrolled": true,
-        "prev_status": "pass",
-        "status": "fail",
-        "prev_subtests_pass": 18,
-        "prev_subtests_total": 18,
-        "subtests_pass": 17,
-        "subtests_total": 18,
-        "delta": -1
-      },
-      {
-        "id": "/png/apng/fcTL-dispose-in-region-none.html",
+        "id": "/svg/struct/reftests/nested-svg-through-display-contents.svg",
         "enrolled": false,
         "prev_status": "pass",
         "status": "fail",
@@ -12738,7 +12584,7 @@
         "delta": -1
       },
       {
-        "id": "/resource-timing/iframe-with-download.html",
+        "id": "/svg/struct/reftests/use-data-url-setAttribute.tentative.html",
         "enrolled": true,
         "prev_status": "pass",
         "status": "fail",
@@ -12749,40 +12595,7 @@
         "delta": -1
       },
       {
-        "id": "/resource-timing/render-blocking-status-link.html",
-        "enrolled": true,
-        "prev_status": "pass",
-        "status": "fail",
-        "prev_subtests_pass": 1,
-        "prev_subtests_total": 1,
-        "subtests_pass": 0,
-        "subtests_total": 1,
-        "delta": -1
-      },
-      {
-        "id": "/resource-timing/render-blocking-status-script.html",
-        "enrolled": true,
-        "prev_status": "pass",
-        "status": "fail",
-        "prev_subtests_pass": 1,
-        "prev_subtests_total": 1,
-        "subtests_pass": 0,
-        "subtests_total": 1,
-        "delta": -1
-      },
-      {
-        "id": "/svg/linking/reftests/use-hidden-attr-change.html",
-        "enrolled": true,
-        "prev_status": "pass",
-        "status": "fail",
-        "prev_subtests_pass": 1,
-        "prev_subtests_total": 1,
-        "subtests_pass": 0,
-        "subtests_total": 1,
-        "delta": -1
-      },
-      {
-        "id": "/svg/painting/currentcolor-fill-stroke-repaint.html",
+        "id": "/svg/struct/reftests/use-ref-inside-data-url.tentative.html",
         "enrolled": false,
         "prev_status": "pass",
         "status": "fail",
@@ -12793,7 +12606,7 @@
         "delta": -1
       },
       {
-        "id": "/svg/pservers/reftests/pattern-inheritance-template-pattern-removed.svg",
+        "id": "/svg/struct/reftests/use-svg-dimensions-override-002.svg",
         "enrolled": false,
         "prev_status": "pass",
         "status": "fail",
@@ -12802,558 +12615,569 @@
         "subtests_pass": 0,
         "subtests_total": 1,
         "delta": -1
+      },
+      {
+        "id": "/html/infrastructure/urls/base-url/base-url-javascript-nav.https.window.html",
+        "enrolled": true,
+        "prev_status": "pass",
+        "status": "error",
+        "prev_subtests_pass": 1,
+        "prev_subtests_total": 1,
+        "subtests_pass": 1,
+        "subtests_total": 1,
+        "delta": 0
       }
     ],
     "improvements": [
       {
-        "id": "/webgl/idlharness.any.html",
+        "id": "/html/dom/reflection-embedded.html",
         "enrolled": true,
         "prev_status": "fail",
         "status": "fail",
-        "prev_subtests_pass": 4,
-        "prev_subtests_total": 2099,
-        "subtests_pass": 2091,
-        "subtests_total": 2099,
-        "delta": 2087
+        "prev_subtests_pass": 8078,
+        "prev_subtests_total": 9429,
+        "subtests_pass": 8312,
+        "subtests_total": 9429,
+        "delta": 234
       },
       {
-        "id": "/webgl/idlharness.any.worker.html",
-        "enrolled": true,
-        "prev_status": "fail",
-        "status": "fail",
-        "prev_subtests_pass": 4,
-        "prev_subtests_total": 2099,
-        "subtests_pass": 2091,
-        "subtests_total": 2099,
-        "delta": 2087
-      },
-      {
-        "id": "/css/css-images/parsing/gradient-interpolation-method-valid.html",
-        "enrolled": true,
-        "prev_status": "fail",
-        "status": "pass",
-        "prev_subtests_pass": 987,
-        "prev_subtests_total": 1398,
-        "subtests_pass": 1398,
-        "subtests_total": 1398,
-        "delta": 411
-      },
-      {
-        "id": "/server-timing/server_timing_header-parsing.https.html",
-        "enrolled": true,
-        "prev_status": "error",
-        "status": "pass",
-        "prev_subtests_pass": 0,
-        "prev_subtests_total": 1,
-        "subtests_pass": 331,
-        "subtests_total": 331,
-        "delta": 331
-      },
-      {
-        "id": "/css/css-images/parsing/gradient-interpolation-method-computed.html",
-        "enrolled": true,
-        "prev_status": "fail",
-        "status": "pass",
-        "prev_subtests_pass": 658,
-        "prev_subtests_total": 932,
-        "subtests_pass": 932,
-        "subtests_total": 932,
-        "delta": 274
-      },
-      {
-        "id": "/html/dom/aria-attribute-reflection-enumerated.tentative.html",
+        "id": "/css/css-align/self-alignment/place-self-shorthand-002.html",
         "enrolled": false,
         "prev_status": "fail",
         "status": "fail",
-        "prev_subtests_pass": 365,
-        "prev_subtests_total": 1761,
-        "subtests_pass": 601,
-        "subtests_total": 1761,
-        "delta": 236
+        "prev_subtests_pass": 144,
+        "prev_subtests_total": 360,
+        "subtests_pass": 323,
+        "subtests_total": 360,
+        "delta": 179
       },
       {
-        "id": "/css/css-lists/animations/list-style-image-interpolation.html",
-        "enrolled": true,
+        "id": "/css/css-align/default-alignment/place-items-shorthand-002.html",
+        "enrolled": false,
         "prev_status": "fail",
         "status": "fail",
-        "prev_subtests_pass": 0,
-        "prev_subtests_total": 234,
-        "subtests_pass": 186,
-        "subtests_total": 234,
-        "delta": 186
+        "prev_subtests_pass": 121,
+        "prev_subtests_total": 374,
+        "subtests_pass": 288,
+        "subtests_total": 374,
+        "delta": 167
       },
       {
-        "id": "/resource-timing/response-status-code.no-cors.html",
+        "id": "/html/rendering/replaced-elements/svg-inline-sizing/svg-inline.html",
+        "enrolled": false,
+        "prev_status": "fail",
+        "status": "pass",
+        "prev_subtests_pass": 537,
+        "prev_subtests_total": 648,
+        "subtests_pass": 648,
+        "subtests_total": 648,
+        "delta": 111
+      },
+      {
+        "id": "/html/rendering/replaced-elements/svg-embedded-sizing/svg-in-iframe-percentage.html",
+        "enrolled": false,
+        "prev_status": "fail",
+        "status": "pass",
+        "prev_subtests_pass": 108,
+        "prev_subtests_total": 216,
+        "subtests_pass": 216,
+        "subtests_total": 216,
+        "delta": 108
+      },
+      {
+        "id": "/html/rendering/replaced-elements/svg-embedded-sizing/svg-in-img-percentage.html",
+        "enrolled": false,
+        "prev_status": "fail",
+        "status": "pass",
+        "prev_subtests_pass": 114,
+        "prev_subtests_total": 216,
+        "subtests_pass": 216,
+        "subtests_total": 216,
+        "delta": 102
+      },
+      {
+        "id": "/css/css-grid/abspos/positioned-grid-descendants-001.html",
         "enrolled": true,
-        "prev_status": "timeout",
-        "status": "timeout",
+        "prev_status": "fail",
+        "status": "pass",
         "prev_subtests_pass": 0,
-        "prev_subtests_total": 160,
+        "prev_subtests_total": 100,
         "subtests_pass": 100,
-        "subtests_total": 160,
+        "subtests_total": 100,
         "delta": 100
       },
       {
-        "id": "/server-timing/idlharness.https.any.html",
-        "enrolled": true,
-        "prev_status": "timeout",
-        "status": "pass",
-        "prev_subtests_pass": 1,
-        "prev_subtests_total": 2,
-        "subtests_pass": 97,
-        "subtests_total": 97,
-        "delta": 96
-      },
-      {
-        "id": "/server-timing/idlharness.https.any.worker.html",
-        "enrolled": true,
-        "prev_status": "timeout",
-        "status": "pass",
-        "prev_subtests_pass": 1,
-        "prev_subtests_total": 2,
-        "subtests_pass": 97,
-        "subtests_total": 97,
-        "delta": 96
-      },
-      {
-        "id": "/wai-aria/idlharness.window.html",
-        "enrolled": false,
-        "prev_status": "fail",
-        "status": "fail",
-        "prev_subtests_pass": 13,
-        "prev_subtests_total": 121,
-        "subtests_pass": 101,
-        "subtests_total": 121,
-        "delta": 88
-      },
-      {
-        "id": "/custom-elements/reactions/AriaMixin-string-attributes.html",
+        "id": "/css/css-grid/abspos/positioned-grid-descendants-002.html",
         "enrolled": true,
         "prev_status": "fail",
         "status": "pass",
         "prev_subtests_pass": 0,
-        "prev_subtests_total": 80,
-        "subtests_pass": 80,
-        "subtests_total": 80,
+        "prev_subtests_total": 100,
+        "subtests_pass": 100,
+        "subtests_total": 100,
+        "delta": 100
+      },
+      {
+        "id": "/css/css-grid/abspos/positioned-grid-descendants-003.html",
+        "enrolled": true,
+        "prev_status": "fail",
+        "status": "pass",
+        "prev_subtests_pass": 0,
+        "prev_subtests_total": 100,
+        "subtests_pass": 100,
+        "subtests_total": 100,
+        "delta": 100
+      },
+      {
+        "id": "/css/css-grid/abspos/positioned-grid-descendants-004.html",
+        "enrolled": true,
+        "prev_status": "fail",
+        "status": "pass",
+        "prev_subtests_pass": 0,
+        "prev_subtests_total": 100,
+        "subtests_pass": 100,
+        "subtests_total": 100,
+        "delta": 100
+      },
+      {
+        "id": "/css/css-grid/abspos/positioned-grid-descendants-005.html",
+        "enrolled": true,
+        "prev_status": "fail",
+        "status": "pass",
+        "prev_subtests_pass": 0,
+        "prev_subtests_total": 100,
+        "subtests_pass": 100,
+        "subtests_total": 100,
+        "delta": 100
+      },
+      {
+        "id": "/css/css-grid/abspos/positioned-grid-descendants-007.html",
+        "enrolled": true,
+        "prev_status": "fail",
+        "status": "pass",
+        "prev_subtests_pass": 0,
+        "prev_subtests_total": 100,
+        "subtests_pass": 100,
+        "subtests_total": 100,
+        "delta": 100
+      },
+      {
+        "id": "/css/css-grid/abspos/positioned-grid-descendants-010.html",
+        "enrolled": true,
+        "prev_status": "fail",
+        "status": "pass",
+        "prev_subtests_pass": 0,
+        "prev_subtests_total": 100,
+        "subtests_pass": 100,
+        "subtests_total": 100,
+        "delta": 100
+      },
+      {
+        "id": "/css/css-grid/parsing/grid-shorthand-serialization.html",
+        "enrolled": true,
+        "prev_status": "fail",
+        "status": "pass",
+        "prev_subtests_pass": 49,
+        "prev_subtests_total": 141,
+        "subtests_pass": 141,
+        "subtests_total": 141,
+        "delta": 92
+      },
+      {
+        "id": "/css/css-grid/abspos/orthogonal-positioned-grid-descendants-016.html",
+        "enrolled": true,
+        "prev_status": "fail",
+        "status": "pass",
+        "prev_subtests_pass": 9,
+        "prev_subtests_total": 100,
+        "subtests_pass": 100,
+        "subtests_total": 100,
+        "delta": 91
+      },
+      {
+        "id": "/css/css-grid/abspos/positioned-grid-descendants-016.html",
+        "enrolled": true,
+        "prev_status": "fail",
+        "status": "pass",
+        "prev_subtests_pass": 9,
+        "prev_subtests_total": 100,
+        "subtests_pass": 100,
+        "subtests_total": 100,
+        "delta": 91
+      },
+      {
+        "id": "/css/css-grid/abspos/positioned-grid-descendants-014.html",
+        "enrolled": true,
+        "prev_status": "fail",
+        "status": "pass",
+        "prev_subtests_pass": 15,
+        "prev_subtests_total": 100,
+        "subtests_pass": 100,
+        "subtests_total": 100,
+        "delta": 85
+      },
+      {
+        "id": "/css/css-grid/abspos/positioned-grid-descendants-015.html",
+        "enrolled": true,
+        "prev_status": "fail",
+        "status": "pass",
+        "prev_subtests_pass": 15,
+        "prev_subtests_total": 100,
+        "subtests_pass": 100,
+        "subtests_total": 100,
+        "delta": 85
+      },
+      {
+        "id": "/css/css-align/content-distribution/place-content-shorthand-002.html",
+        "enrolled": false,
+        "prev_status": "fail",
+        "status": "fail",
+        "prev_subtests_pass": 100,
+        "prev_subtests_total": 216,
+        "subtests_pass": 180,
+        "subtests_total": 216,
         "delta": 80
       },
       {
-        "id": "/resource-timing/content-type-minimization.html",
-        "enrolled": true,
-        "prev_status": "timeout",
-        "status": "fail",
-        "prev_subtests_pass": 0,
-        "prev_subtests_total": 77,
-        "subtests_pass": 71,
-        "subtests_total": 77,
-        "delta": 71
-      },
-      {
-        "id": "/resource-timing/response-status-code.same-origin.html",
-        "enrolled": true,
-        "prev_status": "timeout",
-        "status": "timeout",
-        "prev_subtests_pass": 0,
-        "prev_subtests_total": 100,
-        "subtests_pass": 70,
-        "subtests_total": 100,
-        "delta": 70
-      },
-      {
-        "id": "/resource-timing/TAO-match.html",
-        "enrolled": true,
-        "prev_status": "timeout",
-        "status": "pass",
-        "prev_subtests_pass": 0,
-        "prev_subtests_total": 60,
-        "subtests_pass": 60,
-        "subtests_total": 60,
-        "delta": 60
-      },
-      {
-        "id": "/fetch/metadata/generated/css-images.https.sub.tentative.html",
-        "enrolled": false,
-        "prev_status": "timeout",
-        "status": "timeout",
-        "prev_subtests_pass": 2,
-        "prev_subtests_total": 100,
-        "subtests_pass": 59,
-        "subtests_total": 100,
-        "delta": 57
-      },
-      {
-        "id": "/notifications/idlharness.https.any.html",
+        "id": "/css/css-grid/abspos/positioned-grid-descendants-012.html",
         "enrolled": true,
         "prev_status": "fail",
+        "status": "pass",
+        "prev_subtests_pass": 21,
+        "prev_subtests_total": 100,
+        "subtests_pass": 100,
+        "subtests_total": 100,
+        "delta": 79
+      },
+      {
+        "id": "/css/css-grid/abspos/positioned-grid-descendants-013.html",
+        "enrolled": true,
+        "prev_status": "fail",
+        "status": "pass",
+        "prev_subtests_pass": 21,
+        "prev_subtests_total": 100,
+        "subtests_pass": 100,
+        "subtests_total": 100,
+        "delta": 79
+      },
+      {
+        "id": "/css/css-grid/abspos/positioned-grid-descendants-011.html",
+        "enrolled": true,
+        "prev_status": "fail",
+        "status": "pass",
+        "prev_subtests_pass": 25,
+        "prev_subtests_total": 100,
+        "subtests_pass": 100,
+        "subtests_total": 100,
+        "delta": 75
+      },
+      {
+        "id": "/css/css-align/self-alignment/place-self-shorthand-006.html",
+        "enrolled": false,
+        "prev_status": "fail",
         "status": "fail",
-        "prev_subtests_pass": 7,
-        "prev_subtests_total": 67,
+        "prev_subtests_pass": 100,
+        "prev_subtests_total": 195,
+        "subtests_pass": 168,
+        "subtests_total": 195,
+        "delta": 68
+      },
+      {
+        "id": "/css/css-grid/abspos/positioned-grid-descendants-008.html",
+        "enrolled": true,
+        "prev_status": "fail",
+        "status": "pass",
+        "prev_subtests_pass": 35,
+        "prev_subtests_total": 100,
+        "subtests_pass": 100,
+        "subtests_total": 100,
+        "delta": 65
+      },
+      {
+        "id": "/css/css-grid/abspos/positioned-grid-descendants-009.html",
+        "enrolled": true,
+        "prev_status": "fail",
+        "status": "pass",
+        "prev_subtests_pass": 35,
+        "prev_subtests_total": 100,
+        "subtests_pass": 100,
+        "subtests_total": 100,
+        "delta": 65
+      },
+      {
+        "id": "/css/css-grid/parsing/grid-shorthand.html",
+        "enrolled": false,
+        "prev_status": "fail",
+        "status": "pass",
+        "prev_subtests_pass": 0,
+        "prev_subtests_total": 63,
         "subtests_pass": 63,
-        "subtests_total": 67,
+        "subtests_total": 63,
+        "delta": 63
+      },
+      {
+        "id": "/css/css-align/default-alignment/place-items-shorthand-006.html",
+        "enrolled": false,
+        "prev_status": "fail",
+        "status": "fail",
+        "prev_subtests_pass": 81,
+        "prev_subtests_total": 168,
+        "subtests_pass": 143,
+        "subtests_total": 168,
+        "delta": 62
+      },
+      {
+        "id": "/css/css-align/content-distribution/place-content-shorthand-006.html",
+        "enrolled": false,
+        "prev_status": "fail",
+        "status": "fail",
+        "prev_subtests_pass": 64,
+        "prev_subtests_total": 156,
+        "subtests_pass": 120,
+        "subtests_total": 156,
         "delta": 56
       },
       {
-        "id": "/notifications/idlharness.https.any.sharedworker.html",
-        "enrolled": true,
-        "prev_status": "fail",
-        "status": "fail",
-        "prev_subtests_pass": 7,
-        "prev_subtests_total": 66,
-        "subtests_pass": 62,
-        "subtests_total": 66,
-        "delta": 55
-      },
-      {
-        "id": "/notifications/idlharness.https.any.worker.html",
-        "enrolled": true,
-        "prev_status": "fail",
-        "status": "fail",
-        "prev_subtests_pass": 7,
-        "prev_subtests_total": 66,
-        "subtests_pass": 62,
-        "subtests_total": 66,
-        "delta": 55
-      },
-      {
-        "id": "/fetch/metadata/generated/css-images.sub.tentative.html",
-        "enrolled": false,
-        "prev_status": "timeout",
-        "status": "timeout",
-        "prev_subtests_pass": 16,
-        "prev_subtests_total": 90,
-        "subtests_pass": 70,
-        "subtests_total": 90,
-        "delta": 54
-      },
-      {
-        "id": "/css/css-images/animation/image-no-interpolation.html",
-        "enrolled": true,
-        "prev_status": "fail",
-        "status": "fail",
-        "prev_subtests_pass": 0,
-        "prev_subtests_total": 84,
-        "subtests_pass": 42,
-        "subtests_total": 84,
-        "delta": 42
-      },
-      {
-        "id": "/resource-timing/idlharness.any.html",
+        "id": "/css/css-grid/abspos/positioned-grid-descendants-006.html",
         "enrolled": true,
         "prev_status": "fail",
         "status": "pass",
-        "prev_subtests_pass": 37,
-        "prev_subtests_total": 79,
-        "subtests_pass": 79,
-        "subtests_total": 79,
-        "delta": 42
+        "prev_subtests_pass": 49,
+        "prev_subtests_total": 100,
+        "subtests_pass": 100,
+        "subtests_total": 100,
+        "delta": 51
       },
       {
-        "id": "/resource-timing/idlharness.any.worker.html",
-        "enrolled": true,
-        "prev_status": "fail",
-        "status": "pass",
-        "prev_subtests_pass": 37,
-        "prev_subtests_total": 79,
-        "subtests_pass": 79,
-        "subtests_total": 79,
-        "delta": 42
-      },
-      {
-        "id": "/html/dom/aria-attribute-reflection.html",
-        "enrolled": true,
-        "prev_status": "fail",
-        "status": "pass",
-        "prev_subtests_pass": 0,
-        "prev_subtests_total": 41,
-        "subtests_pass": 41,
-        "subtests_total": 41,
-        "delta": 41
-      },
-      {
-        "id": "/css/css-images/gradient/color-stops-parsing.html",
+        "id": "/css/css-grid/parsing/grid-shorthand-valid.html",
         "enrolled": false,
         "prev_status": "fail",
         "status": "pass",
-        "prev_subtests_pass": 128,
-        "prev_subtests_total": 162,
-        "subtests_pass": 162,
-        "subtests_total": 162,
-        "delta": 34
-      },
-      {
-        "id": "/resource-timing/response-status-code.cors.html",
-        "enrolled": true,
-        "prev_status": "timeout",
-        "status": "pass",
         "prev_subtests_pass": 0,
-        "prev_subtests_total": 30,
-        "subtests_pass": 30,
-        "subtests_total": 30,
-        "delta": 30
+        "prev_subtests_total": 49,
+        "subtests_pass": 49,
+        "subtests_total": 49,
+        "delta": 49
       },
       {
-        "id": "/resource-timing/content-encoding.https.html",
+        "id": "/css/cssom/idlharness.html",
         "enrolled": true,
-        "prev_status": "timeout",
-        "status": "pass",
-        "prev_subtests_pass": 0,
-        "prev_subtests_total": 29,
-        "subtests_pass": 29,
-        "subtests_total": 29,
-        "delta": 29
-      },
-      {
-        "id": "/css/css-backgrounds/parsing/background-image-computed.sub.html",
-        "enrolled": false,
         "prev_status": "fail",
         "status": "fail",
-        "prev_subtests_pass": 19,
+        "prev_subtests_pass": 312,
+        "prev_subtests_total": 497,
+        "subtests_pass": 361,
+        "subtests_total": 497,
+        "delta": 49
+      },
+      {
+        "id": "/css/css-grid/grid-items/grid-items-minimum-height-orthogonal-001.html",
+        "enrolled": false,
+        "prev_status": "fail",
+        "status": "pass",
+        "prev_subtests_pass": 0,
+        "prev_subtests_total": 46,
+        "subtests_pass": 46,
+        "subtests_total": 46,
+        "delta": 46
+      },
+      {
+        "id": "/css/css-grid/grid-items/grid-items-minimum-width-orthogonal-001.html",
+        "enrolled": false,
+        "prev_status": "fail",
+        "status": "pass",
+        "prev_subtests_pass": 0,
+        "prev_subtests_total": 46,
+        "subtests_pass": 46,
+        "subtests_total": 46,
+        "delta": 46
+      },
+      {
+        "id": "/css/css-grid/grid-items/grid-items-minimum-width-001.html",
+        "enrolled": true,
+        "prev_status": "fail",
+        "status": "pass",
+        "prev_subtests_pass": 0,
+        "prev_subtests_total": 44,
+        "subtests_pass": 44,
+        "subtests_total": 44,
+        "delta": 44
+      },
+      {
+        "id": "/pointerevents/pointerevent_touch-action-verification.html",
+        "enrolled": true,
+        "prev_status": "fail",
+        "status": "pass",
+        "prev_subtests_pass": 0,
+        "prev_subtests_total": 37,
+        "subtests_pass": 37,
+        "subtests_total": 37,
+        "delta": 37
+      },
+      {
+        "id": "/css/css-contain/contain-size-grid-003.html",
+        "enrolled": true,
+        "prev_status": "fail",
+        "status": "fail",
+        "prev_subtests_pass": 11,
+        "prev_subtests_total": 39,
+        "subtests_pass": 37,
+        "subtests_total": 39,
+        "delta": 26
+      },
+      {
+        "id": "/css/css-contain/contain-size-grid-004.html",
+        "enrolled": true,
+        "prev_status": "fail",
+        "status": "fail",
+        "prev_subtests_pass": 15,
         "prev_subtests_total": 48,
-        "subtests_pass": 47,
+        "subtests_pass": 40,
         "subtests_total": 48,
-        "delta": 28
-      },
-      {
-        "id": "/permissions/idlharness.any.html",
-        "enrolled": true,
-        "prev_status": "fail",
-        "status": "pass",
-        "prev_subtests_pass": 21,
-        "prev_subtests_total": 48,
-        "subtests_pass": 48,
-        "subtests_total": 48,
-        "delta": 27
-      },
-      {
-        "id": "/permissions/idlharness.any.worker.html",
-        "enrolled": true,
-        "prev_status": "fail",
-        "status": "pass",
-        "prev_subtests_pass": 21,
-        "prev_subtests_total": 48,
-        "subtests_pass": 48,
-        "subtests_total": 48,
-        "delta": 27
-      },
-      {
-        "id": "/css/css-images/parsing/gradient-position-computed.html",
-        "enrolled": false,
-        "prev_status": "fail",
-        "status": "pass",
-        "prev_subtests_pass": 18,
-        "prev_subtests_total": 43,
-        "subtests_pass": 43,
-        "subtests_total": 43,
         "delta": 25
       },
       {
-        "id": "/resource-timing/test_resource_timing.html",
+        "id": "/css/css-cascade/layer-import.html",
         "enrolled": true,
-        "prev_status": "fail",
+        "prev_status": "timeout",
         "status": "pass",
-        "prev_subtests_pass": 3,
-        "prev_subtests_total": 28,
-        "subtests_pass": 28,
-        "subtests_total": 28,
-        "delta": 25
-      },
-      {
-        "id": "/resource-timing/test_resource_timing.https.html",
-        "enrolled": true,
-        "prev_status": "fail",
-        "status": "pass",
-        "prev_subtests_pass": 3,
-        "prev_subtests_total": 28,
-        "subtests_pass": 28,
-        "subtests_total": 28,
-        "delta": 25
-      },
-      {
-        "id": "/css/cssom-view/idlharness.html",
-        "enrolled": true,
-        "prev_status": "fail",
-        "status": "fail",
-        "prev_subtests_pass": 314,
-        "prev_subtests_total": 417,
-        "subtests_pass": 338,
-        "subtests_total": 417,
+        "prev_subtests_pass": 0,
+        "prev_subtests_total": 24,
+        "subtests_pass": 24,
+        "subtests_total": 24,
         "delta": 24
       },
       {
-        "id": "/resource-timing/content-type.html",
+        "id": "/css/css-cascade/import-conditions.html",
         "enrolled": true,
         "prev_status": "timeout",
-        "status": "pass",
+        "status": "fail",
         "prev_subtests_pass": 0,
-        "prev_subtests_total": 21,
-        "subtests_pass": 21,
-        "subtests_total": 21,
-        "delta": 21
+        "prev_subtests_total": 29,
+        "subtests_pass": 23,
+        "subtests_total": 29,
+        "delta": 23
       },
       {
-        "id": "/css/css-content/parsing/content-computed.html",
-        "enrolled": true,
-        "prev_status": "fail",
-        "status": "fail",
-        "prev_subtests_pass": 12,
-        "prev_subtests_total": 51,
-        "subtests_pass": 31,
-        "subtests_total": 51,
-        "delta": 19
-      },
-      {
-        "id": "/css/css-content/parsing/content-valid.html",
-        "enrolled": true,
-        "prev_status": "fail",
-        "status": "fail",
-        "prev_subtests_pass": 17,
-        "prev_subtests_total": 64,
-        "subtests_pass": 36,
-        "subtests_total": 64,
-        "delta": 19
-      },
-      {
-        "id": "/resource-timing/iframe-sequence-of-events.html",
+        "id": "/css/css-will-change/parsing/will-change-computed.html",
         "enrolled": true,
         "prev_status": "fail",
         "status": "pass",
         "prev_subtests_pass": 0,
-        "prev_subtests_total": 19,
-        "subtests_pass": 19,
-        "subtests_total": 19,
-        "delta": 19
+        "prev_subtests_total": 23,
+        "subtests_pass": 23,
+        "subtests_total": 23,
+        "delta": 23
       },
       {
-        "id": "/html/canvas/element/manual/wide-gamut-canvas/canvas-display-p3-drawImage.https.html",
+        "id": "/css/css-cascade/parsing/supports-import-parsing.html",
+        "enrolled": true,
+        "prev_status": "fail",
+        "status": "pass",
+        "prev_subtests_pass": 4,
+        "prev_subtests_total": 24,
+        "subtests_pass": 24,
+        "subtests_total": 24,
+        "delta": 20
+      },
+      {
+        "id": "/css/css-grid/grid-definition/grid-auto-repeat-max-size-001.tentative.html",
+        "enrolled": true,
+        "prev_status": "fail",
+        "status": "pass",
+        "prev_subtests_pass": 0,
+        "prev_subtests_total": 20,
+        "subtests_pass": 20,
+        "subtests_total": 20,
+        "delta": 20
+      },
+      {
+        "id": "/css/css-will-change/parsing/will-change-valid.html",
+        "enrolled": true,
+        "prev_status": "fail",
+        "status": "pass",
+        "prev_subtests_pass": 0,
+        "prev_subtests_total": 20,
+        "subtests_pass": 20,
+        "subtests_total": 20,
+        "delta": 20
+      },
+      {
+        "id": "/css/css-fonts/generic-family-keywords-002.html",
         "enrolled": false,
         "prev_status": "fail",
         "status": "fail",
-        "prev_subtests_pass": 72,
-        "prev_subtests_total": 240,
-        "subtests_pass": 90,
-        "subtests_total": 240,
+        "prev_subtests_pass": 0,
+        "prev_subtests_total": 22,
+        "subtests_pass": 18,
+        "subtests_total": 22,
         "delta": 18
       },
       {
-        "id": "/css/css-images/image-set/image-set-parsing.html",
-        "enrolled": true,
-        "prev_status": "fail",
-        "status": "fail",
-        "prev_subtests_pass": 124,
-        "prev_subtests_total": 144,
-        "subtests_pass": 140,
-        "subtests_total": 144,
-        "delta": 16
-      },
-      {
-        "id": "/storage/idlharness.https.any.html",
-        "enrolled": true,
+        "id": "/css/css-grid/grid-model/grid-container-sizing-constraints-001.html",
+        "enrolled": false,
         "prev_status": "fail",
         "status": "pass",
-        "prev_subtests_pass": 17,
-        "prev_subtests_total": 33,
-        "subtests_pass": 33,
-        "subtests_total": 33,
-        "delta": 16
-      },
-      {
-        "id": "/storage/idlharness.https.any.worker.html",
-        "enrolled": true,
-        "prev_status": "fail",
-        "status": "pass",
-        "prev_subtests_pass": 17,
-        "prev_subtests_total": 33,
-        "subtests_pass": 33,
-        "subtests_total": 33,
-        "delta": 16
-      },
-      {
-        "id": "/clipboard-apis/idlharness.https.window.html",
-        "enrolled": true,
-        "prev_status": "fail",
-        "status": "fail",
-        "prev_subtests_pass": 23,
-        "prev_subtests_total": 62,
-        "subtests_pass": 38,
-        "subtests_total": 62,
+        "prev_subtests_pass": 0,
+        "prev_subtests_total": 15,
+        "subtests_pass": 15,
+        "subtests_total": 15,
         "delta": 15
       },
       {
-        "id": "/resource-timing/nextHopProtocol-is-tao-protected.https.html",
+        "id": "/css/css-grid/layout-algorithm/grid-find-fr-size-gutters-001.html",
         "enrolled": true,
-        "prev_status": "timeout",
-        "status": "fail",
-        "prev_subtests_pass": 0,
-        "prev_subtests_total": 16,
-        "subtests_pass": 14,
-        "subtests_total": 16,
+        "prev_status": "fail",
+        "status": "pass",
+        "prev_subtests_pass": 2,
+        "prev_subtests_total": 17,
+        "subtests_pass": 17,
+        "subtests_total": 17,
+        "delta": 15
+      },
+      {
+        "id": "/css/css-env/syntax.tentative.html",
+        "enrolled": true,
+        "prev_status": "fail",
+        "status": "pass",
+        "prev_subtests_pass": 4,
+        "prev_subtests_total": 18,
+        "subtests_pass": 18,
+        "subtests_total": 18,
         "delta": 14
       },
       {
-        "id": "/navigation-timing/idlharness.window.html",
+        "id": "/css/css-cascade/parsing/layer-import-parsing.html",
         "enrolled": true,
         "prev_status": "fail",
         "status": "pass",
-        "prev_subtests_pass": 148,
-        "prev_subtests_total": 161,
-        "subtests_pass": 161,
-        "subtests_total": 161,
-        "delta": 13
-      },
-      {
-        "id": "/permissions/all-permissions.html",
-        "enrolled": true,
-        "prev_status": "fail",
-        "status": "fail",
         "prev_subtests_pass": 0,
-        "prev_subtests_total": 19,
+        "prev_subtests_total": 13,
         "subtests_pass": 13,
-        "subtests_total": 19,
+        "subtests_total": 13,
         "delta": 13
       },
       {
-        "id": "/shadow-dom/Document-caretPositionFromPoint.tentative.html",
+        "id": "/css/css-grid/alignment/grid-align-content.html",
         "enrolled": true,
         "prev_status": "fail",
-        "status": "pass",
-        "prev_subtests_pass": 1,
-        "prev_subtests_total": 14,
-        "subtests_pass": 14,
-        "subtests_total": 14,
-        "delta": 13
-      },
-      {
-        "id": "/preload/modulepreload.html",
-        "enrolled": true,
-        "prev_status": "fail",
-        "status": "fail",
-        "prev_subtests_pass": 39,
-        "prev_subtests_total": 55,
-        "subtests_pass": 50,
-        "subtests_total": 55,
-        "delta": 11
-      },
-      {
-        "id": "/resource-timing/cross-origin-redirects.html",
-        "enrolled": true,
-        "prev_status": "timeout",
         "status": "pass",
         "prev_subtests_pass": 0,
-        "prev_subtests_total": 11,
-        "subtests_pass": 11,
-        "subtests_total": 11,
-        "delta": 11
+        "prev_subtests_total": 13,
+        "subtests_pass": 13,
+        "subtests_total": 13,
+        "delta": 13
       },
       {
-        "id": "/css/css-lists/parsing/list-style-image-computed.sub.html",
-        "enrolled": true,
+        "id": "/css/css-align/abspos/safe-align-self-htb.html",
+        "enrolled": false,
         "prev_status": "fail",
         "status": "pass",
-        "prev_subtests_pass": 1,
-        "prev_subtests_total": 11,
-        "subtests_pass": 11,
-        "subtests_total": 11,
-        "delta": 10
+        "prev_subtests_pass": 12,
+        "prev_subtests_total": 24,
+        "subtests_pass": 24,
+        "subtests_total": 24,
+        "delta": 12
       }
     ],
     "enroll_candidates": [
@@ -13400,15 +13224,6 @@
         "file_pass_rate": 1.0,
         "subtests_pass": 16,
         "subtests_total": 16,
-        "subtest_pass_rate": 1.0
-      },
-      {
-        "dir": "css/css-position/crashtests",
-        "files_pass": 14,
-        "files_total": 14,
-        "file_pass_rate": 1.0,
-        "subtests_pass": 14,
-        "subtests_total": 14,
         "subtest_pass_rate": 1.0
       },
       {
@@ -13592,6 +13407,15 @@
         "subtest_pass_rate": 0.9828
       },
       {
+        "dir": "css/WOFF2",
+        "files_pass": 292,
+        "files_total": 298,
+        "file_pass_rate": 0.9799,
+        "subtests_pass": 292,
+        "subtests_total": 298,
+        "subtest_pass_rate": 0.9799
+      },
+      {
         "dir": "html/canvas/offscreen/reset",
         "files_pass": 72,
         "files_total": 74,
@@ -13617,6 +13441,15 @@
         "subtests_pass": 116,
         "subtests_total": 120,
         "subtest_pass_rate": 0.9667
+      },
+      {
+        "dir": "svg/geometry/reftests",
+        "files_pass": 24,
+        "files_total": 25,
+        "file_pass_rate": 0.96,
+        "subtests_pass": 24,
+        "subtests_total": 25,
+        "subtest_pass_rate": 0.96
       },
       {
         "dir": "css/CSS2/sec5",
@@ -13655,15 +13488,6 @@
         "subtest_pass_rate": 0.9091
       },
       {
-        "dir": "html/semantics/scripting-1/the-script-element/execution-timing",
-        "files_pass": 144,
-        "files_total": 156,
-        "file_pass_rate": 0.9231,
-        "subtests_pass": 156,
-        "subtests_total": 168,
-        "subtest_pass_rate": 0.9286
-      },
-      {
         "dir": "css/css-text/i18n",
         "files_pass": 326,
         "files_total": 355,
@@ -13700,6 +13524,15 @@
         "subtest_pass_rate": 0.9048
       },
       {
+        "dir": "css/CSS2/fonts",
+        "files_pass": 144,
+        "files_total": 160,
+        "file_pass_rate": 0.9,
+        "subtests_pass": 144,
+        "subtests_total": 160,
+        "subtest_pass_rate": 0.9
+      },
+      {
         "dir": "html/rendering/bindings",
         "files_pass": 9,
         "files_total": 10,
@@ -13727,22 +13560,13 @@
         "subtest_pass_rate": 0.8973
       },
       {
-        "dir": "css/CSS2/fonts",
-        "files_pass": 142,
-        "files_total": 160,
-        "file_pass_rate": 0.8875,
-        "subtests_pass": 142,
-        "subtests_total": 160,
-        "subtest_pass_rate": 0.8875
-      },
-      {
         "dir": "focus",
         "files_pass": 38,
         "files_total": 43,
         "file_pass_rate": 0.8837,
-        "subtests_pass": 51,
+        "subtests_pass": 52,
         "subtests_total": 59,
-        "subtest_pass_rate": 0.8644
+        "subtest_pass_rate": 0.8814
       },
       {
         "dir": "html/semantics/grouping-content/the-li-element",
@@ -13754,24 +13578,6 @@
         "subtest_pass_rate": 0.9231
       },
       {
-        "dir": "css/css-flexbox/getcomputedstyle",
-        "files_pass": 66,
-        "files_total": 75,
-        "file_pass_rate": 0.88,
-        "subtests_pass": 68,
-        "subtests_total": 78,
-        "subtest_pass_rate": 0.8718
-      },
-      {
-        "dir": "css/CSS2/cascade-import",
-        "files_pass": 7,
-        "files_total": 8,
-        "file_pass_rate": 0.875,
-        "subtests_pass": 7,
-        "subtests_total": 8,
-        "subtest_pass_rate": 0.875
-      },
-      {
         "dir": "css/css-backgrounds/background-repeat",
         "files_pass": 7,
         "files_total": 8,
@@ -13781,24 +13587,6 @@
         "subtest_pass_rate": 0.875
       },
       {
-        "dir": "css/CSS2/css1",
-        "files_pass": 143,
-        "files_total": 164,
-        "file_pass_rate": 0.872,
-        "subtests_pass": 143,
-        "subtests_total": 164,
-        "subtest_pass_rate": 0.872
-      },
-      {
-        "dir": "css/CSS2/visuren",
-        "files_pass": 34,
-        "files_total": 39,
-        "file_pass_rate": 0.8718,
-        "subtests_pass": 34,
-        "subtests_total": 39,
-        "subtest_pass_rate": 0.8718
-      },
-      {
         "dir": "html/the-xhtml-syntax",
         "files_pass": 13,
         "files_total": 15,
@@ -13806,6 +13594,42 @@
         "subtests_pass": 21369,
         "subtests_total": 25609,
         "subtest_pass_rate": 0.8344
+      },
+      {
+        "dir": "html/syntax/parsing",
+        "files_pass": 212,
+        "files_total": 245,
+        "file_pass_rate": 0.8653,
+        "subtests_pass": 7821,
+        "subtests_total": 8133,
+        "subtest_pass_rate": 0.9616
+      },
+      {
+        "dir": "svg/shapes",
+        "files_pass": 31,
+        "files_total": 36,
+        "file_pass_rate": 0.8611,
+        "subtests_pass": 41,
+        "subtests_total": 47,
+        "subtest_pass_rate": 0.8723
+      },
+      {
+        "dir": "html/editing/focus",
+        "files_pass": 6,
+        "files_total": 7,
+        "file_pass_rate": 0.8571,
+        "subtests_pass": 9,
+        "subtests_total": 10,
+        "subtest_pass_rate": 0.9
+      },
+      {
+        "dir": "css/css-contain/content-visibility/crashtests",
+        "files_pass": 6,
+        "files_total": 7,
+        "file_pass_rate": 0.8571,
+        "subtests_pass": 6,
+        "subtests_total": 7,
+        "subtest_pass_rate": 0.8571
       }
     ]
   }
