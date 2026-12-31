@@ -262,9 +262,14 @@
 
 .tk-stack-grid {
   display: grid;
-  grid-template-columns: 132px minmax(0, 1fr) minmax(380px, 495px);
+  grid-template-columns: var(--menu-width, 132px) minmax(0, 1fr) minmax(380px, 495px);
   gap: 24px;
   align-items: stretch;
+}
+
+/* Its longest name, in bold, is wider than the others' */
+.tk-stack-grid:lang(ja) {
+  --menu-width: 150px;
 }
 
 .tk-menu-col,

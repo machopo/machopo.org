@@ -6,6 +6,8 @@
   const VALID_THEMES = ["system", "light", "dark"];
   const darkMediaQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   const jsonCache = new Map();
+  /** Wherever the page is: its folder depends on its language. */
+  const DATA_BASE = new URL("../data/", document.currentScript.src).href;
 
   function getSavedTheme() {
     try {
@@ -78,6 +80,11 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+  }
+
+  /** A sentence of the page's `data-*`, with `{name}` for each of `values`. */
+  function fillText(sentence, values) {
+    return sentence.replace(/\{(\w+)\}/g, (_, name) => values[name]);
   }
 
   function formatInt(value) {
@@ -263,6 +270,8 @@
     toggleTheme,
     initThemeControls,
     escapeHtml,
+    DATA_BASE,
+    fillText,
     formatInt,
     formatCompact,
     formatPct,

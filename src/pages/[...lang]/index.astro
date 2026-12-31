@@ -1,8 +1,19 @@
 ---
 import { getCollection } from "astro:content";
-import BaseLayout from "../layouts/BaseLayout.astro";
-import ArchitectureStack from "../components/ArchitectureStack.astro";
-import "../styles/pages.css";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArchitectureStack from "../../components/ArchitectureStack.astro";
+import { languagePaths, linksFrom, sentences } from "../../l10n/index.ts";
+import { ENGLISH, type Language } from "../../l10n/languages.ts";
+import "../../styles/pages.css";
+
+export const getStaticPaths = languagePaths;
+
+const { language } = Astro.props as { language: Language };
+const t = sentences(language, "home");
+const site = sentences(language, "site");
+const { page, file } = linksFrom(language, "");
+// The posts are in English alone.
+const postLanguage = language === ENGLISH ? undefined : ENGLISH.tag;
 
 const latestPosts = (
   await getCollection("news", ({ data }) => !data.draft)
@@ -18,19 +29,17 @@ function formatDate(d: Date): string {
 }
 ---
 <BaseLayout
-  title="Machopo — A WebAssembly Browser from the Future"
-  description="Machopo is a WebAssembly browser from the future. Explore its multi-process architecture, news updates, live Web Platform Tests coverage, and Speedometer 3.1 benchmarks."
+  title={t.text("title")}
+  description={t.text("description")}
   activeNav="home"
   path=""
+  language={language}
 >
   <main class="container page-main">
     <section class="hero">
       <span class="hero-badge">machopo.org</span>
-      <h1>A WebAssembly browser from the future.</h1>
-      <p>
-        Machopo is a WebAssembly browser engine with a modular DOM supporting both V8 for JavaScript and
-        Wasmtime for WebAssembly.
-      </p>
+      <h1 set:html={t.html("heading")} />
+      <p set:html={t.html("intro")} />
       <div class="hero-actions">
         <a class="btn" href={GITHUB_URL} target="_blank" rel="noopener">
           <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -51,15 +60,15 @@ function formatDate(d: Date): string {
       <section class="home-news-section" aria-labelledby="latest-news-heading">
         <div class="home-news-head">
           <div>
-            <span class="section-eyebrow">Updates</span>
-            <h2 id="latest-news-heading" class="arch-heading" style="margin-bottom:0">Latest News</h2>
+            <span class="section-eyebrow" set:html={t.html("news-eyebrow")} />
+            <h2 id="latest-news-heading" class="arch-heading" style="margin-bottom:0" set:html={t.html("news-heading")} />
           </div>
-          <a class="btn" href="./news/">All News →</a>
+          <a class="btn" href={page("news/")} set:html={t.html("news-all")} />
         </div>
 
         <div class="home-news-grid">
           {latestPosts.map((post) => (
-            <a class="news-card" href={`./news/${post.id}/`}>
+            <a class="news-card" href={page(`news/${post.id}/`)}>
               <div class="news-card-meta">
                 <time class="mono" datetime={post.data.date.toISOString()}>
                   {formatDate(post.data.date)}
@@ -68,58 +77,78 @@ function formatDate(d: Date): string {
                   <span class="news-tag">{tag}</span>
                 ))}
               </div>
-              <h3 class="news-card-title">{post.data.title}</h3>
-              <p class="news-card-summary">{post.data.summary}</p>
-              <span class="news-card-cta">Read post →</span>
+              <h3 class="news-card-title" lang={postLanguage}>{post.data.title}</h3>
+              <p class="news-card-summary" lang={postLanguage}>{post.data.summary}</p>
+              <span class="news-card-cta" set:html={t.html("news-read")} />
             </a>
           ))}
         </div>
       </section>
     )}
 
-    <section class="summary-grid" id="home-summary" aria-label="Latest dashboard metrics">
-      <a class="summary-card" href="./wpt/" id="card-wpt">
+    <section class="summary-grid" id="home-summary" aria-label={t.text("numbers")} data-none={t.text("none")} data-unavailable={t.text("unavailable")}>
+      <a class="summary-card" href={page("wpt/")} id="card-wpt">
         <div>
-          <div class="summary-label">Web Platform Tests (Full Upstream)</div>
-          <div class="summary-big num" id="home-wpt-pct">Loading…</div>
-          <div class="summary-detail num" id="home-wpt-detail">Fetching latest WPT sweep</div>
+          <div class="summary-label" set:html={t.html("wpt-label")} />
+          <div class="summary-big num" id="home-wpt-pct" set:html={t.html("loading")} />
+          <div
+            class="summary-detail num"
+            id="home-wpt-detail"
+            data-text={t.template("wpt-detail", "pass", "total", "files", "allFiles", "enrolled")}
+            data-none={t.text("wpt-none")}
+            set:html={t.html("wpt-loading")}
+          />
         </div>
         <div id="home-wpt-bar"></div>
         <div class="summary-foot">
           <span class="mono" id="home-wpt-meta">—</span>
-          <span class="summary-cta">Open WPT →</span>
+          <span class="summary-cta" set:html={t.html("wpt-open")} />
         </div>
       </a>
 
-      <a class="summary-card" href="./benchmarks/" id="card-bench">
+      <a class="summary-card" href={page("benchmarks/")} id="card-bench">
         <div>
           <div class="summary-label">Speedometer 3.1</div>
-          <div class="summary-big num" id="home-bench-score">Loading…</div>
-          <div class="summary-detail num" id="home-bench-detail">Fetching latest benchmark run</div>
+          <div class="summary-big num" id="home-bench-score" set:html={t.html("loading")} />
+          <div
+            class="summary-detail num"
+            id="home-bench-detail"
+            data-text={t.template("bench-detail", "browser", "score", "speed", "valid", "all")}
+            data-alone={t.template("bench-detail-alone", "speed", "valid", "all")}
+            data-faster={t.template("bench-faster", "speed")}
+            data-none={t.text("bench-none")}
+            data-no-run={t.text("bench-no-run")}
+            set:html={t.html("bench-loading")}
+          />
         </div>
-        <div id="home-bench-extra" class="num" style="font-size:13px;color:var(--text-muted)"></div>
+        <div
+          id="home-bench-extra"
+          class="num"
+          style="font-size:13px;color:var(--text-muted)"
+          data-memory={t.template("bench-memory", "size")}
+        ></div>
         <div class="summary-foot">
           <span class="mono" id="home-bench-meta">—</span>
-          <span class="summary-cta">Open Benchmarks →</span>
+          <span class="summary-cta" set:html={t.html("bench-open")} />
         </div>
       </a>
     </section>
 
-    <ArchitectureStack />
+    <ArchitectureStack language={language} />
   </main>
 
   <Fragment slot="footer">
-    <div>machopo.org — A WebAssembly browser from the future</div>
+    <div>machopo.org — {site.text("tagline")}</div>
     <div class="footer-links">
-      <a href="./news/rss.xml">news/rss.xml</a>
-      <a href="./data/wpt/latest.json">wpt/latest.json</a>
-      <a href="./data/wpt/latest.md">wpt/latest.md</a>
-      <a href="./data/benchmarks/latest.json">benchmarks/latest.json</a>
-      <a href="./data/benchmarks/latest.md">benchmarks/latest.md</a>
+      <a href={file("news/rss.xml")}>news/rss.xml</a>
+      <a href={file("data/wpt/latest.json")}>wpt/latest.json</a>
+      <a href={file("data/wpt/latest.md")}>wpt/latest.md</a>
+      <a href={file("data/benchmarks/latest.json")}>benchmarks/latest.json</a>
+      <a href={file("data/benchmarks/latest.md")}>benchmarks/latest.md</a>
     </div>
   </Fragment>
 
   <Fragment slot="scripts">
-    <script is:inline src="./assets/home.js" defer></script>
+    <script is:inline src={file("assets/home.js")} defer></script>
   </Fragment>
 </BaseLayout>

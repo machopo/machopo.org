@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import { languagePaths, linkBetween, sentences } from "../../../l10n/index.ts";
+import { languagePaths, linksFrom, sentences } from "../../../l10n/index.ts";
 import type { Language } from "../../../l10n/languages.ts";
 import "../../../styles/pages.css";
 
@@ -8,6 +8,7 @@ export const getStaticPaths = languagePaths;
 
 const { language } = Astro.props as { language: Language };
 const t = sentences(language, "download");
+const { file } = linksFrom(language, "download/");
 
 const RELEASES = "https://github.com/machopo/nightly-builds/releases";
 // The files' names have no day in them, so these always lead to the newest.
@@ -96,6 +97,6 @@ const ISSUES = "https://github.com/machopo/machopo/issues";
   </main>
 
   <Fragment slot="scripts">
-    <script is:inline src={linkBetween(`${language.prefix}download/`, "assets/download.js")} defer></script>
+    <script is:inline src={file("assets/download.js")} defer></script>
   </Fragment>
 </BaseLayout>

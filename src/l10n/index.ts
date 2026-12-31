@@ -23,11 +23,14 @@ export function sentences(language: Language, file: string) {
     /** For `set:html`. `links` has where each thing the sentence encloses leads. */
     html: (id: string, links?: Record<string, string>, values?: Values) =>
       catalog.html(language.tag, `${file}.${id}`, links, values),
+    /** For a script to fill: `{$pass}`, given in `names`, is `{pass}` in it. */
+    template: (id: string, ...names: string[]) =>
+      catalog.text(language.tag, `${file}.${id}`, Object.fromEntries(names.map((name) => [name, `{${name}}`]))).text,
   };
 }
 
 /** The pages that are in every language; the others are in English alone. */
-const TRANSLATED = new Set(["download/"]);
+const TRANSLATED = new Set(["", "download/"]);
 
 /** The languages the page at `path` is in. */
 export function languagesOf(path: string): readonly Language[] {
@@ -43,6 +46,17 @@ export function addressFor(language: Language, path: string): string {
 export function linkBetween(from: string, to: string): string {
   if (from === to) return "./";
   return ("../".repeat(from.split("/").length - 1) || "./") + to;
+}
+
+/** Links from the page at `path`, as it is in `language`. */
+export function linksFrom(language: Language, path: string) {
+  const here = language.prefix + path;
+  return {
+    /** To another page, in the same language if it is in it. */
+    page: (to: string) => linkBetween(here, addressFor(language, to)),
+    /** To a file: those are the same for every language. */
+    file: (to: string) => linkBetween(here, to),
+  };
 }
 
 /** `getStaticPaths` of a page under `pages/[...lang]/`: one for each language. */

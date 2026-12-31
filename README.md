@@ -2,13 +2,13 @@
 
 Static website and continuous metrics hub for [Machopo](https://github.com/machopo/machopo) — a WebAssembly browser engine with a modular DOM supporting both V8 for JavaScript and Wasmtime for WebAssembly.
 
-- **`/`** (`src/pages/index.astro`) — Project home with live summary cards, interactive architecture stack, and latest news
+- **`/`** (`src/pages/[...lang]/index.astro` + `public/assets/home.js`) — Project home with live summary cards, interactive architecture stack, and latest news
 - **`/news/`** (`src/pages/news/`) — Markdown-powered engineering updates, individual post pages, and RSS feed (`/news/rss.xml`)
 - **`/wpt/`** (`src/pages/wpt/index.astro` + `public/assets/wpt.js`) — Full upstream Web Platform Tests coverage (`All WPT` & `Enrolled`), historical SVG trend, regressions/improvements/enroll candidates, and 3-level drilldown to individual subtest assertion messages
 - **`/benchmarks/`** (`src/pages/benchmarks/index.astro` + `public/assets/benchmarks.js`) — Hardware-isolated Speedometer 3.1 scores vs Chromium/Chrome, historical trends, interactive suite dual bars, expandable Sync/Async sub-test breakdowns, and methodology details
 - **`/download/`** (`src/pages/[...lang]/download/index.astro` + `public/assets/download.js`) — Links to the newest [nightly build](https://github.com/machopo/nightly-builds) for macOS, Windows, and Linux, with its day, commit, sizes, and SHA-256 from GitHub's API when it answers
 
-The download page is also in Traditional Chinese (`/zh-tw/download/`), Simplified Chinese (`/zh-cn/`), Japanese (`/ja/`), and Korean (`/ko/`). The other pages are in English for now.
+The home page and the download page are also in Traditional Chinese (`/zh-tw/`, `/zh-tw/download/`), Simplified Chinese (`/zh-cn/`), Japanese (`/ja/`), and Korean (`/ko/`). The other pages are in English for now.
 
 ## Repository Layout
 
@@ -22,17 +22,17 @@ machopo.org/
 ├── src/
 │   ├── content.config.ts    # News Markdown collection schema
 │   ├── content/news/*.md    # News posts
-│   ├── data/architecture.ts # Structured architecture stack data for Home
+│   ├── data/architecture.ts # The parts of Home's architecture stack: crates and code (words: locales/)
 │   ├── l10n/                # Reads and checks locales/, which language a link leads to
 │   ├── layouts/BaseLayout.astro
 │   ├── components/ArchitectureStack.astro
 │   ├── styles/pages.css     # Styles for Home architecture stack & News
 │   └── pages/
-│       ├── index.astro
 │       ├── news/            # List, post pages, and rss.xml
 │       ├── wpt/index.astro  # Thin shell wrapping public/assets/wpt.js
 │       ├── benchmarks/index.astro # Thin shell wrapping public/assets/benchmarks.js
 │       └── [...lang]/       # Pages in every language
+│           ├── index.astro  # public/assets/home.js fills in the newest numbers
 │           └── download/index.astro # Works without JS; public/assets/download.js adds the build's details
 ├── public/
 │   ├── CNAME                # Custom domain (machopo.org)
@@ -65,6 +65,7 @@ What a page in every language says is in `locales/en-US/*.toml`, not in the page
 - **To change the English**, change `locales/en-US/`. The four translations of that sentence are then out of date, and the pages show it in English until they are done again. If they are still right (it was a typo), say so: `npm run l10n -- accept ja download.one-text`, for each language.
 - **To translate a sentence**, write it in `locales/<language>/` under the same name, then `npm run l10n -- accept <language> <file>.<name>`. Without names it accepts the ones that never were. That records which English it is a translation of, in the file's `[of]`: don't write there by hand.
 - `npm run l10n` lists what is shown in English, and why. So does the build, which that doesn't stop. What does stop it is a translation that can't be right: its syntax, a sentence the English doesn't have, a link or a value the English has and it hasn't.
+- A sentence that a script fills in is in a `data-*` attribute of the page: `t.template("wpt-detail", "pass", …)` makes it, `MachopoSite.fillText` fills it in. Scripts have no words of their own there.
 - `npm test` checks the pages in `dist/`, so `npm run build` first. Deploying does both.
 
 A new language is a line in `src/l10n/languages.ts` and a folder in `locales/`; the dev server's redirects in `astro.config.mjs` name them too.

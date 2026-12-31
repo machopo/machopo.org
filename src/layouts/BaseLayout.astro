@@ -1,5 +1,5 @@
 ---
-import { addressFor, languagesOf, linkBetween, sentences } from "../l10n/index.ts";
+import { languagesOf, linkBetween, linksFrom, sentences } from "../l10n/index.ts";
 import { ENGLISH, type Language } from "../l10n/languages.ts";
 
 export interface Props {
@@ -15,10 +15,7 @@ const { title, description, activeNav, path, language = ENGLISH } = Astro.props;
 
 const t = sentences(language, "site");
 const here = language.prefix + path;
-/** A link to a page, in this one's language if it is in it. */
-const page = (to: string) => linkBetween(here, addressFor(language, to));
-/** A link to a file, which are the same for every language. */
-const file = (to: string) => linkBetween(here, to);
+const { page, file } = linksFrom(language, path);
 const languages = languagesOf(path);
 ---
 <!DOCTYPE html>
