@@ -28,6 +28,9 @@ const { page, file } = linksFrom(language, path);
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
+  <link rel="icon" href={file("favicon.ico")} sizes="32x32" />
+  <link rel="icon" href={file("favicon.svg")} type="image/svg+xml" />
+  <link rel="apple-touch-icon" href={file("apple-touch-icon.png")} />
   <link rel="alternate" type="application/rss+xml" title="Machopo News" href={file("news/rss.xml")} />
   {englishInside && language !== ENGLISH && <link rel="canonical" href={new URL(path, Astro.site).href} />}
   {languages.length > 1 && !englishInside && (
@@ -47,7 +50,7 @@ const { page, file } = linksFrom(language, path);
     <div class="container header-inner">
       <div class="brand-nav">
         <a class="brand" href={page("")}>
-          <span class="brand-mark" aria-hidden="true">M</span>
+          <img class="brand-mark" src={file("favicon.svg")} alt="" width="24" height="24" />
           <span>Machopo</span>
         </a>
         <nav class="nav-links" aria-label={t.text("navigation")}>
