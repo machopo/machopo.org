@@ -26,8 +26,8 @@
   function syncThemeButtons(mode) {
     const effective = getEffectiveTheme(mode);
     const isDark = effective === "dark";
-    const label = isDark ? "Switch to light mode" : "Switch to dark mode";
     document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+      const label = isDark ? btn.dataset.toLight : btn.dataset.toDark;
       btn.setAttribute("aria-label", label);
       btn.setAttribute("title", label);
       btn.setAttribute("aria-pressed", isDark ? "true" : "false");

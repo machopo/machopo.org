@@ -36,7 +36,7 @@ function machopoLocalDataPlugin() {
 
         // Redirect directory routes without trailing slash so relative `../data/`
         // and `../assets/` paths match GitHub Pages behavior.
-        if (pathname === "/wpt" || pathname === "/benchmarks" || pathname === "/news" || pathname === "/download") {
+        if (/^(\/(zh-tw|zh-cn|ja|ko))?\/(wpt|benchmarks|news|download)$|^\/(zh-tw|zh-cn|ja|ko)$/.test(pathname)) {
           res.statusCode = 302;
           res.setHeader("Location", `${pathname}/${parsed.search}`);
           res.end();

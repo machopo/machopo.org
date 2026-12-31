@@ -1,49 +1,102 @@
 ---
+import { addressFor, languagesOf, linkBetween, sentences } from "../l10n/index.ts";
+import { ENGLISH, type Language } from "../l10n/languages.ts";
+
 export interface Props {
   title: string;
   description: string;
   activeNav: "home" | "news" | "wpt" | "benchmarks" | "download";
-  basePrefix?: string;
+  /** The page's own address without its language's folder: `news/`. */
+  path: string;
+  language?: Language;
 }
 
-const { title, description, activeNav, basePrefix = "./" } = Astro.props;
+const { title, description, activeNav, path, language = ENGLISH } = Astro.props;
 
-const homeHref = basePrefix;
-const newsHref = activeNav === "news" && basePrefix === "../" ? "./" : `${basePrefix}news/`;
-const wptHref = activeNav === "wpt" ? "./" : `${basePrefix}wpt/`;
-const benchHref = activeNav === "benchmarks" ? "./" : `${basePrefix}benchmarks/`;
-const downloadHref = activeNav === "download" ? "./" : `${basePrefix}download/`;
+const t = sentences(language, "site");
+const here = language.prefix + path;
+/** A link to a page, in this one's language if it is in it. */
+const page = (to: string) => linkBetween(here, addressFor(language, to));
+/** A link to a file, which are the same for every language. */
+const file = (to: string) => linkBetween(here, to);
+const languages = languagesOf(path);
 ---
 <!DOCTYPE html>
-<html lang="en" data-theme="system">
+<html lang={language === ENGLISH ? "en" : language.tag} data-theme="system">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <link rel="alternate" type="application/rss+xml" title="Machopo News" href={`${basePrefix}news/rss.xml`} />
+  <link rel="alternate" type="application/rss+xml" title="Machopo News" href={file("news/rss.xml")} />
+  {languages.length > 1 && (
+    <>
+      {languages.map((other) => (
+        <link rel="alternate" hreflang={other.hreflang} href={new URL(other.prefix + path, Astro.site).href} />
+      ))}
+      <link rel="alternate" hreflang="x-default" href={new URL(path, Astro.site).href} />
+    </>
+  )}
   <script is:inline>try{var t=localStorage.getItem("machopo-theme");document.documentElement.setAttribute("data-theme",(t==="light"||t==="dark"||t==="system")?t:"system")}catch(e){document.documentElement.setAttribute("data-theme","system")}</script>
-  <link rel="stylesheet" href={`${basePrefix}assets/style.css`} />
+  <link rel="stylesheet" href={file("assets/style.css")} />
   <slot name="head" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand-nav">
-        <a class="brand" href={homeHref}>
+        <a class="brand" href={page("")}>
           <span class="brand-mark" aria-hidden="true">M</span>
           <span>Machopo</span>
         </a>
-        <nav class="nav-links" aria-label="Primary">
-          <a class:list={["nav-link", { active: activeNav === "home" }]} href={homeHref}>Home</a>
-          <a class:list={["nav-link", { active: activeNav === "news" }]} href={newsHref}>News</a>
-          <a class:list={["nav-link", { active: activeNav === "wpt" }]} href={wptHref} aria-label="Web Platform Tests"><span class="nav-long">Web Platform Tests</span><span class="nav-short">WPT</span></a>
-          <a class:list={["nav-link", { active: activeNav === "benchmarks" }]} href={benchHref}>Benchmarks</a>
-          <a class:list={["nav-link", { active: activeNav === "download" }]} href={downloadHref}>Download</a>
+        <nav class="nav-links" aria-label={t.text("navigation")}>
+          <a class:list={["nav-link", { active: activeNav === "home" }]} href={page("")}>{t.text("home")}</a>
+          <a class:list={["nav-link", { active: activeNav === "news" }]} href={page("news/")}>{t.text("news")}</a>
+          <a class:list={["nav-link", { active: activeNav === "wpt" }]} href={page("wpt/")} aria-label={t.text("wpt")}><span class="nav-long">{t.text("wpt")}</span><span class="nav-short">WPT</span></a>
+          <a class:list={["nav-link", { active: activeNav === "benchmarks" }]} href={page("benchmarks/")} aria-label={t.text("benchmarks")}><span class="nav-long">{t.text("benchmarks")}</span><span class="nav-short">{t.text("benchmarks-short")}</span></a>
+          <a class:list={["nav-link", { active: activeNav === "download" }]} href={page("download/")}>{t.text("download")}</a>
         </nav>
       </div>
       <div class="header-actions">
-        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme">
+        {languages.length > 1 && (
+          <>
+            <button
+              type="button"
+              class="language-picker"
+              popovertarget="languages"
+              aria-label={t.text("language", { name: language.name })}
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M3 12h18" />
+                <path d="M12 3c3.2 2.6 3.2 15.4 0 18" />
+                <path d="M12 3c-3.2 2.6-3.2 15.4 0 18" />
+              </svg>
+              <span class="language-name">{language.name}</span>
+            </button>
+            <ul class="languages" id="languages" popover>
+              {languages.map((other) => (
+                <li>
+                  <a
+                    href={linkBetween(here, other.prefix + path)}
+                    lang={other.tag}
+                    hreflang={other.tag}
+                    aria-current={other === language ? "true" : undefined}
+                  >{other.name}</a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        <button
+          type="button"
+          class="theme-toggle"
+          data-theme-toggle
+          data-to-light={t.text("theme-to-light")}
+          data-to-dark={t.text("theme-to-dark")}
+          aria-label={t.text("theme")}
+          title={t.text("theme")}
+        >
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4" />
             <path d="M12 2v2" />
@@ -68,18 +121,18 @@ const downloadHref = activeNav === "download" ? "./" : `${basePrefix}download/`;
   <footer class="site-footer">
     <div class="container footer-inner">
       <slot name="footer">
-        <div>machopo.org — A WebAssembly browser from the future</div>
+        <div>machopo.org — {t.text("tagline")}</div>
         <div class="footer-links">
-          <a href={`${basePrefix}news/rss.xml`}>news/rss.xml</a>
-          <a href={`${basePrefix}data/wpt/latest.json`}>wpt/latest.json</a>
-          <a href={`${basePrefix}data/benchmarks/latest.json`}>benchmarks/latest.json</a>
+          <a href={file("news/rss.xml")}>news/rss.xml</a>
+          <a href={file("data/wpt/latest.json")}>wpt/latest.json</a>
+          <a href={file("data/benchmarks/latest.json")}>benchmarks/latest.json</a>
           <a href="https://github.com/machopo/machopo" target="_blank" rel="noopener">github</a>
         </div>
       </slot>
     </div>
   </footer>
 
-  <script is:inline src={`${basePrefix}assets/app.js`} defer></script>
+  <script is:inline src={file("assets/app.js")} defer></script>
   <slot name="scripts" />
 </body>
 </html>

@@ -1,0 +1,66 @@
+[messages]
+title = "下載"
+description = "下載 Machopo：實驗中的網頁瀏覽器，每天都有 macOS、Windows 和 Linux 的新版本。"
+heading = "下載 Machopo"
+subtitle = "每天用最新的程式碼建置，有 macOS、Windows 和 Linux 的版本。"
+warning = "{#strong}Machopo 還在實驗階段。{/strong}每個版本只試過能不能執行。請不要當成主要的瀏覽器，也不要把不能遺失的資料交給它。"
+
+button = "下載 {$kind}"
+first-time = "第一次使用"
+
+macos-needs = "Apple 晶片。適用於 macOS 11 以上，在 macOS 15 上試過。"
+macos-drag = "打開 {#code}.dmg{/code}，把 Machopo 拖進「應用程式」。"
+macos-open = "打開 Machopo。macOS 會問一次要不要打開從網路下載的項目，請選{#strong}打開{/strong}。"
+
+windows-needs = "x86-64 的 Windows 11。"
+windows-extract = "把整個 {#code}.zip{/code} 解壓縮，放在哪裡都可以。"
+windows-open = "打開 {#code}machopo.exe{/code}。"
+windows-smartscreen = "如果出現「Windows 已保護您的電腦」，請選{#strong}其他資訊{/strong}，再選{#strong}仍要執行{/strong}。"
+windows-console = "在 Windows 11 24H2 之前的版本上，會多開一個主控台視窗。"
+
+linux-needs = "x86-64，需要 Wayland 桌面環境和 glibc 2.35 以上：Ubuntu 22.04、Debian 12、Fedora 36，或更新的版本。"
+linux-libraries = "會用到系統的 {#code}libasound{/code}、{#code}libfontconfig{/code} 和 {#code}libgcc_s{/code}，桌面環境通常都有。"
+
+one-title = "一次只能開一個"
+one-text = "同時只能執行一個 Machopo，再開一次不會有反應。要開第二個，請從終端機啟動，並指定另一個資料夾：{#code}--user-data-dir=another-folder{/code}。"
+
+media-title = "影片和聲音"
+media-text = "Machopo 自己就能播放 VP9 和 Opus。大多數 {#code}.mp4{/code} 檔用的 H.264 和 AAC，要靠系統的解碼器。macOS 和 Windows 都有，但 Windows 的 N 版本要先安裝媒體功能套件。Linux 需要 FFmpeg 的 {#code}libavcodec{/code} 60 以上，比 Ubuntu 22.04 和 Debian 12 附的還新。"
+
+builds-title = "新版本和舊版本"
+builds-text = "Machopo 不會自動更新，要換新版請再回到這一頁。哪一天建置失敗，那天就沒有新版本。以前的版本都在{#releases}發行頁面{/releases}，可以用來找出問題是從哪一天開始的。執行舊版本時，請照上面說的指定另一個資料夾：舊的 Machopo 可能讀不懂新版本存的資料。"
+
+wrong-title = "遇到問題"
+wrong-text = "請{#issues}開一個 issue{/issues}，附上 {#code}machopo --version{/code} 顯示的內容。"
+
+source-title = "原始碼和授權"
+source-text = "Machopo 以 MIT 或 Apache 2.0 授權，由你選擇。其中所有套件的授權都附在下載的檔案裡。建置時用的原始碼在{#release}同一次發行{/release}裡，那裡也有{#sums}每個檔案的 SHA-256{/sums}。"
+
+[of]
+title = "d6eafe82"
+description = "67aeb501"
+heading = "c0da8f34"
+subtitle = "76bb144e"
+warning = "54ed96ca"
+button = "4dddd555"
+first-time = "77452c35"
+macos-needs = "90cb8df1"
+macos-drag = "e3562c03"
+macos-open = "8fad28a9"
+windows-needs = "9f9f49ed"
+windows-extract = "a062398d"
+windows-open = "f1e247ef"
+windows-smartscreen = "cfcfb815"
+windows-console = "34403a69"
+linux-needs = "3ce2d4e4"
+linux-libraries = "3789c403"
+one-title = "56e4b18b"
+one-text = "082c1385"
+media-title = "fce4baae"
+media-text = "7c81d20d"
+builds-title = "332685c7"
+builds-text = "eb045d7a"
+wrong-title = "c38126b5"
+wrong-text = "4a62e168"
+source-title = "7d0db551"
+source-text = "24df3493"

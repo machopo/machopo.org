@@ -1,0 +1,66 @@
+[messages]
+title = "다운로드"
+description = "실험적인 웹브라우저 Machopo를 다운로드하세요. macOS, Windows, Linux용으로 매일 빌드합니다."
+heading = "Machopo 다운로드"
+subtitle = "최신 코드로 매일 빌드하며 macOS, Windows, Linux를 지원합니다."
+warning = "{#strong}Machopo는 실험 단계입니다.{/strong} 각 빌드는 실행되는지만 확인했습니다. 주로 쓰는 브라우저로 삼지 말고, 잃어버리면 안 되는 데이터는 맡기지 마세요."
+
+button = "{$kind} 다운로드"
+first-time = "처음 사용할 때"
+
+macos-needs = "Apple 실리콘. macOS 11 이상용이며 macOS 15에서 확인했습니다."
+macos-drag = "{#code}.dmg{/code}를 열고 Machopo를 ‘응용 프로그램’으로 드래그합니다."
+macos-open = "Machopo를 엽니다. 인터넷에서 다운로드한 항목을 열지 macOS가 한 번 물어보면 {#strong}열기{/strong}를 선택합니다."
+
+windows-needs = "x86-64용 Windows 11."
+windows-extract = "{#code}.zip{/code} 전체를 원하는 곳에 압축 해제합니다."
+windows-open = "{#code}machopo.exe{/code}를 엽니다."
+windows-smartscreen = "Windows의 PC 보호 화면이 나타나면 {#strong}추가 정보{/strong}를 선택한 다음 {#strong}실행{/strong}을 선택합니다."
+windows-console = "Windows 11 24H2 이전 버전에서는 콘솔 창이 함께 열립니다."
+
+linux-needs = "x86-64, Wayland 데스크톱, glibc 2.35 이상: Ubuntu 22.04, Debian 12, Fedora 36 또는 그 이후 버전."
+linux-libraries = "시스템의 {#code}libasound{/code}, {#code}libfontconfig{/code}, {#code}libgcc_s{/code}를 사용합니다. 데스크톱 환경에는 보통 들어 있습니다."
+
+one-title = "한 번에 하나만"
+one-text = "Machopo는 한 번에 하나만 실행됩니다. 다시 열어도 아무 일도 일어나지 않습니다. 하나 더 실행하려면 터미널에서 다른 폴더를 지정해 시작하세요: {#code}--user-data-dir=another-folder{/code}"
+
+media-title = "동영상과 소리"
+media-text = "VP9와 Opus는 Machopo가 직접 재생합니다. 대부분의 {#code}.mp4{/code} 파일이 사용하는 H.264와 AAC에는 시스템의 디코더가 필요합니다. macOS와 Windows에는 들어 있지만, Windows N 에디션에는 미디어 기능 팩을 설치해야 합니다. Linux에는 FFmpeg의 {#code}libavcodec{/code} 60 이상이 필요하며, Ubuntu 22.04와 Debian 12에 있는 것보다 새 버전입니다."
+
+builds-title = "새 빌드와 이전 빌드"
+builds-text = "Machopo는 자동으로 업데이트되지 않습니다. 새 빌드는 이 페이지에서 다시 받으세요. 빌드에 실패한 날의 것은 없습니다. 이전 빌드는 모두 {#releases}릴리스 페이지{/releases}에 있어, 문제가 언제 시작되었는지 찾을 때 쓸 수 있습니다. 이전 빌드는 위에서 설명한 대로 다른 폴더를 지정해 시작하세요. 새 Machopo가 저장한 데이터를 읽지 못할 수 있습니다."
+
+wrong-title = "문제가 생기면"
+wrong-text = "{#code}machopo --version{/code}의 출력 내용과 함께 {#issues}이슈를 등록{/issues}해 주세요."
+
+source-title = "소스 코드와 라이선스"
+source-text = "Machopo는 MIT와 Apache 2.0 라이선스 중에서 선택할 수 있습니다. 포함된 모든 것의 라이선스는 다운로드한 파일에 들어 있습니다. 빌드에 사용한 소스 코드는 {#release}같은 릴리스{/release}에 있으며, {#sums}각 파일의 SHA-256{/sums}도 있습니다."
+
+[of]
+title = "d6eafe82"
+description = "67aeb501"
+heading = "c0da8f34"
+subtitle = "76bb144e"
+warning = "54ed96ca"
+button = "4dddd555"
+first-time = "77452c35"
+macos-needs = "90cb8df1"
+macos-drag = "e3562c03"
+macos-open = "8fad28a9"
+windows-needs = "9f9f49ed"
+windows-extract = "a062398d"
+windows-open = "f1e247ef"
+windows-smartscreen = "cfcfb815"
+windows-console = "34403a69"
+linux-needs = "3ce2d4e4"
+linux-libraries = "3789c403"
+one-title = "56e4b18b"
+one-text = "082c1385"
+media-title = "fce4baae"
+media-text = "7c81d20d"
+builds-title = "332685c7"
+builds-text = "eb045d7a"
+wrong-title = "c38126b5"
+wrong-text = "4a62e168"
+source-title = "7d0db551"
+source-text = "24df3493"

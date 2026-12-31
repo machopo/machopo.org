@@ -6,7 +6,9 @@ Static website and continuous metrics hub for [Machopo](https://github.com/macho
 - **`/news/`** (`src/pages/news/`) — Markdown-powered engineering updates, individual post pages, and RSS feed (`/news/rss.xml`)
 - **`/wpt/`** (`src/pages/wpt/index.astro` + `public/assets/wpt.js`) — Full upstream Web Platform Tests coverage (`All WPT` & `Enrolled`), historical SVG trend, regressions/improvements/enroll candidates, and 3-level drilldown to individual subtest assertion messages
 - **`/benchmarks/`** (`src/pages/benchmarks/index.astro` + `public/assets/benchmarks.js`) — Hardware-isolated Speedometer 3.1 scores vs Chromium/Chrome, historical trends, interactive suite dual bars, expandable Sync/Async sub-test breakdowns, and methodology details
-- **`/download/`** (`src/pages/download/index.astro` + `public/assets/download.js`) — Links to the newest [nightly build](https://github.com/machopo/nightly-builds) for macOS, Windows, and Linux, with its day, commit, sizes, and SHA-256 from GitHub's API when it answers
+- **`/download/`** (`src/pages/[...lang]/download/index.astro` + `public/assets/download.js`) — Links to the newest [nightly build](https://github.com/machopo/nightly-builds) for macOS, Windows, and Linux, with its day, commit, sizes, and SHA-256 from GitHub's API when it answers
+
+The download page is also in Traditional Chinese (`/zh-tw/download/`), Simplified Chinese (`/zh-cn/`), Japanese (`/ja/`), and Korean (`/ko/`). The other pages are in English for now.
 
 ## Repository Layout
 
@@ -14,10 +16,14 @@ Static website and continuous metrics hub for [Machopo](https://github.com/macho
 machopo.org/
 ├── astro.config.mjs         # Static Astro build + local /data/ dev middleware
 ├── package.json
+├── locales/                 # What the pages say: en-US, and its translations
+├── scripts/l10n.ts          # Lists what isn't translated, or is out of date
+├── tests/                   # Of the translations' checks, and of the built pages
 ├── src/
 │   ├── content.config.ts    # News Markdown collection schema
 │   ├── content/news/*.md    # News posts
 │   ├── data/architecture.ts # Structured architecture stack data for Home
+│   ├── l10n/                # Reads and checks locales/, which language a link leads to
 │   ├── layouts/BaseLayout.astro
 │   ├── components/ArchitectureStack.astro
 │   ├── styles/pages.css     # Styles for Home architecture stack & News
@@ -26,7 +32,8 @@ machopo.org/
 │       ├── news/            # List, post pages, and rss.xml
 │       ├── wpt/index.astro  # Thin shell wrapping public/assets/wpt.js
 │       ├── benchmarks/index.astro # Thin shell wrapping public/assets/benchmarks.js
-│       └── download/index.astro # Works without JS; public/assets/download.js adds the build's details
+│       └── [...lang]/       # Pages in every language
+│           └── download/index.astro # Works without JS; public/assets/download.js adds the build's details
 ├── public/
 │   ├── CNAME                # Custom domain (machopo.org)
 │   └── assets/              # Vanilla JS & CSS shared across all pages
@@ -50,6 +57,17 @@ npm run dev
 `astro.config.mjs` includes a dev-only middleware that serves `/data/*` from `../machopo/target/metrics/staging/data/` when present (including downloaded WPT detail shards) and falls back to this repository's `data/` directory.
 
 To add a news post, create a Markdown file in `src/content/news/` with frontmatter (`title`, `date`, `summary`, optional `author`, `tags`, `draft`).
+
+### Translations
+
+What a page in every language says is in `locales/en-US/*.toml`, not in the page. Sentences are in [MessageFormat 2](https://messageformat.unicode.org/), as in Machopo itself; `{#code}…{/code}`, `{#strong}…{/strong}`, and named links are all the markup there is.
+
+- **To change the English**, change `locales/en-US/`. The four translations of that sentence are then out of date, and the pages show it in English until they are done again. If they are still right (it was a typo), say so: `npm run l10n -- accept ja download.one-text`, for each language.
+- **To translate a sentence**, write it in `locales/<language>/` under the same name, then `npm run l10n -- accept <language> <file>.<name>`. Without names it accepts the ones that never were. That records which English it is a translation of, in the file's `[of]`: don't write there by hand.
+- `npm run l10n` lists what is shown in English, and why. So does the build, which that doesn't stop. What does stop it is a translation that can't be right: its syntax, a sentence the English doesn't have, a link or a value the English has and it hasn't.
+- `npm test` checks the pages in `dist/`, so `npm run build` first. Deploying does both.
+
+A new language is a line in `src/l10n/languages.ts` and a folder in `locales/`; the dev server's redirects in `astro.config.mjs` name them too.
 
 ### Testing a static production build with `metrics.py serve`
 

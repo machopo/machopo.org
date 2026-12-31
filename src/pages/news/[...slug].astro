@@ -34,7 +34,7 @@ function formatDate(d: Date): string {
   title={`${post.data.title} — Machopo News`}
   description={post.data.summary}
   activeNav="news"
-  basePrefix="../../"
+  path={`news/${post.id}/`}
 >
   <main class="container page-main article-page">
     <div class="article-shell">

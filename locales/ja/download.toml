@@ -1,0 +1,66 @@
+[messages]
+title = "ダウンロード"
+description = "実験的なウェブブラウザ Machopo をダウンロード。macOS、Windows、Linux 向けに毎日ビルドしています。"
+heading = "Machopo をダウンロード"
+subtitle = "最新のコードから毎日ビルドしています。macOS、Windows、Linux に対応しています。"
+warning = "{#strong}Machopo は実験段階です。{/strong}各ビルドは、起動するかどうかしか確認していません。普段使いのブラウザにはせず、失って困るデータは預けないでください。"
+
+button = "{$kind} をダウンロード"
+first-time = "初めて使うとき"
+
+macos-needs = "Apple シリコン。macOS 11 以降向けで、macOS 15 で動作を確認しています。"
+macos-drag = "{#code}.dmg{/code} を開き、Machopo を「アプリケーション」にドラッグします。"
+macos-open = "Machopo を開きます。インターネットからダウンロードしたものを開いてよいか macOS が一度だけ確認するので、{#strong}開く{/strong}を選びます。"
+
+windows-needs = "x86-64 の Windows 11。"
+windows-extract = "{#code}.zip{/code} を丸ごと好きな場所に展開します。"
+windows-open = "{#code}machopo.exe{/code} を開きます。"
+windows-smartscreen = "「Windows によって PC が保護されました」と表示されたら、{#strong}詳細情報{/strong}、{#strong}実行{/strong}の順に選びます。"
+windows-console = "Windows 11 24H2 より前では、コンソールウィンドウも一緒に開きます。"
+
+linux-needs = "x86-64、Wayland のデスクトップ、glibc 2.35 以降: Ubuntu 22.04、Debian 12、Fedora 36、またはそれより新しいもの。"
+linux-libraries = "システムの {#code}libasound{/code}、{#code}libfontconfig{/code}、{#code}libgcc_s{/code} を使います。デスクトップ環境なら普通は入っています。"
+
+one-title = "同時に起動できるのは 1 つ"
+one-text = "Machopo は同時に 1 つしか起動できません。もう一度開いても何も起きません。2 つ目を使うには、別のフォルダを指定してターミナルから起動します: {#code}--user-data-dir=another-folder{/code}"
+
+media-title = "動画と音声"
+media-text = "VP9 と Opus は Machopo だけで再生できます。ほとんどの {#code}.mp4{/code} ファイルで使われている H.264 と AAC には、システムのデコーダーが必要です。macOS と Windows には入っていますが、Windows の N エディションでは Media Feature Pack を入れる必要があります。Linux では FFmpeg の {#code}libavcodec{/code} 60 以降が必要で、Ubuntu 22.04 と Debian 12 のものでは古すぎます。"
+
+builds-title = "新しいビルドと古いビルド"
+builds-text = "Machopo は自動では更新されません。新しいものはこのページからダウンロードしてください。ビルドに失敗した日の分はありません。以前のビルドはすべて{#releases}リリースのページ{/releases}にあり、いつから壊れたのかを調べるのに使えます。古いビルドは、上で説明したように別のフォルダを指定して起動してください。新しい Machopo が保存したデータを読めないことがあります。"
+
+wrong-title = "問題が起きたら"
+wrong-text = "{#code}machopo --version{/code} の表示を添えて、{#issues}issue を作成{/issues}してください。"
+
+source-title = "ソースコードとライセンス"
+source-text = "Machopo のライセンスは MIT と Apache 2.0 のどちらかを選べます。含まれるすべてのもののライセンスはダウンロードしたファイルに入っています。ビルドに使ったソースコードは{#release}同じリリース{/release}にあり、{#sums}各ファイルの SHA-256{/sums} もあります。"
+
+[of]
+title = "d6eafe82"
+description = "67aeb501"
+heading = "c0da8f34"
+subtitle = "76bb144e"
+warning = "54ed96ca"
+button = "4dddd555"
+first-time = "77452c35"
+macos-needs = "90cb8df1"
+macos-drag = "e3562c03"
+macos-open = "8fad28a9"
+windows-needs = "9f9f49ed"
+windows-extract = "a062398d"
+windows-open = "f1e247ef"
+windows-smartscreen = "cfcfb815"
+windows-console = "34403a69"
+linux-needs = "3ce2d4e4"
+linux-libraries = "3789c403"
+one-title = "56e4b18b"
+one-text = "082c1385"
+media-title = "fce4baae"
+media-text = "7c81d20d"
+builds-title = "332685c7"
+builds-text = "eb045d7a"
+wrong-title = "c38126b5"
+wrong-text = "4a62e168"
+source-title = "7d0db551"
+source-text = "24df3493"
