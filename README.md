@@ -8,7 +8,7 @@ Static website and continuous metrics hub for [Machopo](https://github.com/macho
 - **`/benchmarks/`** (`src/pages/[...lang]/benchmarks/index.astro` + `public/assets/benchmarks.js`) — Hardware-isolated Speedometer 3.1 scores vs Chromium/Chrome, historical trends, interactive suite dual bars, expandable Sync/Async sub-test breakdowns, and methodology details
 - **`/download/`** (`src/pages/[...lang]/download/index.astro` + `public/assets/download.js`) — Links to the newest [nightly build](https://github.com/machopo/nightly-builds) for macOS, Windows, and Linux, with its day, commit, sizes, and SHA-256 from GitHub's API when it answers
 
-Every page is also in Traditional Chinese (`/zh-tw/`, `/zh-tw/download/`), Simplified Chinese (`/zh-cn/`), Japanese (`/ja/`), and Korean (`/ko/`). Of the WPT and Benchmarks pages, only the top and the bottom are translated. The RSS feed is in English alone.
+Every page is also in Traditional Chinese (`/zh-tw/`, `/zh-tw/download/`), Simplified Chinese (`/zh-cn/`), Japanese (`/ja/`), and Korean (`/ko/`). Of the WPT and Benchmarks pages, only the top is translated. The RSS feed is in English alone.
 
 ## Repository Layout
 
@@ -38,6 +38,7 @@ machopo.org/
 │           └── download/index.astro # Works without JS; public/assets/download.js adds the build's details
 ├── public/
 │   ├── CNAME                # Custom domain (machopo.org)
+│   ├── favicon.*, apple-touch-icon.png # Machopo's icon, from `../machopo/scripts/icon.py`
 │   └── assets/              # Vanilla JS & CSS shared across all pages
 ├── data/                    # Lightweight history & latest summaries committed to `main`
 │   ├── wpt/{history.json,latest.json,latest.md}
@@ -68,7 +69,7 @@ What a page in every language says is in `locales/en-US/*.toml`, not in the page
 - **To translate a sentence**, write it in `locales/<language>/` under the same name, then `npm run l10n -- accept <language> <file>.<name>`. Without names it accepts the ones that never were. That records which English it is a translation of, in the file's `[of]`: don't write there by hand.
 - **To translate a news post**, write `locales/<language>/news/<post>.md`, with the English file's name, then `npm run l10n -- accept <language> news/<post>`. Its front matter has a `title` and a `summary`; the date, the author, and the tags are the English post's, and `of` is written by that command. Links to this site's pages lead to that language's (`/ja/wpt/`). Until there is a translation, the lists of that language have the post in English.
 - A post is compared as a whole. When the English one changes, its translations stay, with a line at the top that leads to the English; accept them again once they are right.
-- `npm run l10n` lists what is shown in English or is out of date, and why. So does the build, which that doesn't stop. What does stop it is a translation that can't be right: its syntax, a sentence the English doesn't have, a link or a value the English has and it hasn't.
+- `npm run l10n` lists what is shown in English or is out of date, and why. So does the build, which that doesn't stop. What does stop it is a translation that can't be right: its syntax, a sentence or a value the English doesn't have, other links or `{#code}` than the English has.
 - A sentence that a script fills in is in a `data-*` attribute of the page: `t.template("wpt-detail", "pass", …)` makes it, `MachopoSite.fillText` fills it in. Scripts have no words of their own there.
 - `npm test` checks the pages in `dist/`, so `npm run build` first. Deploying does both.
 
