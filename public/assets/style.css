@@ -548,6 +548,17 @@ code, pre, .mono {
   font-size: 14px;
 }
 
+/* That a page is in English, or that the English is newer */
+.language-note {
+  margin: 0 0 20px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.article-header .language-note {
+  margin: 20px 0 0;
+}
+
 .section-card {
   background: var(--bg-elevated);
   border: 1px solid var(--border);

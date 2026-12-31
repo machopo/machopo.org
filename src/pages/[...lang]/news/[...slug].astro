@@ -1,0 +1,99 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { folderOf, linksFrom, sentences } from "../../../l10n/index.ts";
+import { ENGLISH, LANGUAGES, type Language } from "../../../l10n/languages.ts";
+import { languagesOfPost, postsFor, type Post } from "../../../news.ts";
+import "../../../styles/pages.css";
+
+/** A post has a page in the languages it is in. */
+export async function getStaticPaths() {
+  const paths = LANGUAGES.map(async (language) => {
+    const posts = await postsFor(language);
+    return posts.flatMap((post, index) => {
+      if (post.language !== language) return [];
+      const params = { lang: folderOf(language), slug: post.id };
+      return { params, props: { post, newer: posts[index - 1], older: posts[index + 1] } };
+    });
+  });
+  return (await Promise.all(paths)).flat();
+}
+
+const { post, newer, older } = Astro.props as { post: Post; newer?: Post; older?: Post };
+const { language } = post;
+const { Content } = await render(post.entry);
+const path = `news/${post.id}/`;
+const t = sentences(language, "news");
+const { page } = linksFrom(language, path);
+
+/** For what isn't in the page's language. */
+const langOf = (post: { language: Language }) => (post.language === language ? undefined : post.language.tag);
+
+function formatDate(d: Date): string {
+  return d.toLocaleDateString(language.tag, {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+---
+<BaseLayout
+  title={t.text("post-title", { title: post.title })}
+  description={post.summary}
+  activeNav="news"
+  path={path}
+  language={language}
+  languages={await languagesOfPost(post.id)}
+>
+  <main class="container page-main article-page">
+    <div class="article-shell">
+      <a class="article-back" href={page("news/")} set:html={t.html("back")} />
+
+      <header class="article-header">
+        <h1 class="article-title">{post.title}</h1>
+        <p class="article-summary">{post.summary}</p>
+        <div class="article-meta">
+          <span class="article-author">{post.data.author}</span>
+          <time datetime={post.data.date.toISOString()}>
+            {formatDate(post.data.date)}
+          </time>
+        </div>
+        {post.outdated && (
+          <p class="language-note" set:html={t.html("outdated", { english: page(path, ENGLISH) })} />
+        )}
+      </header>
+
+      <article class="prose">
+        <Content />
+      </article>
+
+      {post.data.tags.length > 0 && (
+        <div class="news-tags article-tags">
+          {post.data.tags.map((tag) => (
+            <span class="news-tag">{tag}</span>
+          ))}
+        </div>
+      )}
+
+      {(newer || older) && (
+        <nav class="article-pager" aria-label={t.text("others")}>
+          {newer ? (
+            <a class="pager-link" href={page(`news/${newer.id}/`, newer.language)}>
+              <span class="pager-label" set:html={t.html("newer")} />
+              <span class="pager-title" lang={langOf(newer)}>{newer.title}</span>
+            </a>
+          ) : (
+            <div />
+          )}
+          {older && (
+            <a class="pager-link" href={page(`news/${older.id}/`, older.language)}>
+              <span class="pager-label" set:html={t.html("older")} />
+              <span class="pager-title" lang={langOf(older)}>{older.title}</span>
+            </a>
+          )}
+        </nav>
+      )}
+    </div>
+  </main>
+</BaseLayout>

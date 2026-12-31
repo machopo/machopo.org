@@ -13,6 +13,8 @@ theme = "밝은 모드와 어두운 모드 전환"
 theme-to-light = "밝은 모드로 전환"
 theme-to-dark = "어두운 모드로 전환"
 
+english-inside = "이 페이지는 영어로만 제공됩니다."
+
 tagline = "미래에서 온 WebAssembly 브라우저"
 
 [of]
@@ -27,4 +29,5 @@ language = "d556f54d"
 theme = "669690c6"
 theme-to-light = "bfa0cab9"
 theme-to-dark = "fc43ea98"
+english-inside = "75e368b9"
 tagline = "a9d066b0"

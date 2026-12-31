@@ -13,6 +13,8 @@ theme = "配色を切り替える"
 theme-to-light = "ライトモードに切り替える"
 theme-to-dark = "ダークモードに切り替える"
 
+english-inside = "このページは英語のみです。"
+
 tagline = "未来から来た WebAssembly ブラウザ"
 
 [of]
@@ -27,4 +29,5 @@ language = "d556f54d"
 theme = "669690c6"
 theme-to-light = "bfa0cab9"
 theme-to-dark = "fc43ea98"
+english-inside = "75e368b9"
 tagline = "a9d066b0"

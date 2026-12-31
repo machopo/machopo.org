@@ -5,95 +5,42 @@ import path from "node:path";
 import { before, test } from "node:test";
 import vm from "node:vm";
 import { Catalog, type Files } from "../src/l10n/catalog.ts";
-import { ENGLISH, LANGUAGES, type Language } from "../src/l10n/languages.ts";
+import { ENGLISH, LANGUAGES } from "../src/l10n/languages.ts";
+import {
+  type Page,
+  ENGLISH_INSIDE,
+  ROOT,
+  SITE,
+  addressOf,
+  attribute,
+  languageOf,
+  languageWithin,
+  readOf,
+  readPages,
+} from "./pages.ts";
 
-const ROOT = path.resolve(import.meta.dirname, "..");
 const DIST = path.join(ROOT, "dist");
-const SITE = "https://machopo.org/";
-/** Where relative links are tried: at the root, one `../` too many is lost. */
-const FOLDER = "https://example.com/some/folder/";
-
-interface Element {
-  name: string;
-  attributes: Map<string, string>;
-}
-
-interface Page {
-  /** `zh-tw/download/`. */
-  address: string;
-  elements: Element[];
-  /** What is read, and where: the elements a text is in, the outermost first. */
-  texts: { text: string; within: Element[] }[];
-}
-
-const VOID = new Set(["meta", "link", "img", "br", "hr", "input"]);
-
-/** Enough of a parser for what Astro writes. */
-function parsePage(address: string, html: string): Page {
-  const page: Page = { address, elements: [], texts: [] };
-  const within: Element[] = [];
-  const token = /<!--[^]*?-->|<!doctype[^>]*>|<(script|style)\b([^>]*)>[^]*?<\/\1>|<(\/?)([a-z][\w-]*)((?:"[^"]*"|[^>"])*)>|([^<]+)/gi;
-  for (const [, raw, rawAttributes, close, name, attributes, text] of html.matchAll(token)) {
-    if (text !== undefined) {
-      if (text.trim()) page.texts.push({ text: decode(text).replace(/\s+/g, " ").trim(), within: [...within] });
-    } else if (close) {
-      while (within.length > 0 && within.pop()!.name !== name) {}
-    } else if (raw ?? name) {
-      const element = { name: (raw ?? name)!, attributes: parseAttributes(rawAttributes ?? attributes ?? "") };
-      page.elements.push(element);
-      if (!raw && !VOID.has(element.name) && !attributes?.endsWith("/")) within.push(element);
-    }
-  }
-  return page;
-}
-
-function parseAttributes(text: string): Map<string, string> {
-  const found = text.matchAll(/([^\s="/]+)(?:="([^"]*)")?/g);
-  return new Map([...found].map(([, name, value]) => [name!, decode(value ?? "")]));
-}
-
-function decode(text: string): string {
-  const named: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"' };
-  return text.replace(/&(?:#(\d+)|#x([\da-f]+)|(\w+));/gi, (all, decimal, hex, name) =>
-    name ? (named[name] ?? all) : String.fromCodePoint(decimal ? Number(decimal) : parseInt(hex, 16)),
-  );
-}
-
-const pages = new Map<string, Page>();
+let pages: Map<string, Page>;
 
 before(() => {
   assert.ok(fs.existsSync(DIST), "no dist/: `npm run build` makes it");
-  for (const file of fs.readdirSync(DIST, { recursive: true, encoding: "utf8" })) {
-    if (path.basename(file) !== "index.html") continue;
-    const address = file.replaceAll("\\", "/").slice(0, -"index.html".length);
-    pages.set(address, parsePage(address, fs.readFileSync(path.join(DIST, file), "utf8")));
-  }
+  pages = readPages(DIST);
 });
-
-function languageOf(page: Page): Language {
-  return LANGUAGES.find(({ prefix }) => prefix && page.address.startsWith(prefix)) ?? ENGLISH;
-}
-
-/** Where `link` leads, if to somewhere in the site. */
-function addressOf(page: Page, link: string): string | undefined {
-  const { href } = new URL(link, (link.startsWith("/") ? SITE : FOLDER) + page.address);
-  const root = [FOLDER, SITE].find((root) => href.startsWith(root));
-  assert.ok(root || !href.startsWith(new URL(FOLDER).origin), `${page.address} links out of the site: ${link}`);
-  return root && decodeURIComponent(href.slice(root.length)).replace(/[?#].*/, "");
-}
-
-function attribute(page: Page, name: string, where: (element: Element) => boolean): string[] {
-  return page.elements.filter(where).flatMap((element) => element.attributes.get(name) ?? []);
-}
 
 /** What is published beside the pages (`deploy.yml`), not all of it kept here. */
 function isData(address: string): boolean {
   return /^data\/(wpt|benchmarks)\/[\w-]+\.(json|md)$/.test(address);
 }
 
-test("each language has its home page and download page", () => {
-  for (const { prefix } of LANGUAGES) {
-    for (const own of ["", "download/"]) assert.ok(pages.has(prefix + own), prefix + own);
+test("each page is in every language, and a post in those it is translated into", () => {
+  const english = [...pages.values()].filter((page) => languageOf(page) === ENGLISH);
+  assert.ok(english.length >= 6);
+  for (const { address } of english) {
+    const post = address.match(/^news\/(.+)\/$/)?.[1];
+    for (const { prefix, tag } of LANGUAGES) {
+      const there = !post || !prefix || fs.existsSync(path.join(ROOT, "locales", tag, "news", `${post}.md`));
+      assert.equal(pages.has(prefix + address), there, prefix + address);
+    }
   }
 });
 
@@ -132,7 +79,11 @@ test("a page says its language, and each of its languages says the others", () =
     const alternates = page.elements.filter(({ name, attributes }) => name === "link" && attributes.has("hreflang"));
     const found = alternates.map(({ attributes }) => [attributes.get("hreflang"), attributes.get("href")]);
     const own = page.address.slice(language.prefix.length);
-    const inAll = LANGUAGES.filter(({ prefix }) => pages.has(prefix + own));
+    // The others of those are English pages with another top.
+    const alone = ENGLISH_INSIDE.includes(own);
+    const canonical = attribute(page, "href", ({ attributes }) => attributes.get("rel") === "canonical");
+    assert.deepEqual(canonical, alone && language !== ENGLISH ? [SITE + own] : [], page.address);
+    const inAll = alone ? [] : LANGUAGES.filter(({ prefix }) => pages.has(prefix + own));
     const expected = inAll.map(({ hreflang, prefix }) => [hreflang, SITE + prefix + own]);
     assert.deepEqual(found, inAll.length > 1 ? [...expected, ["x-default", SITE + own]] : [], page.address);
   }
@@ -158,6 +109,12 @@ test("the list of languages leads to the same page in each", () => {
 test("no English is left in a translated page but what isn't translated yet", () => {
   const catalog = readCatalog();
   const words = /[A-Za-z][a-z']+[,.:]? [A-Za-z][a-z']+/;
+  const names = /Web Platform Tests|Component Model/g;
+  const authors = new Set(
+    [...pages.values()].flatMap(({ texts }) =>
+      texts.filter(({ within }) => within.at(-1)!.attributes.get("class") === "article-author").map(({ text }) => text),
+    ),
+  );
   for (const page of pages.values()) {
     const language = languageOf(page);
     if (language === ENGLISH) continue;
@@ -172,45 +129,80 @@ test("no English is left in a translated page but what isn't translated yet", ()
     const inEnglish = new Set(readOf(english));
     for (const text of readOf(page)) {
       // Not in the translations, if it isn't in `said`: wrong as well, but for names.
-      const left = said.has(text) ? said.get(text) !== text : inEnglish.has(text) && words.test(text);
+      const left = said.has(text) ? said.get(text) !== text : inEnglish.has(text) && !authors.has(text) && words.test(text.replace(names, ""));
       assert.ok(!left, `${page.address}: ${text}`);
     }
   }
 });
 
-test("each sentence of the home page is on it, in the page's language", () => {
+test("each sentence is on its page, in the page's language", () => {
   const catalog = readCatalog();
   // Those of a script are there with the names of what it fills in: `{pass}`.
   const english = fs.readFileSync(path.join(ROOT, "locales", ENGLISH.tag, "home.toml"), "utf8");
   const names = Object.fromEntries([...english.matchAll(/\$(\w+)/g)].map(([, name]) => [name, `{${name}}`]));
-  for (const { prefix, tag } of LANGUAGES) {
-    const read = new Set(readOf(pages.get(prefix)!));
+  const post = "news/2026-12-26-machopo/";
+  const placed = (id: string): string[] => {
+    if (/^(home|architecture)\./.test(id)) return [""];
+    if (id === "site.english-inside") return ENGLISH_INSIDE;
+    if (/^news\.(title|description|heading|subtitle|feed)$/.test(id)) return ["news/"];
+    return id === "news.back" ? [post] : [];
+  };
+  for (const language of LANGUAGES) {
+    const { prefix, tag } = language;
     for (const id of catalog.ids()) {
-      if (!/^(home|architecture)\./.test(id)) continue;
-      const { text } = catalog.text(tag, id, names);
-      assert.ok(read.has(text), `${prefix || "the home page"} doesn't say ${id}: ${text}`);
+      if (id === "site.english-inside" && language === ENGLISH) continue;
+      for (const own of placed(id)) {
+        const { text } = catalog.text(tag, id, names);
+        assert.ok(readOf(pages.get(prefix + own)!).includes(text), `${prefix}${own} doesn't say ${id}: ${text}`);
+      }
     }
   }
 });
 
-/** All that is read of a page, but code and what says it is English. */
-function readOf(page: Page): string[] {
-  const texts = page.texts.filter(
-    ({ within }) => !within.some(({ name, attributes }) => name === "code" || attributes.get("lang") === ENGLISH.tag),
-  );
-  return [...texts.map(({ text }) => text), ...attributeTexts(page)];
-}
+test("inside a page that is in English alone, all but the note says so", () => {
+  const catalog = readCatalog();
+  for (const own of ENGLISH_INSIDE) {
+    const texts = (page: Page) => page.texts.filter(({ within }) => within.some(({ name }) => name === "main"));
+    const english = texts(pages.get(own)!).map(({ text }) => text);
+    for (const { prefix, tag } of LANGUAGES.slice(1)) {
+      const [note, ...others] = texts(pages.get(prefix + own)!);
+      assert.equal(languageWithin(note!.within), tag);
+      assert.deepEqual(others.map(({ text }) => text), english);
+      for (const { text, within } of others) assert.equal(languageWithin(within), ENGLISH.tag, text);
+      // Its script writes there too.
+      const page = pages.get(prefix + own)!;
+      const foot = page.elements.find(({ attributes }) => attributes.get("id")?.endsWith("-footer-meta"))!;
+      assert.equal(languageWithin(foot.within), ENGLISH.tag);
+      const title = page.texts.find(({ within }) => within.at(-1)!.name === "title")!;
+      assert.equal(title.text, `${catalog.text(tag, `site.${own.slice(0, -1)}`).text} — machopo.org`);
+    }
+  }
+});
 
-/** What is read of a page but isn't its text. */
-function attributeTexts(page: Page): string[] {
-  const descriptions = attribute(page, "content", ({ attributes }) => attributes.get("name") === "description");
-  const labels = page.elements
-    .filter(({ name }) => name !== "link")
-    .flatMap(({ attributes }) => [...attributes])
-    .filter(([name]) => ["aria-label", "title", "alt"].includes(name) || name.startsWith("data-"))
-    .map(([, value]) => value);
-  return [...descriptions, ...labels];
-}
+test("a translated post has what the English one has, but for its words", () => {
+  const inside = (page: Page) =>
+    page.elements.filter(({ within }) => within.slice(0, -1).some(({ attributes }) => attributes.get("class") === "prose"));
+  // The addresses are the English ones; the ids are made of the words.
+  const shape = (page: Page) =>
+    inside(page).map(({ name, attributes }) => {
+      const kept = [...attributes].filter(([name]) => !["id", "alt", "aria-label"].includes(name));
+      const { prefix } = languageOf(page);
+      return [name, ...kept.map(([name, value]) => `${name}=${name === "href" ? value.replace(`/${prefix}`, "/") : value}`)];
+    });
+  const posts = [...pages.values()].filter(({ address }) => /^news\/./.test(address));
+  assert.ok(posts.length > 0);
+  for (const english of posts) {
+    for (const { prefix, tag } of LANGUAGES.slice(1)) {
+      const page = pages.get(prefix + english.address);
+      if (!page) continue;
+      assert.deepEqual(shape(page), shape(english), page.address);
+      const date = (page: Page) => page.texts.find(({ within }) => within.at(-1)!.name === "time")!.text;
+      const day = attribute(page, "datetime", () => true)[0]!;
+      const long = { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" } as const;
+      assert.equal(date(page), new Date(day).toLocaleDateString(tag, long));
+    }
+  }
+});
 
 function readCatalog(): Catalog {
   const files: Files = {};
@@ -326,3 +318,46 @@ test("without them it says there are none", async () => {
     assert.doesNotMatch(without["wpt-meta"]!, /unavailable|undefined/, prefix);
   }
 });
+
+test("the scripts of a page find the data, whatever its language", async () => {
+  for (const [own, script] of [["wpt/", "wpt.js"], ["benchmarks/", "benchmarks.js"]] as const) {
+    for (const { prefix } of LANGUAGES) {
+      const page = pages.get(prefix + own)!;
+      // As the page says: its scripts, from its address.
+      const sources = attribute(page, "src", ({ name }) => name === "script").map((source) => addressOf(page, source)!);
+      assert.deepEqual(sources, ["assets/app.js", "assets/charts.js", `assets/${script}`]);
+      const fetched = await fetchedBy(sources, SITE + prefix + own);
+      assert.deepEqual(fetched, ["latest", "history"].map((file) => `${SITE}data/${own}${file}.json`));
+    }
+  }
+});
+
+/** What `scripts` ask for on the page at `address`, where nothing answers. */
+async function fetchedBy(scripts: string[], address: string): Promise<string[]> {
+  const fetched: string[] = [];
+  const document: Record<string, unknown> = {
+    readyState: "complete",
+    documentElement: { getAttribute: () => null, setAttribute() {} },
+    querySelectorAll: () => [],
+    getElementById: () => ({ innerHTML: "", textContent: "" }),
+  };
+  const context: Record<string, unknown> = {
+    URL,
+    URLSearchParams,
+    document,
+    location: new URL(address),
+    addEventListener() {},
+    fetch: async (url: string) => {
+      fetched.push(new URL(url, address).href);
+      return { ok: false, status: 404 };
+    },
+  };
+  context.window = context;
+  vm.createContext(context);
+  for (const script of scripts) {
+    document.currentScript = { src: SITE + script };
+    vm.runInContext(fs.readFileSync(path.join(DIST, script), "utf8"), context);
+  }
+  await new Promise((resolve) => setImmediate(resolve));
+  return fetched;
+}

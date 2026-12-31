@@ -1,6 +1,6 @@
 /** The translations as pages use them. */
 import { Catalog, type Files, type Values } from "./catalog.ts";
-import { ENGLISH, LANGUAGES, type Language } from "./languages.ts";
+import { LANGUAGES, type Language } from "./languages.ts";
 
 // One with no folder yet is all in English.
 const files: Files = Object.fromEntries(LANGUAGES.map(({ tag }) => [tag, {}]));
@@ -29,19 +29,6 @@ export function sentences(language: Language, file: string) {
   };
 }
 
-/** The pages that are in every language; the others are in English alone. */
-const TRANSLATED = new Set(["", "download/"]);
-
-/** The languages the page at `path` is in. */
-export function languagesOf(path: string): readonly Language[] {
-  return TRANSLATED.has(path) ? LANGUAGES : [ENGLISH];
-}
-
-/** Where `path` is for a reader of `language`: in English, if only there. */
-export function addressFor(language: Language, path: string): string {
-  return languagesOf(path).includes(language) ? language.prefix + path : path;
-}
-
 /** A link from one of the site's addresses to another, relative as all are. */
 export function linkBetween(from: string, to: string): string {
   if (from === to) return "./";
@@ -52,8 +39,8 @@ export function linkBetween(from: string, to: string): string {
 export function linksFrom(language: Language, path: string) {
   const here = language.prefix + path;
   return {
-    /** To another page, in the same language if it is in it. */
-    page: (to: string) => linkBetween(here, addressFor(language, to)),
+    /** To another page, in the same language but where it isn't in it. */
+    page: (to: string, its = language) => linkBetween(here, its.prefix + to),
     /** To a file: those are the same for every language. */
     file: (to: string) => linkBetween(here, to),
   };
@@ -61,8 +48,10 @@ export function linksFrom(language: Language, path: string) {
 
 /** `getStaticPaths` of a page under `pages/[...lang]/`: one for each language. */
 export function languagePaths() {
-  return LANGUAGES.map((language) => ({
-    params: { lang: language.prefix.replace("/", "") || undefined },
-    props: { language },
-  }));
+  return LANGUAGES.map((language) => ({ params: { lang: folderOf(language) }, props: { language } }));
+}
+
+/** What `[...lang]` is in the addresses of `language`. */
+export function folderOf(language: Language): string | undefined {
+  return language.prefix.replace("/", "") || undefined;
 }

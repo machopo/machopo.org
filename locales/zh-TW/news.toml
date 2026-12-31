@@ -1,0 +1,26 @@
+[messages]
+title = "消息 — machopo.org"
+description = "專案的近況、架構筆記、Web Platform Tests 的里程碑，和 Machopo 的效能進展。"
+heading = "消息"
+subtitle = "工程近況、架構筆記和發布的里程碑。"
+feed = "RSS（英文）"
+
+post-title = "{$title} — Machopo 消息"
+back = "← 回到消息"
+others = "其他文章"
+newer = "← 較新"
+older = "較舊 →"
+outdated = "英文版在這篇翻譯之後更新過。{#english}閱讀英文版{/english}"
+
+[of]
+title = "b5e8285b"
+description = "edf2c133"
+heading = "69752f23"
+subtitle = "2d7446d6"
+feed = "7f1ae116"
+post-title = "2189a91b"
+back = "eccdae2d"
+others = "f1c02b28"
+newer = "71d4194e"
+older = "ea0de0a0"
+outdated = "d904f1e1"

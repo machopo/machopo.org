@@ -1,0 +1,55 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { languagePaths, linksFrom, sentences } from "../../../l10n/index.ts";
+import { ENGLISH, type Language } from "../../../l10n/languages.ts";
+
+export const getStaticPaths = languagePaths;
+
+const { language } = Astro.props as { language: Language };
+const t = sentences(language, "site");
+const { file } = linksFrom(language, "wpt/");
+// What is inside, and what the script puts there, is in English alone.
+const inside = language === ENGLISH ? undefined : ENGLISH.tag;
+---
+<BaseLayout
+  title={`${t.text("wpt")} — machopo.org`}
+  description="Full upstream Web Platform Tests coverage, historical trends, regressions, and per-subtest results for Machopo."
+  activeNav="wpt"
+  path="wpt/"
+  language={language}
+  englishInside
+>
+  <main class="container page-main" id="wpt-root" lang={inside}>
+    {language !== ENGLISH && <p class="language-note" lang={language.tag} set:html={t.html("english-inside")} />}
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">Web Platform Tests</h1>
+        <p class="page-subtitle" id="wpt-subtitle">Full upstream WPT sweep with All WPT and Enrolled (include.txt) views.</p>
+      </div>
+      <div class="segmented" role="group" aria-label="WPT scope" id="scope-toggle">
+        <button type="button" data-scope="all" class="active">All WPT</button>
+        <button type="button" data-scope="enrolled">Enrolled (include.txt)</button>
+      </div>
+    </div>
+
+    <div id="wpt-content">
+      <div class="state-box"><h3>Loading WPT data…</h3><p>Fetching latest results and directory tree.</p></div>
+    </div>
+  </main>
+
+  <Fragment slot="footer">
+    <div id="wpt-footer-meta" lang={inside}>machopo.org — Web Platform Tests</div>
+    <div class="footer-links">
+      <a href={file("data/wpt/latest.json")}>latest.json</a>
+      <a href={file("data/wpt/latest.md")}>latest.md</a>
+      <a href={file("data/wpt/history.json")}>history.json</a>
+      <a href={file("data/wpt/tree.json")}>tree.json</a>
+      <a href={file("data/wpt/diff.json")}>diff.json</a>
+    </div>
+  </Fragment>
+
+  <Fragment slot="scripts">
+    <script is:inline src={file("assets/charts.js")} defer></script>
+    <script is:inline src={file("assets/wpt.js")} defer></script>
+  </Fragment>
+</BaseLayout>

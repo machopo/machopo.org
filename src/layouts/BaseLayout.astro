@@ -1,6 +1,6 @@
 ---
-import { languagesOf, linkBetween, linksFrom, sentences } from "../l10n/index.ts";
-import { ENGLISH, type Language } from "../l10n/languages.ts";
+import { linkBetween, linksFrom, sentences } from "../l10n/index.ts";
+import { ENGLISH, LANGUAGES, type Language } from "../l10n/languages.ts";
 
 export interface Props {
   title: string;
@@ -9,14 +9,17 @@ export interface Props {
   /** The page's own address without its language's folder: `news/`. */
   path: string;
   language?: Language;
+  /** The ones the page is in. */
+  languages?: readonly Language[];
+  /** Whatever its language, only its top and bottom are in it. */
+  englishInside?: boolean;
 }
 
-const { title, description, activeNav, path, language = ENGLISH } = Astro.props;
+const { title, description, activeNav, path, language = ENGLISH, languages = LANGUAGES, englishInside = false } = Astro.props;
 
 const t = sentences(language, "site");
 const here = language.prefix + path;
 const { page, file } = linksFrom(language, path);
-const languages = languagesOf(path);
 ---
 <!DOCTYPE html>
 <html lang={language === ENGLISH ? "en" : language.tag} data-theme="system">
@@ -26,7 +29,8 @@ const languages = languagesOf(path);
   <title>{title}</title>
   <meta name="description" content={description} />
   <link rel="alternate" type="application/rss+xml" title="Machopo News" href={file("news/rss.xml")} />
-  {languages.length > 1 && (
+  {englishInside && language !== ENGLISH && <link rel="canonical" href={new URL(path, Astro.site).href} />}
+  {languages.length > 1 && !englishInside && (
     <>
       {languages.map((other) => (
         <link rel="alternate" hreflang={other.hreflang} href={new URL(other.prefix + path, Astro.site).href} />

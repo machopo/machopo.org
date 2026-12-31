@@ -14,4 +14,18 @@ const news = defineCollection({
   }),
 });
 
-export const collections = { news };
+/** `src/l10n/posts.ts`. What isn't words is in the English alone. */
+const translatedNews = defineCollection({
+  loader: glob({
+    pattern: "*/news/*.md",
+    base: "./locales",
+    generateId: ({ entry }) => entry.replace(/\.md$/, ""),
+  }),
+  schema: z.strictObject({
+    title: z.string(),
+    summary: z.string(),
+    of: z.string().optional(),
+  }),
+});
+
+export const collections = { news, translatedNews };

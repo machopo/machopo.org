@@ -1,0 +1,26 @@
+[messages]
+title = "소식 — machopo.org"
+description = "Machopo의 프로젝트 소식, 아키텍처 노트, Web Platform Tests 이정표, 성능 개선 상황을 전합니다."
+heading = "소식"
+subtitle = "개발 소식, 아키텍처 노트, 릴리스 이정표."
+feed = "RSS(영어)"
+
+post-title = "{$title} — Machopo 소식"
+back = "← 소식으로 돌아가기"
+others = "다른 글"
+newer = "← 최신 글"
+older = "이전 글 →"
+outdated = "이 번역 이후에 영어판이 바뀌었습니다. {#english}영어로 읽기{/english}"
+
+[of]
+title = "b5e8285b"
+description = "edf2c133"
+heading = "69752f23"
+subtitle = "2d7446d6"
+feed = "7f1ae116"
+post-title = "2189a91b"
+back = "eccdae2d"
+others = "f1c02b28"
+newer = "71d4194e"
+older = "ea0de0a0"
+outdated = "d904f1e1"

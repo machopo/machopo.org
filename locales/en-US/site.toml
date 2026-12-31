@@ -18,4 +18,7 @@ theme = "Toggle color theme"
 theme-to-light = "Switch to light mode"
 theme-to-dark = "Switch to dark mode"
 
+# On top of a page of which only the top and the bottom are translated.
+english-inside = "This page is only in English."
+
 tagline = "A WebAssembly browser from the future"

@@ -1,0 +1,18 @@
+# The list of posts, and what is around each post. The posts are in
+# src/content/news/, and their translations in locales/<language>/news/.
+[messages]
+title = "News — machopo.org"
+description = "Project updates, architecture notes, Web Platform Tests milestones, and performance progress for Machopo."
+heading = "News"
+subtitle = "Engineering updates, architecture notes, and release milestones."
+# It is in English alone: a translation says so.
+feed = "RSS Feed"
+
+post-title = "{$title} — Machopo News"
+back = "← Back to News"
+# Read aloud for the links to the posts before and after.
+others = "Post navigation"
+newer = "← Newer"
+older = "Older →"
+# On top of a translation the English has moved on from.
+outdated = "The English version has changed since this was translated. {#english}Read it in English{/english}"
