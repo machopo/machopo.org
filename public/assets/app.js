@@ -6,8 +6,6 @@
   const VALID_THEMES = ["system", "light", "dark"];
   const darkMediaQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   const jsonCache = new Map();
-  /** Wherever the page is: its folder depends on its language. */
-  const DATA_BASE = new URL("../data/", document.currentScript.src).href;
 
   function getSavedTheme() {
     try {
@@ -28,8 +26,8 @@
   function syncThemeButtons(mode) {
     const effective = getEffectiveTheme(mode);
     const isDark = effective === "dark";
+    const label = isDark ? "Switch to light mode" : "Switch to dark mode";
     document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
-      const label = isDark ? btn.dataset.toLight : btn.dataset.toDark;
       btn.setAttribute("aria-label", label);
       btn.setAttribute("title", label);
       btn.setAttribute("aria-pressed", isDark ? "true" : "false");
@@ -80,11 +78,6 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
-  }
-
-  /** A sentence of the page's `data-*`, with `{name}` for each of `values`. */
-  function fillText(sentence, values) {
-    return sentence.replace(/\{(\w+)\}/g, (_, name) => values[name]);
   }
 
   function formatInt(value) {
@@ -270,8 +263,6 @@
     toggleTheme,
     initThemeControls,
     escapeHtml,
-    DATA_BASE,
-    fillText,
     formatInt,
     formatCompact,
     formatPct,

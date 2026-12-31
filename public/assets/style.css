@@ -170,12 +170,6 @@ code, pre, .mono {
   padding: 0 20px;
 }
 
-/* Korean has spaces between its words and breaks there, unlike the others here
- * that have none. */
-:lang(ko) {
-  word-break: keep-all;
-}
-
 /* Header & navigation */
 
 .site-header {
@@ -236,7 +230,6 @@ code, pre, .mono {
   border-radius: var(--radius-sm);
   font-weight: 500;
   font-size: 13.5px;
-  white-space: nowrap;
   transition: background 0.12s, color 0.12s;
 }
 
@@ -252,8 +245,8 @@ code, pre, .mono {
   font-weight: 600;
 }
 
-/* Too narrow for one row: brand and buttons share the first, links take the second. */
-@media (max-width: 880px) {
+/* Too narrow for one row: brand and theme toggle share the first, links take the second. */
+@media (max-width: 640px) {
   .header-inner {
     gap: 4px 16px;
   }
@@ -263,8 +256,6 @@ code, pre, .mono {
   .nav-links {
     order: 1;
     flex-basis: 100%;
-    /* Some languages' names of them are longer. */
-    flex-wrap: wrap;
   }
 }
 
@@ -273,7 +264,7 @@ code, pre, .mono {
 }
 
 /* Tighter and shorter links so all five stay on one line between the gutters on phones. */
-@media (max-width: 560px) {
+@media (max-width: 480px) {
   .nav-long {
     display: none;
   }
@@ -349,95 +340,6 @@ code, pre, .mono {
   }
 
   :root[data-theme="system"] .theme-toggle .icon-moon {
-    display: none;
-  }
-}
-
-.language-picker {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  height: 34px;
-  padding: 0 10px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--bg-subtle);
-  color: var(--text-muted);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background 0.12s, border-color 0.12s, color 0.12s;
-}
-
-.language-picker:hover {
-  background: var(--bg-hover);
-  border-color: var(--border-strong);
-  color: var(--text);
-}
-
-.language-picker:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.language-picker svg {
-  width: 16px;
-  height: 16px;
-}
-
-/* Over the page, so placed from the window's edges: under the button, which is
- * left of the theme's in a header that stays at the top. */
-.languages {
-  position: fixed;
-  inset: 51px calc(max(0px, (100% - 1220px) / 2) + 66px) auto auto;
-  min-width: 150px;
-  margin: 0;
-  padding: 5px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--bg-elevated);
-  box-shadow: var(--shadow-md);
-  list-style: none;
-}
-
-.languages a {
-  display: block;
-  padding: 7px 10px;
-  border-radius: var(--radius-sm);
-  color: var(--text);
-  font-size: 13.5px;
-}
-
-.languages a:hover {
-  background: var(--bg-hover);
-  text-decoration: none;
-}
-
-.languages a[aria-current] {
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-weight: 600;
-}
-
-/* Where nothing would open or close it. */
-@supports not selector(:popover-open) {
-  .language-picker,
-  .languages {
-    display: none;
-  }
-}
-
-/* The header's two rows. */
-@media (max-width: 880px) {
-  .languages {
-    top: 48px;
-  }
-}
-
-/* No room for its name beside the brand: the icon says it. */
-@media (max-width: 480px) {
-  .language-name {
     display: none;
   }
 }
@@ -539,17 +441,6 @@ code, pre, .mono {
   margin: 6px 0 0;
   color: var(--text-muted);
   font-size: 14px;
-}
-
-/* That a page is in English, or that the English is newer */
-.language-note {
-  margin: 0 0 20px;
-  color: var(--text-muted);
-  font-size: 14px;
-}
-
-.article-header .language-note {
-  margin: 20px 0 0;
 }
 
 .section-card {

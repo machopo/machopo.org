@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  const DATA_BASE = `${window.MachopoSite.DATA_BASE}wpt`;
+  const DATA_BASE = "../data/wpt";
   const SUBTEST_PAGE_SIZE = 200;
   const SUBTEST_PAGE_STEP = 500;
   const FILE_PAGE_SIZE = 250;

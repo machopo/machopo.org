@@ -1,10 +1,5 @@
 ---
 import { ARCHITECTURE_LAYERS, type ArchLayer } from "../data/architecture";
-import { sentences } from "../l10n/index.ts";
-import type { Language } from "../l10n/languages.ts";
-
-const { language } = Astro.props as { language: Language };
-const t = sentences(language, "architecture");
 
 /**
  * Multi-process vertical isometric stack with Tokio-style slim 3D tiles:
@@ -167,10 +162,10 @@ const ipcConduit = { a: iso(0.08, 0.78, Z_SAT), b: iso(0.08, 0.78, Z_RENDERER + 
 // Group left-menu items cleanly by process role + boundary
 const menuGroups: Array<{ label: string | null; items: ArchLayer[] }> = [
   { label: null, items: ARCHITECTURE_LAYERS.filter((l) => l.process === "overview") },
-  { label: "browser-menu", items: ARCHITECTURE_LAYERS.filter((l) => l.process === "browser") },
-  { label: "group-renderer", items: ARCHITECTURE_LAYERS.filter((l) => l.process === "renderer") },
-  { label: "viz-menu", items: ARCHITECTURE_LAYERS.filter((l) => l.process === "viz") },
-  { label: "group-boundary", items: ARCHITECTURE_LAYERS.filter((l) => l.process === "boundary") },
+  { label: "Browser", items: ARCHITECTURE_LAYERS.filter((l) => l.process === "browser") },
+  { label: "Renderer", items: ARCHITECTURE_LAYERS.filter((l) => l.process === "renderer") },
+  { label: "GPU", items: ARCHITECTURE_LAYERS.filter((l) => l.process === "viz") },
+  { label: "Boundary", items: ARCHITECTURE_LAYERS.filter((l) => l.process === "boundary") },
 ];
 
 const stackLayerIds = ARCHITECTURE_LAYERS.filter((l) => !l.isOverview).map((l) => l.id);
@@ -180,10 +175,10 @@ const stackLayerIds = ARCHITECTURE_LAYERS.filter((l) => !l.isOverview).map((l) =
     <!-- Column 1: Sticky jump menu -->
     <div class="tk-menu-col">
       <div class="tk-sticky-anchor tk-menu-anchor">
-        <nav class="tk-menu" aria-label={t.text("menu")}>
+        <nav class="tk-menu" aria-label="Architecture stack layers">
           {menuGroups.map((group) => (
             <div class="tk-menu-group">
-              {group.label && <div class="tk-menu-heading mono" set:html={t.html(group.label)} />}
+              {group.label && <div class="tk-menu-heading mono">{group.label}</div>}
               <ul>
                 {group.items.map((layer) => (
                   <li
@@ -192,7 +187,7 @@ const stackLayerIds = ARCHITECTURE_LAYERS.filter((l) => !l.isOverview).map((l) =
                   >
                     <a href={`#arch-card-${layer.id}`} data-stack-jump={layer.id}>
                       <span class="tk-menu-dot" aria-hidden="true"></span>
-                      <span set:html={t.html(`${layer.id}-menu`)} />
+                      <span>{layer.menuLabel}</span>
                     </a>
                   </li>
                 ))}
@@ -210,17 +205,18 @@ const stackLayerIds = ARCHITECTURE_LAYERS.filter((l) => !l.isOverview).map((l) =
           id={`arch-card-${layer.id}`}
           class:list={["tk-card", `layer-theme-${layer.id}`, { "is-overview": layer.isOverview }]}
           data-stack-card={layer.id}
-          data-caption={t.text(`${layer.id}-caption`)}
         >
-          <span class="tk-card-badge" set:html={t.html(`${layer.id}-badge`)} />
-          <h2 id={`arch-heading-${layer.id}`} class="tk-card-title" set:html={t.html(`${layer.id}-title`)} />
-          <p class="tk-card-summary" set:html={t.html(`${layer.id}-summary`)} />
+          <span class="tk-card-badge">{layer.badge}</span>
+          <h2 id={`arch-heading-${layer.id}`} class="tk-card-title">{layer.title}</h2>
+          <p class="tk-card-summary">{layer.summary}</p>
 
-          <ul class="tk-card-highlights">
-            {[1, 2, 3].map((point) => (
-              <li set:html={t.html(`${layer.id}-${point}`)} />
-            ))}
-          </ul>
+          {layer.highlights.length > 0 && (
+            <ul class="tk-card-highlights">
+              {layer.highlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
 
           {layer.crates.length > 0 && (
             <div class="tk-card-crates">
@@ -234,7 +230,7 @@ const stackLayerIds = ARCHITECTURE_LAYERS.filter((l) => !l.isOverview).map((l) =
 
           {layer.code && (
             <div class="arch-code-box">
-              <div class="arch-code-title mono" set:html={layer.codePath ?? t.html(`${layer.id}-code`)} />
+              {layer.codeTitle && <div class="arch-code-title mono">{layer.codeTitle}</div>}
               <pre class="arch-code-pre"><code>{layer.code}</code></pre>
             </div>
           )}
@@ -249,7 +245,7 @@ const stackLayerIds = ARCHITECTURE_LAYERS.filter((l) => !l.isOverview).map((l) =
           class="tile-svg tile-svg-iso"
           viewBox="8 2 456 470"
           role="img"
-          aria-label={t.text("diagram")}
+          aria-label="Interactive multi-process isometric diagram of Browser, Renderer, GPU, Elise Garbage Collector, and IPC"
         >
           <defs>
             <linearGradient id="tile-sheen" x1="12%" y1="0%" x2="88%" y2="100%">
@@ -276,7 +272,7 @@ const stackLayerIds = ARCHITECTURE_LAYERS.filter((l) => !l.isOverview).map((l) =
             data-iso-layer="viz"
             tabindex="0"
             role="button"
-            aria-label={t.text("viz-tile")}
+            aria-label="GPU Process: Viz Display Compositor, wgpu and Hardware VSync"
           >
             <g filter="url(#tile-shadow)">
               <polygon class="tile-side-left" points={vizBlock.left} />
@@ -317,7 +313,7 @@ const stackLayerIds = ARCHITECTURE_LAYERS.filter((l) => !l.isOverview).map((l) =
             data-iso-layer="elise"
             tabindex="0"
             role="button"
-            aria-label={t.text("elise-tile")}
+            aria-label="Elise: Concurrent GC for Wasmtime, V8 and DOM"
           >
             <g filter="url(#tile-shadow)">
               <polygon class="tile-side-left" points={eliseBlock.left} />
@@ -337,7 +333,7 @@ const stackLayerIds = ARCHITECTURE_LAYERS.filter((l) => !l.isOverview).map((l) =
                 <polyline points="14.5,15.5 14,12.5 11,13" />
               </g>
               <text class="tile-label tile-label-xs" x="9" y="0" text-anchor="middle">Elise</text>
-              <text class="tile-sublabel tile-sublabel-xs" x="0" y="13" text-anchor="middle">{t.text("label-elise")}</text>
+              <text class="tile-sublabel tile-sublabel-xs" x="0" y="13" text-anchor="middle">Concurrent GC</text>
             </g>
           </g>
 
@@ -346,7 +342,7 @@ const stackLayerIds = ARCHITECTURE_LAYERS.filter((l) => !l.isOverview).map((l) =
             data-iso-layer="ipc"
             tabindex="0"
             role="button"
-            aria-label={t.text("ipc-tile")}
+            aria-label="Cross-Process: IPC, Wire Protocol and Sandbox"
           >
             <g filter="url(#tile-shadow)">
               <polygon class="tile-side-left" points={ipcBlock.left} />
@@ -363,7 +359,7 @@ const stackLayerIds = ARCHITECTURE_LAYERS.filter((l) => !l.isOverview).map((l) =
                 <path d="M6.5 9.2l1.8 1.8 3.4-3.6" />
               </g>
               <text class="tile-label tile-label-xs" x="8" y="0" text-anchor="middle">IPC</text>
-              <text class="tile-sublabel tile-sublabel-xs" x="0" y="13" text-anchor="middle">{t.text("label-ipc")}</text>
+              <text class="tile-sublabel tile-sublabel-xs" x="0" y="13" text-anchor="middle">Sandbox</text>
             </g>
           </g>
 
@@ -375,7 +371,7 @@ const stackLayerIds = ARCHITECTURE_LAYERS.filter((l) => !l.isOverview).map((l) =
             data-iso-layer="wasmtime"
             tabindex="0"
             role="button"
-            aria-label={t.text("wasmtime-tile")}
+            aria-label="Renderer: Wasmtime WebAssembly Engine"
           >
             <!-- Left-back tile: Wasmtime -->
             <g filter="url(#tile-shadow)">
@@ -401,7 +397,7 @@ const stackLayerIds = ARCHITECTURE_LAYERS.filter((l) => !l.isOverview).map((l) =
             data-iso-layer="v8"
             tabindex="0"
             role="button"
-            aria-label={t.text("v8-tile")}
+            aria-label="Renderer: V8 JavaScript Engine"
           >
             <!-- Right-back tile: V8 -->
             <g filter="url(#tile-shadow)">
@@ -426,7 +422,7 @@ const stackLayerIds = ARCHITECTURE_LAYERS.filter((l) => !l.isOverview).map((l) =
             data-iso-layer="dom"
             tabindex="0"
             role="button"
-            aria-label={t.text("dom-tile")}
+            aria-label="Renderer: Modular DOM and Web APIs"
           >
             <g filter="url(#tile-shadow)">
               <polygon class="tile-side-left" points={domBlock.left} />
@@ -444,7 +440,7 @@ const stackLayerIds = ARCHITECTURE_LAYERS.filter((l) => !l.isOverview).map((l) =
                 <path d="M9 5.7v3.3M9 9L4 11.8M9 9l5 2.8" />
               </g>
               <text class="tile-label tile-label-sm" x="10" y="0" text-anchor="middle">DOM</text>
-              <text class="tile-sublabel tile-sublabel-xs" x="0" y="14" text-anchor="middle">{t.text("label-dom-parts")}</text>
+              <text class="tile-sublabel tile-sublabel-xs" x="0" y="14" text-anchor="middle">Nodes · Events · Web APIs</text>
             </g>
           </g>
 
@@ -453,7 +449,7 @@ const stackLayerIds = ARCHITECTURE_LAYERS.filter((l) => !l.isOverview).map((l) =
             data-iso-layer="pipeline"
             tabindex="0"
             role="button"
-            aria-label={t.text("pipeline-tile")}
+            aria-label="Renderer: Style, Layout and Compositor"
           >
             <g filter="url(#tile-shadow)">
               <polygon class="tile-side-left" points={pipeBlock.left} />
@@ -469,8 +465,8 @@ const stackLayerIds = ARCHITECTURE_LAYERS.filter((l) => !l.isOverview).map((l) =
                 <polyline points="1,10 9,14.2 17,10" />
                 <polyline points="1,13.6 9,17.8 17,13.6" />
               </g>
-              <text class="tile-label tile-label-sm" x="8" y="0" text-anchor="middle">{t.text("label-pipeline")}</text>
-              <text class="tile-sublabel tile-sublabel-xs" x="4" y="14" text-anchor="middle">{t.text("label-pipeline-parts")}</text>
+              <text class="tile-label tile-label-sm" x="8" y="0" text-anchor="middle">Pipeline &amp; CC</text>
+              <text class="tile-sublabel tile-sublabel-xs" x="4" y="14" text-anchor="middle">Style · Layout · Raster</text>
             </g>
           </g>
 
@@ -482,7 +478,7 @@ const stackLayerIds = ARCHITECTURE_LAYERS.filter((l) => !l.isOverview).map((l) =
             data-iso-layer="browser"
             tabindex="0"
             role="button"
-            aria-label={t.text("browser-tile")}
+            aria-label="Browser Process: Shell, Navigation and Services"
           >
             <g filter="url(#tile-shadow)">
               <polygon class="tile-side-left" points={browserBlock.left} />
@@ -507,8 +503,8 @@ const stackLayerIds = ARCHITECTURE_LAYERS.filter((l) => !l.isOverview).map((l) =
                 <circle cx="4.5" cy="4.7" r="0.8" fill="#ffffff" stroke="none" />
                 <circle cx="7.2" cy="4.7" r="0.8" fill="#ffffff" stroke="none" />
               </g>
-              <text class="tile-label tile-label-lg" x="10" y="0" text-anchor="middle">{t.text("label-browser")}</text>
-              <text class="tile-sublabel" y="18" text-anchor="middle">{t.text("label-browser-parts")}</text>
+              <text class="tile-label tile-label-lg" x="10" y="0" text-anchor="middle">Browser</text>
+              <text class="tile-sublabel" y="18" text-anchor="middle">Shell · Net · Storage · Audio</text>
             </g>
           </g>
 
@@ -537,7 +533,9 @@ const stackLayerIds = ARCHITECTURE_LAYERS.filter((l) => !l.isOverview).map((l) =
           </g>
         </svg>
 
-        <div class="iso-caption mono" data-iso-caption set:html={t.html("overview-caption")} />
+        <div class="iso-caption mono" data-iso-caption>
+          Multi-process architecture: Browser (top) · Renderer (middle) · GPU (bottom)
+        </div>
       </div>
     </div>
   </div>
@@ -566,6 +564,18 @@ const stackLayerIds = ARCHITECTURE_LAYERS.filter((l) => !l.isOverview).map((l) =
       }))
       .filter((item) => item.svgGroup && item.card);
 
+    const captionMap = {
+      overview: "Multi-process architecture: Browser (top) · Renderer (middle) · GPU (bottom)",
+      browser: "Browser Process · native windows, tabs, navigation, network, storage & audio",
+      wasmtime: "Renderer Process · Wasmtime WebAssembly engine with machopo:dom WIT & gc-elise",
+      v8: "Renderer Process · V8 JavaScript runtime with unified heap tracing & isolated workers",
+      dom: "Renderer Process · engine-agnostic DOM tree & Web API declaration table",
+      elise: "Garbage Collector · Elise traces Wasmtime GC objects, V8 wrappers & DOM as one heap",
+      pipeline: "Renderer Process · 10-stage incremental style, layout, paint & compositor",
+      viz: "GPU Process · Viz SurfaceAggregator, wgpu & native hardware VSync",
+      ipc: "Cross-Process Boundary · bounded wire protocol, shared memory & OS sandboxes",
+    };
+
     let activeId = null;
     let rafPending = false;
 
@@ -590,8 +600,8 @@ const stackLayerIds = ARCHITECTURE_LAYERS.filter((l) => !l.isOverview).map((l) =
         nav.classList.toggle("is-active", nav.getAttribute("data-stack-nav") === nextId);
       }
 
-      if (caption) {
-        caption.textContent = cards.get(nextId).dataset.caption;
+      if (caption && captionMap[nextId]) {
+        caption.textContent = captionMap[nextId];
       }
     }
 

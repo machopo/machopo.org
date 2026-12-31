@@ -1,106 +1,52 @@
 ---
-import { linkBetween, linksFrom, sentences } from "../l10n/index.ts";
-import { ENGLISH, LANGUAGES, type Language } from "../l10n/languages.ts";
-
 export interface Props {
   title: string;
   description: string;
   activeNav: "home" | "news" | "wpt" | "benchmarks" | "download";
-  /** The page's own address without its language's folder: `news/`. */
-  path: string;
-  language?: Language;
-  /** The ones the page is in. */
-  languages?: readonly Language[];
-  /** Whatever its language, only its top is in it. */
-  englishInside?: boolean;
+  basePrefix?: string;
 }
 
-const { title, description, activeNav, path, language = ENGLISH, languages = LANGUAGES, englishInside = false } = Astro.props;
+const { title, description, activeNav, basePrefix = "./" } = Astro.props;
 
-const t = sentences(language, "site");
-const here = language.prefix + path;
-const { page, file } = linksFrom(language, path);
+const homeHref = basePrefix;
+const newsHref = activeNav === "news" && basePrefix === "../" ? "./" : `${basePrefix}news/`;
+const wptHref = activeNav === "wpt" ? "./" : `${basePrefix}wpt/`;
+const benchHref = activeNav === "benchmarks" ? "./" : `${basePrefix}benchmarks/`;
+const downloadHref = activeNav === "download" ? "./" : `${basePrefix}download/`;
 ---
 <!DOCTYPE html>
-<html lang={language === ENGLISH ? "en" : language.tag} data-theme="system">
+<html lang="en" data-theme="system">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <link rel="icon" href={file("favicon.ico")} sizes="32x32" />
-  <link rel="icon" href={file("favicon.svg")} type="image/svg+xml" />
-  <link rel="apple-touch-icon" href={file("apple-touch-icon.png")} />
-  <link rel="alternate" type="application/rss+xml" title="Machopo News" href={file("news/rss.xml")} />
-  {englishInside && language !== ENGLISH && <link rel="canonical" href={new URL(path, Astro.site).href} />}
-  {languages.length > 1 && !englishInside && (
-    <>
-      {languages.map((other) => (
-        <link rel="alternate" hreflang={other.hreflang} href={new URL(other.prefix + path, Astro.site).href} />
-      ))}
-      <link rel="alternate" hreflang="x-default" href={new URL(path, Astro.site).href} />
-    </>
-  )}
+  <link rel="icon" href={`${basePrefix}favicon.ico`} sizes="32x32" />
+  <link rel="icon" href={`${basePrefix}favicon.svg`} type="image/svg+xml" />
+  <link rel="apple-touch-icon" href={`${basePrefix}apple-touch-icon.png`} />
+  <link rel="alternate" type="application/rss+xml" title="Machopo News" href={`${basePrefix}news/rss.xml`} />
   <script is:inline>try{var t=localStorage.getItem("machopo-theme");document.documentElement.setAttribute("data-theme",(t==="light"||t==="dark"||t==="system")?t:"system")}catch(e){document.documentElement.setAttribute("data-theme","system")}</script>
-  <link rel="stylesheet" href={file("assets/style.css")} />
+  <link rel="stylesheet" href={`${basePrefix}assets/style.css`} />
   <slot name="head" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand-nav">
-        <a class="brand" href={page("")}>
-          <img class="brand-mark" src={file("favicon.svg")} alt="" width="24" height="24" />
+        <a class="brand" href={homeHref}>
+          <img class="brand-mark" src={`${basePrefix}favicon.svg`} alt="" width="24" height="24" />
           <span>Machopo</span>
         </a>
-        <nav class="nav-links" aria-label={t.text("navigation")}>
-          <a class:list={["nav-link", { active: activeNav === "home" }]} href={page("")}>{t.text("home")}</a>
-          <a class:list={["nav-link", { active: activeNav === "news" }]} href={page("news/")}>{t.text("news")}</a>
-          <a class:list={["nav-link", { active: activeNav === "wpt" }]} href={page("wpt/")} aria-label={t.text("wpt")}><span class="nav-long">{t.text("wpt")}</span><span class="nav-short">WPT</span></a>
-          <a class:list={["nav-link", { active: activeNav === "benchmarks" }]} href={page("benchmarks/")} aria-label={t.text("benchmarks")}><span class="nav-long">{t.text("benchmarks")}</span><span class="nav-short">{t.text("benchmarks-short")}</span></a>
-          <a class:list={["nav-link", { active: activeNav === "download" }]} href={page("download/")}>{t.text("download")}</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a class:list={["nav-link", { active: activeNav === "home" }]} href={homeHref}>Home</a>
+          <a class:list={["nav-link", { active: activeNav === "news" }]} href={newsHref}>News</a>
+          <a class:list={["nav-link", { active: activeNav === "wpt" }]} href={wptHref} aria-label="Web Platform Tests"><span class="nav-long">Web Platform Tests</span><span class="nav-short">WPT</span></a>
+          <a class:list={["nav-link", { active: activeNav === "benchmarks" }]} href={benchHref}>Benchmarks</a>
+          <a class:list={["nav-link", { active: activeNav === "download" }]} href={downloadHref}>Download</a>
         </nav>
       </div>
       <div class="header-actions">
-        {languages.length > 1 && (
-          <>
-            <button
-              type="button"
-              class="language-picker"
-              popovertarget="languages"
-              aria-label={t.text("language", { name: language.name })}
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M3 12h18" />
-                <path d="M12 3c3.2 2.6 3.2 15.4 0 18" />
-                <path d="M12 3c-3.2 2.6-3.2 15.4 0 18" />
-              </svg>
-              <span class="language-name">{language.name}</span>
-            </button>
-            <ul class="languages" id="languages" popover>
-              {languages.map((other) => (
-                <li>
-                  <a
-                    href={linkBetween(here, other.prefix + path)}
-                    lang={other.tag}
-                    hreflang={other.tag}
-                    aria-current={other === language ? "true" : undefined}
-                  >{other.name}</a>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-        <button
-          type="button"
-          class="theme-toggle"
-          data-theme-toggle
-          data-to-light={t.text("theme-to-light")}
-          data-to-dark={t.text("theme-to-dark")}
-          aria-label={t.text("theme")}
-          title={t.text("theme")}
-        >
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle color theme" title="Toggle color theme">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4" />
             <path d="M12 2v2" />
@@ -125,18 +71,18 @@ const { page, file } = linksFrom(language, path);
   <footer class="site-footer">
     <div class="container footer-inner">
       <slot name="footer">
-        <div>machopo.org — {t.text("tagline")}</div>
+        <div>machopo.org — A WebAssembly browser from the future</div>
         <div class="footer-links">
-          <a href={file("news/rss.xml")}>news/rss.xml</a>
-          <a href={file("data/wpt/latest.json")}>wpt/latest.json</a>
-          <a href={file("data/benchmarks/latest.json")}>benchmarks/latest.json</a>
+          <a href={`${basePrefix}news/rss.xml`}>news/rss.xml</a>
+          <a href={`${basePrefix}data/wpt/latest.json`}>wpt/latest.json</a>
+          <a href={`${basePrefix}data/benchmarks/latest.json`}>benchmarks/latest.json</a>
           <a href="https://github.com/machopo/machopo" target="_blank" rel="noopener">github</a>
         </div>
       </slot>
     </div>
   </footer>
 
-  <script is:inline src={file("assets/app.js")} defer></script>
+  <script is:inline src={`${basePrefix}assets/app.js`} defer></script>
   <slot name="scripts" />
 </body>
 </html>

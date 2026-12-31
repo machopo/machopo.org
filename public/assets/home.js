@@ -5,10 +5,9 @@
   async function initHome() {
     const D = window.MachopoSite;
     const [wptRes, benchRes] = await Promise.all([
-      D.fetchJson(`${D.DATA_BASE}wpt/latest.json`),
-      D.fetchJson(`${D.DATA_BASE}benchmarks/latest.json`),
+      D.fetchJson("./data/wpt/latest.json"),
+      D.fetchJson("./data/benchmarks/latest.json"),
     ]);
-    const { none, unavailable } = document.getElementById("home-summary").dataset;
 
     const wptPctEl = document.getElementById("home-wpt-pct");
     const wptDetailEl = document.getElementById("home-wpt-detail");
@@ -21,19 +20,16 @@
       const allFiles = run.all.files;
       const enrSub = run.enrolled.subtests;
       wptPctEl.textContent = D.formatPct(allSub.pass, allSub.total);
-      wptDetailEl.textContent = D.fillText(wptDetailEl.dataset.text, {
-        pass: D.formatInt(allSub.pass),
-        total: D.formatInt(allSub.total),
-        files: D.formatInt(allFiles.pass),
-        allFiles: D.formatInt(allFiles.total),
-        enrolled: D.formatPct(enrSub.pass, enrSub.total),
-      });
+      wptDetailEl.textContent =
+        `${D.formatInt(allSub.pass)} / ${D.formatInt(allSub.total)} subtests · ` +
+        `${D.formatInt(allFiles.pass)} / ${D.formatInt(allFiles.total)} files (` +
+        `Enrolled ${D.formatPct(enrSub.pass, enrSub.total)})`;
       wptBarEl.innerHTML = D.renderStackedBar(allFiles, { large: true });
       wptMetaEl.textContent = `${D.formatShortDate(run.timestamp)} · ${D.shortRev(run.machopo_rev)}`;
     } else {
-      wptPctEl.textContent = none;
-      wptDetailEl.textContent = wptDetailEl.dataset.none;
-      wptMetaEl.textContent = wptRes.error || unavailable;
+      wptPctEl.textContent = "No data";
+      wptDetailEl.textContent = "No published WPT sweep yet.";
+      wptMetaEl.textContent = wptRes.error || "unavailable";
     }
 
     const benchScoreEl = document.getElementById("home-bench-score");
@@ -48,34 +44,28 @@
       if (entry) {
         const base = D.baselineInfo(entry);
         const speed = D.timeRatioToSpeed(entry.ratio_geomean);
-        const speedText = speed != null && speed >= 1
-          ? D.fillText(benchDetailEl.dataset.faster, { speed: D.formatRatio(speed) })
-          : D.formatRatio(speed);
+        const speedText = speed != null
+          ? `${D.formatRatio(speed)}${speed >= 1 ? " faster" : ""}`
+          : "—";
         benchScoreEl.textContent = entry.score_machopo != null
           ? `${entry.score_machopo.toFixed(2)}`
           : D.formatRatio(speed);
-        const { text, alone } = benchDetailEl.dataset;
-        benchDetailEl.textContent = D.fillText(entry.score_chrome != null ? text : alone, {
-          browser: base.shortName,
-          score: entry.score_chrome?.toFixed(2),
-          speed: speedText,
-          valid: entry.valid_suites,
-          all: entry.total_suites,
-        });
-        const memPart = entry.peak_memory_mib != null
-          ? D.fillText(benchExtraEl.dataset.memory, { size: entry.peak_memory_mib.toFixed(1) })
-          : "";
+        const chromePart = entry.score_chrome != null
+          ? `vs ${base.shortName} ${entry.score_chrome.toFixed(2)} (${speedText})`
+          : `speed ${speedText}`;
+        benchDetailEl.textContent = `${chromePart} · ${entry.valid_suites}/${entry.total_suites} valid suites`;
+        const memPart = entry.peak_memory_mib != null ? `Peak RAM: ${entry.peak_memory_mib.toFixed(1)} MiB` : "";
         const labelPart = machine ? machine.label : mid;
         benchExtraEl.textContent = [labelPart, `${base.shortName} ${base.version}`, memPart].filter(Boolean).join(" · ");
         benchMetaEl.textContent = `${D.formatShortDate(entry.timestamp)} · ${D.shortRev(entry.machopo_rev)}`;
       } else {
-        benchScoreEl.textContent = none;
-        benchDetailEl.textContent = benchDetailEl.dataset.noRun;
+        benchScoreEl.textContent = "No data";
+        benchDetailEl.textContent = "No Speedometer runs exported yet.";
       }
     } else {
-      benchScoreEl.textContent = none;
-      benchDetailEl.textContent = benchDetailEl.dataset.none;
-      benchMetaEl.textContent = benchRes.error || unavailable;
+      benchScoreEl.textContent = "No data";
+      benchDetailEl.textContent = "No published Speedometer data yet.";
+      benchMetaEl.textContent = benchRes.error || "unavailable";
     }
   }
 

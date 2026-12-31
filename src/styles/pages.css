@@ -262,14 +262,9 @@
 
 .tk-stack-grid {
   display: grid;
-  grid-template-columns: var(--menu-width, 132px) minmax(0, 1fr) minmax(380px, 495px);
+  grid-template-columns: 132px minmax(0, 1fr) minmax(380px, 495px);
   gap: 24px;
   align-items: stretch;
-}
-
-/* Its longest name, in bold, is wider than the others' */
-.tk-stack-grid:lang(ja) {
-  --menu-width: 150px;
 }
 
 .tk-menu-col,
@@ -945,11 +940,6 @@
   line-height: 1.1;
   letter-spacing: -0.035em;
   text-wrap: balance;
-}
-
-/* Lines may end after any character: balanced, they end inside words */
-.article-title:lang(zh) {
-  text-wrap: wrap;
 }
 
 .article-summary {

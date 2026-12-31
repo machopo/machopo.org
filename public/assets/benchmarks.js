@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  const DATA_BASE = `${window.MachopoSite.DATA_BASE}benchmarks`;
+  const DATA_BASE = "../data/benchmarks";
 
   const state = {
     latest: null,
