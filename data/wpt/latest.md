@@ -1,46 +1,46 @@
 # WPT Coverage Summary
 
-- Run ID: `20261231T175459Z-affccec4`
-- Timestamp: `2026-12-31T17:54:59Z`
-- machopo commit: `affccec4a251ffa38b10e1fd859f0c4bf0f09a20`
+- Run ID: `20270101T175245Z-5d8a6223`
+- Timestamp: `2027-01-01T17:52:45Z`
+- machopo commit: `5d8a62239b9d779591459230dd208e3dcf3bc60a`
 - WPT commit: `0f195499f06d0833e768b01a1a8ce942b8622fc8`
-- Machine: `steam-machine` (`release` profile, `2819s`)
+- Machine: `steam-machine` (`release` profile, `2820s`)
 
 ## Overview
 
 | Scope | Subtests passing | Test files passing | Fail | Error | Timeout | Crash | Skip |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| All WPT | 1870957/2162867 (86.5%) | 39715/69208 (57.4%) | 24881 | 2936 | 1593 | 3 | 80 |
-| Enrolled (`include.txt`) | 878364/928459 (94.6%) | 21262/25264 (84.2%) | 3278 | 510 | 214 | 0 | 0 |
+| All WPT | 1872912/2163142 (86.6%) | 39837/69208 (57.6%) | 24763 | 2933 | 1592 | 3 | 80 |
+| Enrolled (`include.txt`) | 880279/930375 (94.6%) | 21387/25393 (84.2%) | 3281 | 510 | 215 | 0 | 0 |
 
 ## Changes
 
-- Regressions: 45
-- Newly passing / improvements: 472
-- Enroll candidates: 95
+- Regressions: 20
+- Newly passing / improvements: 155
+- Enroll candidates: 96
 
 ### Regressions (top 20)
 
-- `/css/css-sizing/contain-intrinsic-size/auto-007.html`: fail -> fail (subtests 14 -> 0)
-- `/css/css-contain/content-visibility/animation-display-lock.html`: fail -> fail (subtests 3 -> 1)
-- `/css/CSS2/generated-content/content-counter-004.xht`: pass -> fail (subtests 1 -> 0)
-- `/css/css-contain/contain-inline-size-replaced.html`: fail -> fail (subtests 14 -> 13)
-- `/css/css-counter-styles/counter-style-at-rule/disclosure-styles.html`: pass -> fail (subtests 1 -> 0)
-- `/css/css-flexbox/dynamic-isize-change-004.html`: pass -> fail (subtests 1 -> 0)
-- `/css/css-fonts/font-language-override-02.html`: pass -> fail (subtests 1 -> 0)
-- `/css/css-grid/grid-lanes/track-sizing/auto-repeat/column-auto-repeat-027.html`: pass -> fail (subtests 1 -> 0)
-- `/css/css-grid/grid-lanes/track-sizing/auto-repeat/intrinsic-auto-repeat/column-auto-repeat-auto-026.html`: pass -> fail (subtests 1 -> 0)
-- `/css/css-grid/grid-lanes/track-sizing/auto-repeat/intrinsic-auto-repeat/row-auto-repeat-auto-026.html`: pass -> fail (subtests 1 -> 0)
-- `/css/css-grid/grid-lanes/track-sizing/auto-repeat/row-auto-repeat-025.html`: pass -> fail (subtests 1 -> 0)
-- `/css/css-images/image-orientation/image-orientation-mask-image.html`: pass -> fail (subtests 1 -> 0)
-- `/css/css-masking/mask-image/mask-image-6.html`: pass -> fail (subtests 1 -> 0)
-- `/css/css-masking/mask-image/mask-image-ib-split-2.html`: pass -> fail (subtests 1 -> 0)
-- `/css/css-masking/mask-image/mask-image-ib-split.html`: pass -> fail (subtests 1 -> 0)
-- `/css/css-sizing/contain-intrinsic-size/auto-008.html`: fail -> fail (subtests 2 -> 1)
-- `/focus/focus-event-after-switching-iframes.sub.html`: timeout -> timeout (subtests 1 -> 0)
-- `/html-ruby-extensions/html-ruby-204.html`: pass -> fail (subtests 1 -> 0)
-- `/html-ruby-extensions/html-ruby-315.html`: pass -> fail (subtests 1 -> 0)
-- `/html-ruby-extensions/html-ruby-401.html`: pass -> fail (subtests 1 -> 0)
+- `/css/css-overscroll-behavior/overscroll-behavior-single-axis.html`: pass -> timeout (subtests 3 -> 0)
+- `/css/css-overscroll-behavior/overscroll-behavior-single-axis-keyboard.html`: fail -> timeout (subtests 1 -> 0)
+- `/html-ruby-extensions/html-ruby-311.html`: pass -> fail (subtests 1 -> 0)
+- `/html-ruby-extensions/html-ruby-402.html`: pass -> fail (subtests 1 -> 0)
+- `/html-ruby-extensions/html-ruby-403.html`: pass -> fail (subtests 1 -> 0)
+- `/html-ruby-extensions/html-ruby-413.html`: pass -> fail (subtests 1 -> 0)
+- `/html-ruby-extensions/html-ruby-415.html`: pass -> fail (subtests 1 -> 0)
+- `/html/browsers/browsing-the-web/overlapping-navigations-and-traversals/cross-document-traversal-cross-document-nav.html`: pass -> fail (subtests 2 -> 1)
+- `/html/rendering/widgets/textarea-scrollbar-sizing-001.html`: pass -> fail (subtests 3 -> 2)
+- `/html/rendering/widgets/textarea-scrollbar-sizing-002.html`: pass -> fail (subtests 3 -> 2)
+- `/html/semantics/forms/the-select-element/select-hr-listbox.html`: pass -> fail (subtests 1 -> 0)
+- `/html/semantics/permission-element/geolocation-element/icon-css-property-stroke-reftest.html`: pass -> fail (subtests 1 -> 0)
+- `/html/semantics/permission-element/permission-icon/icon-css-property-stroke-reftest.html`: pass -> fail (subtests 1 -> 0)
+- `/infrastructure/reftest/reftest_match_and_mismatch-2.html`: pass -> fail (subtests 1 -> 0)
+- `/infrastructure/reftest/testdriver-in-ref.html`: pass -> fail (subtests 1 -> 0)
+- `/infrastructure/testdriver/click_iframe_crossorigin.sub.html`: pass -> fail (subtests 1 -> 0)
+- `/mathml/presentation-markup/spaces/mspace-children.html`: pass -> fail (subtests 1 -> 0)
+- `/svg/linking/reftests/media-fragment-override-multiple.html`: pass -> fail (subtests 1 -> 0)
+- `/svg/struct/reftests/use-data-url-setAttribute.tentative.html`: pass -> fail (subtests 1 -> 0)
+- `/svg/text/reftests/textpath-path-attr-use-up-to-first-error.svg`: pass -> fail (subtests 1 -> 0)
 
 ### Enroll candidates (top 20)
 
@@ -104,7 +104,7 @@
 | `container-timing` | 0/29 (0.0%) | 0/29 (0.0%) | 0/0 | 0 |
 | `content-dpr` | 1/6 (16.7%) | 1/6 (16.7%) | 0/0 | 0 |
 | `content-index` | 0/5 (0.0%) | 23/69 (33.3%) | 0/0 | 0 |
-| `content-security-policy` | 665/912 (72.9%) | 3362/4304 (78.1%) | 468/578 | 0 |
+| `content-security-policy` | 666/912 (73.0%) | 3363/4304 (78.1%) | 469/578 | 0 |
 | `contenteditable` | 2/4 (50.0%) | 6/8 (75.0%) | 0/0 | 0 |
 | `cookies` | 64/89 (71.9%) | 1211/1291 (93.8%) | 64/89 | 0 |
 | `cookiestore` | 0/76 (0.0%) | 68/363 (18.7%) | 0/0 | 0 |
@@ -112,7 +112,7 @@
 | `cors` | 22/27 (81.5%) | 450/463 (97.2%) | 2/2 | 0 |
 | `cpu-performance` | 0/1 (0.0%) | 0/1 (0.0%) | 0/0 | 0 |
 | `credential-management` | 1/16 (6.2%) | 32/151 (21.2%) | 0/0 | 0 |
-| `css` | 20821/34336 (60.6%) | 125155/204460 (61.2%) | 10030/11371 | 2 |
+| `css` | 20901/34336 (60.9%) | 125774/204552 (61.5%) | 10118/11463 | 2 |
 | `cssom` | 2/2 (100.0%) | 2/2 (100.0%) | 0/0 | 0 |
 | `custom-elements` | 66/198 (33.3%) | 2855/3719 (76.8%) | 66/198 | 0 |
 | `delegated-ink` | 0/5 (0.0%) | 0/14 (0.0%) | 0/0 | 0 |
@@ -125,9 +125,9 @@
 | `direct-sockets` | 0/4 (0.0%) | 0/6 (0.0%) | 0/0 | 0 |
 | `document-picture-in-picture` | 1/22 (4.5%) | 1/40 (2.5%) | 0/0 | 0 |
 | `document-policy` | 0/10 (0.0%) | 3/19 (15.8%) | 0/0 | 0 |
-| `dom` | 607/825 (73.6%) | 64512/65876 (97.9%) | 593/755 | 0 |
+| `dom` | 610/825 (73.9%) | 64621/65924 (98.0%) | 595/756 | 0 |
 | `domparsing` | 45/82 (54.9%) | 635/1701 (37.3%) | 45/82 | 0 |
-| `domxpath` | 2/36 (5.6%) | 4/1165 (0.3%) | 0/0 | 0 |
+| `domxpath` | 36/36 (100.0%) | 1168/1168 (100.0%) | 36/36 | 0 |
 | `dpub-aam` | 0/1 (0.0%) | 0/39 (0.0%) | 0/0 | 0 |
 | `ecmascript` | 2/2 (100.0%) | 21/21 (100.0%) | 0/0 | 0 |
 | `editing` | 169/859 (19.7%) | 8688/110421 (7.9%) | 5/5 | 0 |
@@ -143,7 +143,7 @@
 | `fenced-frame` | 4/9 (44.4%) | 6/19 (31.6%) | 0/0 | 0 |
 | `fetch` | 542/952 (56.9%) | 9575/11272 (84.9%) | 438/654 | 0 |
 | `file-system-access` | 0/10 (0.0%) | 34/162 (21.0%) | 0/0 | 0 |
-| `focus` | 38/43 (88.4%) | 51/59 (86.4%) | 0/0 | 0 |
+| `focus` | 38/43 (88.4%) | 52/59 (88.1%) | 0/0 | 0 |
 | `font-access` | 0/12 (0.0%) | 5/38 (13.2%) | 0/0 | 0 |
 | `forced-colors-mode` | 14/63 (22.2%) | 15/87 (17.2%) | 0/0 | 0 |
 | `fs` | 0/101 (0.0%) | 14/925 (1.5%) | 0/0 | 0 |
@@ -158,16 +158,16 @@
 | `gyroscope` | 1/10 (10.0%) | 4/54 (7.4%) | 0/0 | 0 |
 | `hr-time` | 16/18 (88.9%) | 116/118 (98.3%) | 13/14 | 0 |
 | `hsts` | 1/1 (100.0%) | 1/1 (100.0%) | 1/1 | 0 |
-| `html` | 7340/10423 (70.4%) | 136832/157797 (86.7%) | 4168/4827 | 0 |
+| `html` | 7337/10423 (70.4%) | 136829/157797 (86.7%) | 4165/4827 | 0 |
 | `html-aam` | 0/35 (0.0%) | 0/886 (0.0%) | 0/0 | 0 |
 | `html-media-capture` | 0/2 (0.0%) | 14/22 (63.6%) | 0/0 | 0 |
-| `html-ruby-extensions` | 16/84 (19.0%) | 16/84 (19.0%) | 0/0 | 0 |
+| `html-ruby-extensions` | 13/84 (15.5%) | 13/84 (15.5%) | 0/0 | 0 |
 | `https-upgrades` | 1/6 (16.7%) | 1/6 (16.7%) | 0/0 | 0 |
 | `idle-detection` | 0/12 (0.0%) | 1/63 (1.6%) | 0/0 | 0 |
 | `imagebitmap-renderingcontext` | 14/14 (100.0%) | 20/20 (100.0%) | 14/14 | 0 |
 | `import-maps` | 58/58 (100.0%) | 392/392 (100.0%) | 58/58 | 0 |
 | `inert` | 17/29 (58.6%) | 75/112 (67.0%) | 16/18 | 0 |
-| `infrastructure` | 102/184 (55.4%) | 217/319 (68.0%) | 1/1 | 0 |
+| `infrastructure` | 100/184 (54.3%) | 215/319 (67.4%) | 1/1 | 0 |
 | `input-device-capabilities` | 0/1 (0.0%) | 9/22 (40.9%) | 0/0 | 0 |
 | `input-events` | 9/35 (25.7%) | 2417/3253 (74.3%) | 9/9 | 0 |
 | `installedapp` | 0/2 (0.0%) | 14/18 (77.8%) | 0/0 | 0 |
@@ -186,7 +186,7 @@
 | `longtask-timing` | 0/21 (0.0%) | 1/56 (1.8%) | 0/0 | 0 |
 | `magnetometer` | 1/10 (10.0%) | 6/111 (5.4%) | 0/0 | 0 |
 | `managed` | 0/2 (0.0%) | 0/9 (0.0%) | 0/0 | 0 |
-| `mathml` | 261/622 (42.0%) | 1022/4360 (23.4%) | 0/0 | 0 |
+| `mathml` | 264/622 (42.4%) | 1025/4360 (23.5%) | 0/0 | 0 |
 | `measure-memory` | 0/16 (0.0%) | 4/20 (20.0%) | 0/0 | 0 |
 | `media-capabilities` | 0/12 (0.0%) | 44/294 (15.0%) | 0/0 | 0 |
 | `media-playback-quality` | 1/1 (100.0%) | 30/30 (100.0%) | 1/1 | 0 |
@@ -227,7 +227,7 @@
 | `permissions-request` | 0/2 (0.0%) | 8/14 (57.1%) | 0/0 | 0 |
 | `permissions-revoke` | 0/2 (0.0%) | 8/14 (57.1%) | 0/0 | 0 |
 | `picture-in-picture` | 0/18 (0.0%) | 26/109 (23.9%) | 0/0 | 0 |
-| `png` | 27/36 (75.0%) | 27/36 (75.0%) | 0/0 | 0 |
+| `png` | 29/36 (80.6%) | 29/36 (80.6%) | 0/0 | 0 |
 | `pointerevents` | 104/260 (40.0%) | 1087/1418 (76.7%) | 77/125 | 0 |
 | `pointerlock` | 2/20 (10.0%) | 40/72 (55.6%) | 0/0 | 0 |
 | `preload` | 23/86 (26.7%) | 149/889 (16.8%) | 11/15 | 0 |
@@ -259,7 +259,7 @@
 | `serial` | 0/11 (0.0%) | 42/141 (29.8%) | 0/0 | 0 |
 | `server-timing` | 9/10 (90.0%) | 539/540 (99.8%) | 9/10 | 0 |
 | `service-workers` | 3/334 (0.9%) | 199/2412 (8.3%) | 0/0 | 0 |
-| `shadow-dom` | 229/346 (66.2%) | 9498/9819 (96.7%) | 229/346 | 0 |
+| `shadow-dom` | 230/346 (66.5%) | 9499/9819 (96.7%) | 230/346 | 0 |
 | `shape-detection` | 0/27 (0.0%) | 6/206 (2.9%) | 0/0 | 0 |
 | `signed-exchange` | 3/60 (5.0%) | 3/94 (3.2%) | 0/0 | 0 |
 | `soft-navigation-heuristics` | 1/94 (1.1%) | 2/122 (1.6%) | 0/0 | 0 |
@@ -270,7 +270,7 @@
 | `streams` | 223/314 (71.0%) | 4307/4428 (97.3%) | 222/297 | 0 |
 | `subapps` | 0/8 (0.0%) | 11/51 (21.6%) | 0/0 | 0 |
 | `subresource-integrity` | 8/36 (22.2%) | 309/489 (63.2%) | 1/1 | 0 |
-| `svg` | 530/1369 (38.7%) | 11994/15569 (77.0%) | 89/119 | 0 |
+| `svg` | 535/1369 (39.1%) | 11999/15569 (77.1%) | 88/119 | 0 |
 | `svg-aam` | 0/7 (0.0%) | 0/54 (0.0%) | 0/0 | 0 |
 | `timing-entrytypes-registry` | 3/3 (100.0%) | 10/10 (100.0%) | 0/0 | 0 |
 | `touch-events` | 2/15 (13.3%) | 49/183 (26.8%) | 1/1 | 0 |
@@ -290,7 +290,7 @@
 | `visual-viewport` | 14/19 (73.7%) | 29/35 (82.9%) | 14/15 | 0 |
 | `wai-aria` | 0/33 (0.0%) | 108/572 (18.9%) | 0/0 | 0 |
 | `wasm` | 436/614 (71.0%) | 191559/191957 (99.8%) | 44/56 | 0 |
-| `web-animations` | 134/206 (65.0%) | 2977/3568 (83.4%) | 134/206 | 0 |
+| `web-animations` | 135/206 (65.5%) | 3035/3637 (83.4%) | 135/206 | 0 |
 | `web-based-payment-handler` | 4/13 (30.8%) | 38/68 (55.9%) | 0/0 | 0 |
 | `web-bundle` | 0/28 (0.0%) | 1/29 (3.4%) | 0/0 | 0 |
 | `web-extensions` | 0/6 (0.0%) | 0/6 (0.0%) | 0/0 | 0 |
@@ -301,7 +301,7 @@
 | `web-share` | 2/15 (13.3%) | 16/68 (23.5%) | 0/0 | 0 |
 | `webaudio` | 6/352 (1.7%) | 720/2947 (24.4%) | 0/0 | 0 |
 | `webauthn` | 1/55 (1.8%) | 69/255 (27.1%) | 0/0 | 0 |
-| `webcodecs` | 5/262 (1.9%) | 15/2345 (0.6%) | 0/0 | 0 |
+| `webcodecs` | 5/262 (1.9%) | 15/2408 (0.6%) | 0/0 | 0 |
 | `webdriver` | 1/1 (100.0%) | 14/14 (100.0%) | 0/0 | 0 |
 | `webgl` | 14/17 (82.4%) | 4213/4237 (99.4%) | 14/17 | 0 |
 | `webhid` | 1/6 (16.7%) | 43/162 (26.5%) | 0/0 | 0 |
