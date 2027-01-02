@@ -1322,10 +1322,13 @@
   overflow-x: auto;
 }
 
-.download-card pre + p,
-.download-card ol + p {
+.download-card p:not([class]) {
   margin: 12px 0 0;
   color: var(--text-muted);
+}
+
+.download-card h3 + p:not([class]) {
+  margin-top: 0;
 }
 
 .download-notes {

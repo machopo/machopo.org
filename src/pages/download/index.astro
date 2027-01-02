@@ -15,14 +15,14 @@ const LATEST = `${RELEASES}/latest/download`;
   <main class="container page-main">
     <div class="page-head">
       <div>
-        <h1 class="page-title">Download Machopo</h1>
+        <h1 class="page-title">Download Machopo Nightly</h1>
         <p class="page-subtitle">Built every day from the newest code, for macOS, Windows and Linux.</p>
       </div>
       <p class="download-build mono" id="download-build" hidden></p>
     </div>
 
     <p class="alert alert-warn">
-      <strong>Machopo is an experiment.</strong> Each build is only tried for whether it runs. Don't make it your main
+      <strong>This is a nightly build.</strong> Each build is only tried for whether it runs. Don't make it your main
       browser, and don't trust it with anything you can't lose.
     </p>
 
@@ -41,20 +41,26 @@ const LATEST = `${RELEASES}/latest/download`;
         </ol>
       </section>
 
-      <section class="download-card" data-platform="windows" data-file="machopo-x86_64-pc-windows-msvc.zip">
+      <section class="download-card" data-platform="windows" data-file="machopo-x86_64-pc-windows-msvc-setup.exe">
         <h2 class="download-name">Windows</h2>
         <p class="download-needs">Windows 11 on x86-64.</p>
-        <a class="btn download-btn" href={`${LATEST}/machopo-x86_64-pc-windows-msvc.zip`}>Download .zip</a>
+        <a class="btn download-btn" href={`${LATEST}/machopo-x86_64-pc-windows-msvc-setup.exe`}>Download .exe</a>
         <p class="download-file mono" hidden></p>
         <h3>The first time</h3>
         <ol>
-          <li>Extract the whole <code>.zip</code>, anywhere you like.</li>
-          <li>Open <code>machopo.exe</code>.</li>
+          <li>Open the <code>.exe</code>.</li>
           <li>
             If Windows says it protected your PC, choose <strong>More info</strong>, then <strong>Run anyway</strong>.
           </li>
+          <li>Choose <strong>Install</strong>, then open <strong>Machopo Nightly</strong> from the Start menu.</li>
         </ol>
+        <p>To update, install the newer one the same way: it replaces the old one and keeps your data.</p>
         <p>Before Windows 11 24H2, a console window opens with it.</p>
+        <h3>Without installing</h3>
+        <p>
+          <a href={`${LATEST}/machopo-x86_64-pc-windows-msvc.zip`}>The .zip</a> has the same files. Extract all of it,
+          anywhere you like, and open <code>machopo.exe</code>.
+        </p>
       </section>
 
       <section class="download-card" data-platform="linux" data-file="machopo-x86_64-unknown-linux-gnu.tar.gz">
@@ -94,8 +100,9 @@ const LATEST = `${RELEASES}/latest/download`;
         <h2>Newer and older builds</h2>
         <p>
           Machopo doesn't update itself: come back here for a newer one. A day when it didn't build has none. Every
-          earlier build is among <a href={RELEASES}>the releases</a>, to find the day something broke. Start those with
-          a folder of their own, as above: an older Machopo may not read what a newer one has saved.
+          earlier build is among <a href={RELEASES}>the releases</a>, to find the day something broke: on Windows, take
+          the <code>.zip</code>, which leaves the one you installed as it is. Start those with a folder of their own, as
+          above: an older Machopo may not read what a newer one has saved.
         </p>
       </section>
       <section>
