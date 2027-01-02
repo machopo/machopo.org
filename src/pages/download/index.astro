@@ -56,11 +56,6 @@ const LATEST = `${RELEASES}/latest/download`;
         </ol>
         <p>To update, install the newer one the same way: it replaces the old one and keeps your data.</p>
         <p>Before Windows 11 24H2, a console window opens with it.</p>
-        <h3>Without installing</h3>
-        <p>
-          <a href={`${LATEST}/machopo-x86_64-pc-windows-msvc.zip`}>The .zip</a> has the same files. Extract all of it,
-          anywhere you like, and open <code>machopo.exe</code>.
-        </p>
       </section>
 
       <section class="download-card" data-platform="linux" data-file="machopo-x86_64-unknown-linux-gnu.tar.gz">
@@ -100,9 +95,9 @@ const LATEST = `${RELEASES}/latest/download`;
         <h2>Newer and older builds</h2>
         <p>
           Machopo doesn't update itself: come back here for a newer one. A day when it didn't build has none. Every
-          earlier build is among <a href={RELEASES}>the releases</a>, to find the day something broke: on Windows, take
-          the <code>.zip</code>, which leaves the one you installed as it is. Start those with a folder of their own, as
-          above: an older Machopo may not read what a newer one has saved.
+          earlier build is among <a href={RELEASES}>the releases</a>, to find the day something broke. On Windows, an
+          older one replaces the one you have, until you install the newest again. Start the older ones with a folder
+          of their own, as above: an older Machopo may not read what a newer one has saved.
         </p>
       </section>
       <section>
