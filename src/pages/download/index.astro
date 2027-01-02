@@ -5,6 +5,10 @@ import "../../styles/pages.css";
 const RELEASES = "https://github.com/machopo/nightly-builds/releases";
 // The files' names have no day in them, so these always lead to the newest.
 const LATEST = `${RELEASES}/latest/download`;
+// Has the key that the builds are signed with, and where Flatpak finds them.
+const FLATPAKREF = "https://machopo.org/download/machopo-nightly.flatpakref";
+const ANOTHER =
+  "flatpak run org.machopo.Machopo.Nightly --user-data-dir=$HOME/.var/app/org.machopo.Machopo.Nightly/another-folder";
 ---
 <BaseLayout
   title="Download — machopo.org"
@@ -58,19 +62,28 @@ const LATEST = `${RELEASES}/latest/download`;
         <p>Before Windows 11 24H2, a console window opens with it.</p>
       </section>
 
-      <section class="download-card" data-platform="linux" data-file="machopo-x86_64-unknown-linux-gnu.tar.gz">
+      <section class="download-card" data-platform="linux">
         <h2 class="download-name">Linux</h2>
-        <p class="download-needs">
-          x86-64, a Wayland desktop, and glibc 2.35 or later: Ubuntu 22.04, Debian 12, Fedora 36 or newer.
-        </p>
-        <a class="btn download-btn" href={`${LATEST}/machopo-x86_64-unknown-linux-gnu.tar.gz`}>Download .tar.gz</a>
-        <p class="download-file mono" hidden></p>
+        <p class="download-needs">x86-64, a Wayland desktop, and Flatpak.</p>
+        <a class="btn download-btn" href="machopo-nightly.flatpakref">Install with Flatpak</a>
         <h3>The first time</h3>
-        <pre><code>tar xzf machopo-x86_64-unknown-linux-gnu.tar.gz
-./machopo/machopo</code></pre>
+        <ol>
+          <li>
+            Open the <code>.flatpakref</code>. Your software center shows Machopo Nightly:
+            choose <strong>Install</strong>.
+          </li>
+          <li>Open <strong>Machopo Nightly</strong> from your applications.</li>
+        </ol>
+        <p>Or in a terminal:</p>
+        <pre><code>flatpak install {FLATPAKREF}</code></pre>
         <p>
-          It uses your system's <code>libasound</code>, <code>libfontconfig</code> and <code>libgcc_s</code>, which a
-          desktop usually has.
+          It is updated with your other applications. The first time may also download the runtime that it shares with
+          them, about 450 MB. Machopo can't see the files in your home folder.
+        </p>
+        <p>
+          Ubuntu comes without Flatpak, and its App Center
+          doesn't open a <code>.flatpakref</code>: run <code>sudo apt install flatpak</code>, restart, and install it in
+          a terminal.
         </p>
       </section>
     </div>
@@ -82,28 +95,33 @@ const LATEST = `${RELEASES}/latest/download`;
           Only one Machopo runs at a time: opened again, nothing happens. For a second one, start it from a terminal
           with a folder of its own: <code>--user-data-dir=another-folder</code>.
         </p>
+        <p>On Linux, where Flatpak lets it see only folders of its own:</p>
+        <pre><code>{ANOTHER}</code></pre>
       </section>
       <section>
         <h2>Video and sound</h2>
         <p>
           Machopo plays VP9 and Opus by itself. H.264 and AAC, which most <code>.mp4</code> files are, need your
           system's decoders. macOS and Windows have them, but an N edition of Windows needs its Media Feature Pack.
-          Linux needs FFmpeg's <code>libavcodec</code> 60 or later, newer than what Ubuntu 22.04 and Debian 12 have.
+          On Linux they come with Flatpak's runtime.
         </p>
       </section>
       <section>
         <h2>Newer and older builds</h2>
         <p>
-          Machopo doesn't update itself: come back here for a newer one. A day when it didn't build has none. Every
-          earlier build is among <a href={RELEASES}>the releases</a>, to find the day something broke. On Windows, an
-          older one replaces the one you have, until you install the newest again. Start the older ones with a folder
-          of their own, as above: an older Machopo may not read what a newer one has saved.
+          On Linux, Flatpak updates Machopo with your other applications. On macOS and Windows, come back here for a
+          newer one. A day when it didn't build has none. Every earlier build is
+          among <a href={RELEASES}>the releases</a>, to find the day something broke. On Linux and Windows, an older
+          one replaces the one you have, until you install the newest again. Start the older ones with a folder of
+          their own, as above: an older Machopo may not read what a newer one has saved.
         </p>
       </section>
       <section>
         <h2>Something is wrong</h2>
         <p>
-          <a href="https://github.com/machopo/machopo/issues">Open an issue</a>, with what <code>machopo --version</code> says.
+          <a href="https://github.com/machopo/machopo/issues">Open an issue</a>, with what
+          this says: <code>machopo --version</code>, or on
+          Linux <code>flatpak run org.machopo.Machopo.Nightly --version</code>.
         </p>
       </section>
       <section>

@@ -1312,7 +1312,8 @@
   margin-top: 6px;
 }
 
-.download-card pre {
+.download-card pre,
+.download-notes pre {
   margin: 0;
   padding: 10px 12px;
   border: 1px solid var(--border);
@@ -1320,6 +1321,11 @@
   background: var(--bg-subtle);
   font-size: 12px;
   overflow-x: auto;
+}
+
+.download-card p + pre,
+.download-notes p + pre {
+  margin-top: 8px;
 }
 
 .download-card p:not([class]) {
@@ -1333,6 +1339,10 @@
   gap: 26px 32px;
 }
 
+.download-notes > section {
+  min-width: 0;
+}
+
 .download-notes h2 {
   margin: 0 0 6px;
   font-size: 15px;
@@ -1342,4 +1352,8 @@
   margin: 0;
   max-width: 62ch;
   color: var(--text-muted);
+}
+
+.download-notes p + p {
+  margin-top: 8px;
 }
